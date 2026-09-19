@@ -1,0 +1,186 @@
+---
+import { Image } from "astro:assets";
+import pump from "../assets/img/pump-mao.png";
+import mao from "../assets/img/mao-produto.png";
+
+/**
+ * 07 — DESEJO. "Como é usar?"
+ *
+ * A pausa da página: uma imagem grande, o título dentro da zona escura dela
+ * (corte de luz) e três tempos de uso escritos como instrução, não como poesia.
+ * É a seção que a Denise precisa: ordem legível, sem termo técnico.
+ */
+const tempos = [
+  {
+    n: "Manhã",
+    t: "Dois minutos",
+    d: "Limpeza, hidratação, protetor solar. O sérum fica para a noite — luz e ativo raramente combinam bem.",
+  },
+  {
+    n: "Noite",
+    t: "Três minutos",
+    d: "Limpeza primeiro. Se houver sérum, ele vem antes da hidratação, na pele ainda levemente úmida.",
+  },
+  {
+    n: "Primeira semana",
+    t: "Observação",
+    d: "Um item novo por vez. Se aparecer ardência ou vermelhidão que não passa, pare o item novo — e conte no check-in.",
+  },
+];
+---
+
+<section class="rit" aria-labelledby="rit-t">
+  <div class="rit__hero on-dark lightcut">
+    <Image
+      src={pump}
+      alt="Mão recebendo o produto SkinBoost dispensado pela válvula pump, em luz quente."
+      class="rit__img"
+      widths={[760, 1200, 1800, 2400]}
+      sizes="100vw"
+      quality={78}
+    />
+    <div class="shell-wide rit__over">
+      <p class="spec reveal">Como é usar</p>
+      <h2 class="display rit__t reveal" style="--d:80ms" id="rit-t">
+        Seu ritual.<br /><em>Em cada detalhe.</em>
+      </h2>
+      <div class="rule rit__rule"></div>
+    </div>
+  </div>
+
+  <div class="rit__body band-tight">
+    <div class="shell-wide">
+      <div class="rit__grid">
+        <ol class="tempos">
+          {
+            tempos.map((t, i) => (
+              <li class="tempo reveal" style={`--d:${i * 80}ms`}>
+                <div class="tempo__head">
+                  <span class="spec spec-strong">0{i + 1}</span>
+                  <span class="tempo__n">{t.n}</span>
+                  <span class="spec tempo__dur">{t.t}</span>
+                </div>
+                <p class="tempo__d">{t.d}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <figure class="rit__fig reveal" style="--d:160ms">
+          <div class="mat-human">
+            <Image
+              src={mao}
+              alt="Mão alcançando o frasco SkinBoost sobre pedestal, ao lado de pedras de gua sha."
+              widths={[420, 680, 960]}
+              sizes="(min-width: 1000px) 32vw, 90vw"
+              quality={80}
+            />
+          </div>
+          <figcaption class="spec rit__cap">
+            Nenhum item da linha substitui protetor solar
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rit__hero {
+    position: relative;
+    min-height: clamp(420px, 66svh, 760px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--color-forest-deep);
+    color: var(--color-ivory);
+  }
+  .rit__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    z-index: 0;
+  }
+  .rit__over {
+    position: relative;
+    z-index: 2;
+    padding-block: clamp(3rem, 7vh, 5rem) clamp(1.5rem, 3vh, 2.5rem);
+    width: 100%;
+  }
+  .rit__t {
+    margin-top: clamp(0.75rem, 2vw, 1.25rem);
+    max-width: 16ch;
+  }
+  .rit__t em {
+    font-style: normal;
+    color: var(--color-sage);
+  }
+  .rit__rule {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .rit__body {
+    background: var(--color-surface);
+  }
+  .rit__grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .tempos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tempo {
+    padding: 1.35rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .tempo:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .tempo__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .tempo__n {
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    letter-spacing: -0.03em;
+  }
+  .tempo__dur {
+    margin-left: auto;
+  }
+  .tempo__d {
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.62;
+    color: var(--color-ink-soft);
+    max-width: 58ch;
+  }
+
+  .rit__fig {
+    margin: 0;
+  }
+  .rit__fig img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .rit__cap {
+    margin-top: 0.8rem;
+  }
+
+  @media (min-width: 1000px) {
+    .rit__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+/**
+ * ASSINATURA 3 — "verificar".
+ * Qualquer afirmação da página pode ser aberta para mostrar o que a sustenta.
+ * Quando não há o que sustentar, o painel diz isso em vez de calar.
+ */
+interface Props { label?: string; id: string; gap?: string }
+const { label = "Verificar", id, gap } = Astro.props;
+---
+<div class="verify">
+  <button class="verify-btn spec" type="button" aria-expanded="false" aria-controls={`v-${id}`}>
+    <span class="plus" aria-hidden="true"></span>
+    <span>{label}</span>
+  </button>
+  <div class="verify-panel" id={`v-${id}`} role="region">
+    <div>
+      <div class="verify-body">
+        <slot />
+        {gap && <div><span class="gap-tag">{gap}</span></div>}
+      </div>
+    </div>
+  </div>
+</div>

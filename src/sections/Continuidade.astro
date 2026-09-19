@@ -1,0 +1,222 @@
+---
+import SectionHead from "../components/SectionHead.astro";
+import Arrow from "../components/Arrow.astro";
+
+/**
+ * 08 — CONFIANÇA. "E depois da compra?"
+ *
+ * O fluxo de cinco passos da apresentação, desenhado como régua horizontal:
+ * a assinatura de medida vira a espinha da linha do tempo. O quinto passo é o
+ * que diferencia a proposta — a escolha volta a ser questionada, de propósito.
+ */
+const passos = [
+  { n: "01", t: "Conte", d: "Objetivo, hábitos, o que você já usa e quanto quer gastar." },
+  { n: "02", t: "Entenda", d: "A rotina aparece com o motivo de cada item e o que ficou de fora." },
+  { n: "03", t: "Escolha", d: "Você tira, devolve e confere o total antes de qualquer dado pessoal." },
+  { n: "04", t: "Use", d: "Instruções curtas, na ordem, sem termo que precise de tradução." },
+  { n: "05", t: "Conte como foi", d: "O check-in pergunta o que funcionou — e a rotina pode mudar por causa disso.", ativo: true },
+];
+---
+
+<section class="cont band" id="como-funciona" aria-labelledby="cont-t">
+  <div class="shell-wide">
+    <SectionHead n="06" label="Seu cuidado, ao longo do tempo" />
+
+    <div class="cont__intro">
+      <h2 class="display-md reveal" id="cont-t">
+        A escolha não<br /><em>termina na compra.</em>
+      </h2>
+      <p class="lede reveal" style="--d:80ms">
+        A maioria das marcas para de falar com você no momento do pagamento. Aqui o ciclo tem um
+        quinto passo, e ele pode desfazer os quatro anteriores — inclusive tirando um item da
+        sua rotina.
+      </p>
+    </div>
+
+    <ol class="linha">
+      {
+        passos.map((p, i) => (
+          <li class={`passo reveal${p.ativo ? " is-active" : ""}`} style={`--d:${i * 70}ms`}>
+            <div class="passo__tick" aria-hidden="true" />
+            <span class="spec passo__n">{p.n}</span>
+            <h3 class="passo__t">{p.t}</h3>
+            <p class="passo__d">{p.d}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="checkin reveal">
+      <div class="checkin__q">
+        <p class="spec spec-strong">Exemplo de check-in</p>
+        <p class="checkin__pergunta">Como foi cuidar de você neste mês?</p>
+        <div class="checkin__ops" role="group" aria-label="Respostas de exemplo do check-in">
+          <span class="checkin__op">Consegui manter</span>
+          <span class="checkin__op">Manteve, mas pesou</span>
+          <span class="checkin__op">Parei no meio</span>
+        </div>
+      </div>
+      <div class="checkin__r">
+        <p class="body-sm">
+          Se a resposta for <strong>“parei no meio”</strong>, a revisão começa tirando etapa — não
+          adicionando produto. É a regra que protege a relação do incentivo de vender mais.
+        </p>
+        <a href="#montar" class="btn btn-ghost checkin__cta">
+          Voltar para a minha seleção
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cont {
+    background: var(--color-ivory);
+  }
+
+  .cont__intro {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .cont__intro em {
+    font-style: normal;
+    color: var(--color-sage-deep);
+  }
+
+  /* ---- régua como espinha da linha do tempo ---- */
+  .linha {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .passo {
+    position: relative;
+    padding: 1.5rem 0 1.5rem 2.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .passo__tick {
+    position: absolute;
+    left: 0;
+    top: 1.55rem;
+    width: 13px;
+    height: 1px;
+    background: var(--color-ink-faint);
+  }
+  .passo.is-active .passo__tick {
+    width: 22px;
+    height: 3px;
+    background: var(--color-boost);
+    top: 1.5rem;
+  }
+  .passo__n {
+    display: block;
+  }
+  .passo__t {
+    margin-top: 0.5rem;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    letter-spacing: -0.032em;
+  }
+  .passo__d {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    max-width: 34ch;
+  }
+  .passo.is-active .passo__t {
+    color: var(--color-ink);
+  }
+
+  /* ---- exemplo de check-in ---- */
+  .checkin {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--color-line);
+  }
+  .checkin__q {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .checkin__q .spec {
+    color: var(--color-sage);
+  }
+  .checkin__pergunta {
+    margin-top: 1rem;
+    font-size: clamp(1.375rem, 2.6vw, 2rem);
+    letter-spacing: -0.032em;
+    line-height: 1.12;
+    max-width: 18ch;
+  }
+  .checkin__ops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .checkin__op {
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-sage) 40%, transparent);
+    font-size: 0.8125rem;
+    color: color-mix(in srgb, var(--color-ivory) 82%, transparent);
+  }
+  .checkin__op:last-child {
+    border-color: var(--color-boost);
+    color: var(--color-boost);
+  }
+  .checkin__r {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: start;
+    justify-content: center;
+  }
+  .checkin__r strong {
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 760px) {
+    .linha {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .passo {
+      padding: 1.75rem 1.25rem 2rem 0;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-line);
+    }
+    .passo:last-child {
+      border-right: 0;
+    }
+    .passo__tick {
+      top: -1px;
+      left: 0;
+    }
+    .passo.is-active .passo__tick {
+      top: -2px;
+    }
+    .passo__n {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .cont__intro {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: end;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .checkin {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+</style>

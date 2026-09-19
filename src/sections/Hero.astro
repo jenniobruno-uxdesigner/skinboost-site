@@ -1,0 +1,307 @@
+---
+import { Image } from "astro:assets";
+import Arrow from "../components/Arrow.astro";
+import hero from "../assets/img/hero-espelho.jpg";
+
+/**
+ * 00 — CHEGADA. "Estou no lugar certo?"
+ *
+ * Assinatura: corte de luz. A foto sangra e o título pousa dentro da zona
+ * escura dela. O controle de entrada não é um chat falso: é literalmente a
+ * primeira pergunta da demonstração, e leva até ela com a resposta já marcada.
+ */
+const entradas = [
+  { v: "oleosidade", t: "Controlar oleosidade" },
+  { v: "ressecamento", t: "Aliviar ressecamento" },
+  { v: "marcas", t: "Marcas e textura" },
+  { v: "nao-sei", t: "Ainda não sei" },
+];
+---
+
+<section id="top" class="hero on-dark lightcut grain">
+  <Image
+    src={hero}
+    alt="Mulher segurando o hidratante SkinBoost Comfort diante de um espelho, em luz natural de manhã."
+    class="hero__img"
+    widths={[760, 1200, 1800, 2400]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    quality={78}
+  />
+
+  <div class="hero__body shell-wide">
+    <p class="spec hero__eyebrow reveal">Ciência sensível · Cuidado pessoal</p>
+
+    <h1 class="display hero__title reveal" style="--d:80ms">
+      Sua pele.<br /><em>Seu próximo passo.</em>
+    </h1>
+
+    <p class="lede hero__lede reveal" style="--d:160ms">
+      Uma rotina curta, montada a partir do que <strong>você</strong> conta — com o motivo de
+      cada item e o custo na mesma tela.
+    </p>
+
+    <form class="entry reveal" style="--d:240ms" id="entry-form">
+      <label class="spec entry__label" for="entry-input">O que você quer cuidar na sua pele?</label>
+      <div class="entry__row">
+        <input
+          id="entry-input"
+          name="objetivo"
+          type="text"
+          class="entry__input"
+          placeholder="Conte com suas palavras"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary entry__go">
+          Ver minha rotina
+          <Arrow />
+        </button>
+      </div>
+      <div class="entry__chips" role="group" aria-label="Atalhos de objetivo">
+        {
+          entradas.map((e) => (
+            <button type="button" class="chip" data-objetivo={e.v}>
+              {e.t}
+            </button>
+          ))
+        }
+      </div>
+      <p class="spec entry__note">
+        3 perguntas · nenhuma conta · a foto fica para depois, e é opcional
+      </p>
+    </form>
+  </div>
+
+  <div class="hero__foot shell-wide">
+    <span class="spec spec-strong">Linha conceitual · 3 produtos</span>
+    <div class="rule hero__rule"></div>
+    <a href="#problema" class="spec hero__cue link-draw">O cuidado começa aqui ↓</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: clamp(640px, 92svh, 1000px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--color-ivory);
+    overflow: hidden;
+    background: var(--color-forest-deep);
+  }
+
+  .hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 30%;
+    z-index: 0;
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+
+  /* Assinatura de motion do hero: deriva lenta de câmera, quase imperceptível */
+  @keyframes drift {
+    from {
+      transform: scale(1.04) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.09) translate3d(-1.2%, -1%, 0);
+    }
+  }
+
+  .hero__body,
+  .hero__foot {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__body {
+    padding-top: clamp(4rem, 12vh, 8rem);
+    padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .hero__title {
+    max-width: 14ch;
+  }
+  .hero__title em {
+    font-style: normal;
+    color: var(--color-sage);
+  }
+
+  .hero__lede {
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+    max-width: 46ch;
+  }
+  .hero__lede strong {
+    font-weight: 500;
+    color: var(--color-ivory);
+  }
+
+  /* ---- controle de entrada: material "dado", não card ---- */
+  .entry {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    max-width: 44rem;
+  }
+  .entry__label {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .entry__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+  .entry__input {
+    flex: 1 1 16rem;
+    min-width: 0;
+    padding: 0.95rem 0 0.95rem 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-sage) 48%, transparent);
+    color: var(--color-ivory);
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    letter-spacing: -0.015em;
+    transition: border-color 420ms var(--ease-studio);
+  }
+  .entry__input::placeholder {
+    color: color-mix(in srgb, var(--color-ivory) 42%, transparent);
+  }
+  .entry__input:focus {
+    outline: none;
+    border-bottom-color: var(--color-boost);
+  }
+  .entry__input:focus-visible {
+    outline: none;
+  }
+  .entry__go {
+    flex: none;
+  }
+
+  .entry__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+  .chip {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-sage) 36%, transparent);
+    background: color-mix(in srgb, var(--color-forest-deep) 34%, transparent);
+    color: color-mix(in srgb, var(--color-ivory) 88%, transparent);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition:
+      background 380ms var(--ease-studio),
+      color 380ms var(--ease-studio),
+      border-color 380ms var(--ease-studio);
+  }
+  .chip:hover {
+    background: var(--color-ivory);
+    border-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  .entry__note {
+    margin-top: 1.1rem;
+    color: color-mix(in srgb, var(--color-ivory) 52%, transparent);
+  }
+
+  /* ---- rodapé do hero ---- */
+  .hero__foot {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    padding-block: 1.1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 24%, transparent);
+  }
+  .hero__rule {
+    flex: 1;
+    display: none;
+  }
+  .hero__cue {
+    margin-left: auto;
+    color: color-mix(in srgb, var(--color-ivory) 78%, transparent);
+  }
+
+  @media (min-width: 720px) {
+    .hero__rule {
+      display: block;
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .hero__img {
+      object-position: 72% 26%;
+    }
+    .entry__go {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__img {
+      animation: none;
+      transform: scale(1.04);
+    }
+  }
+</style>
+
+<script is:inline>
+  // O hero é a entrada real do funil: leva à demo já com a resposta marcada.
+  (function () {
+    var form = document.getElementById("entry-form");
+    if (!form) return;
+
+    var mapa = [
+      { re: /(oleos|brilh|acne|espinh|poro|gordur)/i, v: "oleosidade" },
+      { re: /(ressec|seca|desidrat|repuxa|descam|aspere)/i, v: "ressecamento" },
+      { re: /(marca|mancha|textur|linha|rug|firmez|poro)/i, v: "marcas" },
+    ];
+
+    function ir(objetivo) {
+      var demo = document.getElementById("demo");
+      if (!demo) return;
+      // Entrega a escolha para a ilha da demonstração.
+      document.dispatchEvent(
+        new CustomEvent("skinboost:objetivo", { detail: { objetivo: objetivo } }),
+      );
+      demo.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var txt = document.getElementById("entry-input").value || "";
+      var achado = "nao-sei";
+      for (var i = 0; i < mapa.length; i++) {
+        if (mapa[i].re.test(txt)) {
+          achado = mapa[i].v;
+          break;
+        }
+      }
+      ir(achado);
+    });
+
+    form.querySelectorAll(".chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        ir(c.getAttribute("data-objetivo"));
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,207 @@
+---
+import { Image } from "astro:assets";
+import SectionHead from "../components/SectionHead.astro";
+import Verify from "../components/Verify.astro";
+import { produtos } from "../data/site";
+import cleanse from "../assets/img/prod-cleanse.png";
+import balance from "../assets/img/prod-balance.png";
+import comfort from "../assets/img/prod-comfort.png";
+
+/**
+ * 04 — ORIENTAÇÃO. "O que eu compro?"
+ *
+ * O site base listava três nomes com uma frase cada e nenhum preço. Aqui cada
+ * produto é uma ficha: função, volume, textura, papel na rotina, preço — e o
+ * que ele **não** faz, aberto pelo gesto "verificar".
+ */
+const fotos = { cleanse, balance, comfort };
+const alts: Record<string, string> = {
+  cleanse: "Frasco SkinBoost Cleanse sobre superfície verde com sombra de folhagem.",
+  balance: "Frasco SkinBoost Balance sobre pedestal de pedra clara em luz suave.",
+  comfort: "Frasco SkinBoost Comfort sobre pedestal verde com sombra de folhagem.",
+};
+---
+
+<section class="prod band" id="produtos" aria-labelledby="prod-t">
+  <div class="shell-wide">
+    <SectionHead n="03" label="Poucos produtos. Escolhas com sentido." />
+
+    <div class="prod__intro">
+      <h2 class="display-md reveal" id="prod-t">
+        Três itens.<br /><em>Nenhum por acaso.</em>
+      </h2>
+      <p class="lede reveal" style="--d:100ms">
+        A linha inteira cabe em uma prateleira pequena. Cada frasco diz o que faz, quanto custa
+        e onde para — porque a parte mais cara de uma rotina costuma ser o que você comprou sem
+        precisar.
+      </p>
+    </div>
+
+    <ul class="prod__grid">
+      {
+        produtos.map((p, i) => (
+          <li class="card reveal" style={`--d:${i * 90}ms`}>
+            <div class="mat-human card__img">
+              <Image
+                src={fotos[p.id]}
+                alt={alts[p.id]}
+                widths={[420, 640, 900]}
+                sizes="(min-width: 1000px) 30vw, 88vw"
+                quality={80}
+              />
+              <span class="spec card__etapa">{p.etapa}</span>
+            </div>
+
+            <div class="card__head">
+              <h3 class="card__name">{p.nome}</h3>
+              <span class="card__price">R$ {p.preco.toLocaleString("pt-BR")}</span>
+            </div>
+
+            <p class="spec card__spec">
+              {p.funcao} · {p.volume} · {p.textura}
+            </p>
+
+            <p class="card__papel">{p.papel}</p>
+
+            <dl class="card__ficha">
+              {p.ficha.map((f) => (
+                <div>
+                  <dt class="spec">{f.k}</dt>
+                  <dd class="spec spec-strong">{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <Verify id={`p-${p.id}`} label="O que este item não faz">
+              {p.naoFaz}
+            </Verify>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="spec prod__legal reveal">
+      Embalagens conceituais · composição, registro e advertências fazem parte do passaporte do
+      produto, na seção seguinte
+    </p>
+  </div>
+</section>
+
+<style>
+  .prod {
+    background: var(--color-ivory);
+  }
+
+  .prod__intro {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .prod__intro em {
+    font-style: normal;
+    color: var(--color-sage-deep);
+  }
+
+  .prod__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2.5rem, 4vw, 3rem);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card__img {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .card__img img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 1400ms var(--ease-studio);
+  }
+  .card:hover .card__img img {
+    transform: scale(1.035);
+  }
+  .card__etapa {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.25rem 0.5rem;
+    background: color-mix(in srgb, var(--color-ivory) 92%, transparent);
+    color: var(--color-ink);
+  }
+
+  .card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .card__name {
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+    letter-spacing: -0.032em;
+  }
+  .card__price {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+
+  .card__spec {
+    padding-top: 0.75rem;
+  }
+
+  .card__papel {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    flex: 1;
+  }
+
+  .card__ficha {
+    margin: 1.5rem 0 1.25rem;
+    display: grid;
+    gap: 0;
+  }
+  .card__ficha > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px dotted var(--color-line);
+  }
+  .card__ficha dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .prod__legal {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+    max-width: 68ch;
+  }
+
+  @media (min-width: 760px) {
+    .prod__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .prod__intro {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: end;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+</style>

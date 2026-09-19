@@ -1,0 +1,607 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/schibsted-grotesk/index.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* ===========================================================================
+   SkinBoost — tokens
+   Conceito: "cuidado que mostra o trabalho".
+   Dois materiais: DADO (raio 0, borda hairline) e HUMANO (raio 20, sem borda).
+   =========================================================================== */
+
+@theme {
+  /* Cor — base da apresentação (slide 14) + derivadas de sangria e calor */
+  --color-ink: #202a24;
+  --color-forest: #14231b;
+  --color-forest-deep: #0d1813;
+  --color-ivory: #f4f1e9;
+  --color-ivory-warm: #faf8f3;
+  --color-sage: #b8c6b1;
+  --color-sage-pale: #dde4d8;
+  --color-sage-deep: #7d9077;
+  --color-clay: #e8ded2;
+  --color-boost: #d9f279;
+
+  /* Papel semântico */
+  --color-surface: #faf8f3;
+  --color-ink-soft: #5c6a5f;
+  --color-ink-faint: #8a958c;
+  --color-line: #cfd6c9;
+
+  /* Tipografia */
+  --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Escala fluida */
+  --text-spec: 0.6875rem;
+  --text-spec--line-height: 1.45;
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.5;
+
+  /* Forma — os dois materiais, nada entre eles */
+  --radius-data: 0px;
+  --radius-human: 20px;
+
+  /* Motion */
+  --ease-studio: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Grid */
+  --spacing-gutter: 1.5rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: -0.032em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-boost);
+    color: var(--color-ink);
+  }
+
+  /* Foco desenhado no estilo do sistema: um retângulo de dado, nunca um halo */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark :focus-visible * {
+    outline-color: var(--color-boost);
+  }
+}
+
+/* ===========================================================================
+   Layout
+   =========================================================================== */
+
+.shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
+}
+
+.shell-wide {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
+}
+
+section {
+  position: relative;
+}
+
+.band {
+  padding-block: clamp(4.5rem, 11vw, 9.5rem);
+}
+
+.band-tight {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+/* ===========================================================================
+   Tipografia
+   =========================================================================== */
+
+.display {
+  font-size: clamp(2.75rem, 8.2vw, 8.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.042em;
+}
+
+.display-md {
+  font-size: clamp(2.25rem, 5.4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+}
+
+.display-sm {
+  font-size: clamp(1.6rem, 2.9vw, 2.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  line-height: 1.55;
+  max-width: 62ch;
+  color: var(--color-ink-soft);
+}
+
+.on-dark .lede {
+  color: color-mix(in srgb, var(--color-ivory) 72%, transparent);
+}
+
+.body-sm {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--color-ink-soft);
+  max-width: 58ch;
+}
+
+.on-dark .body-sm {
+  color: color-mix(in srgb, var(--color-ivory) 66%, transparent);
+}
+
+/* ASSINATURA 2 — linha de ficha.
+   Todo rótulo, número e metadado do site fala nesta voz. */
+.spec {
+  font-family: var(--font-mono);
+  font-size: var(--text-spec);
+  line-height: 1.45;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+.on-dark .spec {
+  color: color-mix(in srgb, var(--color-sage) 88%, transparent);
+}
+
+.spec-strong {
+  color: var(--color-ink);
+}
+
+.on-dark .spec-strong {
+  color: var(--color-ivory);
+}
+
+/* ===========================================================================
+   ASSINATURA 1 — régua de medida
+   Derivada da graduação em ml do frasco (150 / 30 / 50).
+   Serve como divisor, moldura e indicador de progresso.
+   =========================================================================== */
+
+.rule {
+  --rule-color: var(--color-line);
+  position: relative;
+  height: 13px;
+  width: 100%;
+  border-top: 1px solid var(--rule-color);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--rule-color) 0 1px,
+    transparent 1px 100%
+  );
+  background-size: 14px 5px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+.rule::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 11px;
+  background: var(--rule-color);
+}
+
+.on-dark .rule {
+  --rule-color: color-mix(in srgb, var(--color-sage) 40%, transparent);
+}
+
+/* Cabeçalho de seção: número + rótulo + régua que preenche a linha */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-head .rule {
+  flex: 1;
+  transform: translateY(-2px);
+}
+
+/* ===========================================================================
+   Superfícies — os dois materiais
+   =========================================================================== */
+
+.mat-data {
+  border-radius: var(--radius-data);
+  border: 1px solid var(--color-line);
+  background: transparent;
+}
+
+.on-dark .mat-data {
+  border-color: color-mix(in srgb, var(--color-sage) 26%, transparent);
+}
+
+.mat-human {
+  border-radius: var(--radius-human);
+  border: 0;
+  overflow: hidden;
+}
+
+/* Grão: 3% sobre blocos escuros. Sem imagem, sem custo de rede. */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===========================================================================
+   Componentes
+   =========================================================================== */
+
+.btn {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-ivory);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.9375rem;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  transition:
+    background 420ms var(--ease-studio),
+    color 420ms var(--ease-studio),
+    transform 420ms var(--ease-studio);
+}
+
+.btn .arrow {
+  transition: transform 420ms var(--ease-studio);
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Ação primária: Boost é preenchimento com texto ink — nunca texto sobre claro */
+.btn-primary {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-ivory);
+}
+
+.btn-primary:hover {
+  --btn-bg: var(--color-boost);
+  --btn-fg: var(--color-ink);
+}
+
+.on-dark .btn-primary {
+  --btn-bg: var(--color-boost);
+  --btn-fg: var(--color-ink);
+}
+
+.on-dark .btn-primary:hover {
+  --btn-bg: var(--color-ivory);
+}
+
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  border: 1px solid var(--color-line);
+}
+
+.btn-ghost:hover {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-ivory);
+}
+
+.on-dark .btn-ghost {
+  --btn-fg: var(--color-ivory);
+  border-color: color-mix(in srgb, var(--color-sage) 34%, transparent);
+}
+
+.on-dark .btn-ghost:hover {
+  --btn-bg: var(--color-ivory);
+  --btn-fg: var(--color-ink);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-ivory);
+}
+
+/* Link com sublinhado que se desenha */
+.link-draw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 2px;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 460ms var(--ease-studio);
+}
+
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ===========================================================================
+   ASSINATURA 3 — "verificar"
+   Todo fato pode ser aberto. Inclusive para admitir o que ainda não existe.
+   =========================================================================== */
+
+.verify {
+  border-top: 1px solid var(--color-line);
+}
+
+.on-dark .verify {
+  border-top-color: color-mix(in srgb, var(--color-sage) 24%, transparent);
+}
+
+.verify-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.verify-btn .plus {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  position: relative;
+  transition: transform 420ms var(--ease-studio);
+}
+
+.verify-btn .plus::before,
+.verify-btn .plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.verify-btn .plus::before {
+  inset: 4px 0;
+  height: 1px;
+}
+
+.verify-btn .plus::after {
+  inset: 0 4px;
+  width: 1px;
+}
+
+.verify-btn[aria-expanded="true"] .plus {
+  transform: rotate(135deg);
+}
+
+.verify-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease-studio);
+}
+
+.verify-panel > div {
+  overflow: hidden;
+}
+
+.verify-btn[aria-expanded="true"] + .verify-panel {
+  grid-template-rows: 1fr;
+}
+
+.verify-body {
+  padding-bottom: 1.15rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  max-width: 54ch;
+}
+
+.on-dark .verify-body {
+  color: color-mix(in srgb, var(--color-ivory) 64%, transparent);
+}
+
+/* Marca de lacuna assumida: o site diz o que ainda não tem */
+.gap-tag {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px dashed var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+.on-dark .gap-tag {
+  border-color: color-mix(in srgb, var(--color-sage) 34%, transparent);
+  color: var(--color-sage);
+}
+
+/* ===========================================================================
+   ASSINATURA 4 — corte de luz
+   Foto sangrada com véu de leitura na zona onde o título pousa.
+   =========================================================================== */
+
+.lightcut {
+  position: relative;
+  isolation: isolate;
+}
+
+.lightcut::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-forest-deep) 88%, transparent) 0%,
+    color-mix(in srgb, var(--color-forest-deep) 62%, transparent) 32%,
+    color-mix(in srgb, var(--color-forest-deep) 18%, transparent) 62%,
+    transparent 88%
+  );
+}
+
+/* ===========================================================================
+   Motion — entrada escalonada, desligável
+   =========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 760ms var(--ease-studio),
+    transform 760ms var(--ease-studio);
+  transition-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Utilitário de leitura acessível */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-boost);
+  color: var(--color-ink);
+  transform: translateY(-120%);
+  transition: transform 220ms var(--ease-studio);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}

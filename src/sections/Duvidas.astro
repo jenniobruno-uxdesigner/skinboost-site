@@ -1,0 +1,210 @@
+---
+import SectionHead from "../components/SectionHead.astro";
+import { faq } from "../data/site";
+
+/**
+ * 10 — CONFIANÇA. "E se não funcionar pra mim?"
+ *
+ * FAQ de objeções reais (privacidade da foto, diagnóstico, preço do sérum,
+ * poder mudar de ideia) e, ao lado, o compromisso de dados — o atrito nº 1 do
+ * fluxo, respondido antes de ser pedido.
+ */
+const dados = [
+  { t: "A foto é opcional e vem por último", d: "Você vê uma rotina antes de qualquer imagem. Se enviar, pode rever e retirar depois." },
+  { t: "Nenhum dado de menor de idade na demonstração", d: "A jornada para adolescentes exige regras próprias de acesso e responsável — fora do escopo desta demo." },
+  { t: "Você corrige o que estiver errado", d: "Toda resposta é editável e a recomendação recalcula com o que você corrigiu." },
+];
+---
+
+<section class="duv band" id="duvidas" aria-labelledby="duv-t">
+  <div class="shell-wide">
+    <SectionHead n="08" label="Vamos deixar mais claro" />
+
+    <div class="duv__grid">
+      <div class="duv__left">
+        <h2 class="display-md reveal" id="duv-t">
+          Boas perguntas.<br /><em>Um bom começo.</em>
+        </h2>
+
+        <div class="dados reveal" style="--d:120ms" id="limites">
+          <p class="spec spec-strong dados__t">Seus dados, em três frases</p>
+          <dl class="dados__list">
+            {
+              dados.map((d) => (
+                <div>
+                  <dt>{d.t}</dt>
+                  <dd>{d.d}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+
+      <div class="duv__right">
+        <ul class="faq">
+          {
+            faq.map((f, i) => (
+              <li class="faq__item reveal" style={`--d:${i * 50}ms`}>
+                <button
+                  class="faq__q"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={`faq-${i}`}
+                  id={`faqb-${i}`}
+                >
+                  <span>{f.q}</span>
+                  <span class="faq__plus" aria-hidden="true" />
+                </button>
+                <div class="faq__panel" id={`faq-${i}`} role="region" aria-labelledby={`faqb-${i}`}>
+                  <div>
+                    <p class="faq__a">{f.a}</p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .duv {
+    background: var(--color-surface);
+  }
+
+  .duv__grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  .duv__left em {
+    font-style: normal;
+    color: var(--color-sage-deep);
+  }
+
+  .dados {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border: 1px solid var(--color-line);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background: var(--color-ivory);
+  }
+  .dados__t {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .dados__list {
+    margin: 0;
+  }
+  .dados__list > div {
+    padding: 0.95rem 0;
+    border-bottom: 1px dotted var(--color-line);
+  }
+  .dados__list > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .dados__list dt {
+    font-size: 0.9375rem;
+    letter-spacing: -0.018em;
+  }
+  .dados__list dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.58;
+    color: var(--color-ink-soft);
+    max-width: 46ch;
+  }
+
+  /* ---- acordeão ---- */
+  .faq {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-ink);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq__q {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1.35rem 0.25rem;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    letter-spacing: -0.022em;
+    transition: padding-left 420ms var(--ease-studio);
+  }
+  .faq__q:hover {
+    padding-left: 0.65rem;
+  }
+  .faq__plus {
+    flex: none;
+    margin-left: auto;
+    width: 13px;
+    height: 13px;
+    position: relative;
+    transition: transform 460ms var(--ease-studio);
+  }
+  .faq__plus::before,
+  .faq__plus::after {
+    content: "";
+    position: absolute;
+    background: var(--color-ink);
+  }
+  .faq__plus::before {
+    inset: 6px 0;
+    height: 1px;
+  }
+  .faq__plus::after {
+    inset: 0 6px;
+    width: 1px;
+  }
+  .faq__q[aria-expanded="true"] .faq__plus {
+    transform: rotate(135deg);
+  }
+
+  .faq__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 460ms var(--ease-studio);
+  }
+  .faq__panel > div {
+    overflow: hidden;
+  }
+  .faq__q[aria-expanded="true"] + .faq__panel {
+    grid-template-rows: 1fr;
+  }
+  .faq__a {
+    padding: 0 0 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-ink-soft);
+    max-width: 62ch;
+  }
+
+  @media (min-width: 1000px) {
+    .duv__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll(".faq__q").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") === "true";
+        b.setAttribute("aria-expanded", String(!open));
+      });
+    });
+  })();
+</script>
