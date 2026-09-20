@@ -18,14 +18,16 @@ import bg from "../assets/img/pump-mao.png";
   />
 
   <div class="shell rit__in">
-    <p class="label reveal">Conheça a linha</p>
-    <h2 class="d1 rit__t reveal" style="--d:70ms">Seu ritual.<br /><em>Em cada detalhe.</em></h2>
-    <p class="lede rit__l reveal" style="--d:130ms">
-      Três frascos, dois minutos, nenhuma etapa que você não saiba explicar.
-    </p>
-    <a href="#produtos" class="btn btn-boost rit__cta reveal" style="--d:190ms">
-      Ver a linha<Arrow />
-    </a>
+    <div class="rit__col">
+      <p class="label reveal">Conheça a linha</p>
+      <h2 class="d1 rit__t reveal" style="--d:70ms">Seu ritual.<br /><em>Em cada detalhe.</em></h2>
+      <p class="lede rit__l reveal" style="--d:130ms">
+        Três frascos, dois minutos, nenhuma etapa que você não saiba explicar.
+      </p>
+      <a href="#produtos" class="btn btn-boost rit__cta reveal" style="--d:190ms">
+        Ver a linha<Arrow />
+      </a>
+    </div>
   </div>
 
   <div class="shell rit__foot">
@@ -53,7 +55,23 @@ import bg from "../assets/img/pump-mao.png";
     overflow: hidden;
   }
   .rit :global(img) {
-    object-position: 52% 44%;
+    object-position: 0% 44%;
+  }
+
+  /* Véu pela esquerda, igual ao hero e ao fechamento. */
+  .rit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-ink) 84%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 64%, transparent) 28%,
+      color-mix(in srgb, var(--color-ink) 26%, transparent) 56%,
+      transparent 80%
+    );
   }
   .rit__in,
   .rit__foot {
@@ -62,7 +80,10 @@ import bg from "../assets/img/pump-mao.png";
   }
   .rit__in {
     padding-block: clamp(3rem, 8vh, 5rem) clamp(1.5rem, 3vh, 2.25rem);
-    max-width: 34rem;
+  }
+  /* Mesmo eixo das outras seções: coluna à esquerda, colada na margem do shell. */
+  .rit__col {
+    width: min(34rem, 62%);
   }
   .rit__t {
     margin-top: clamp(0.85rem, 2vw, 1.25rem);
@@ -106,6 +127,28 @@ import bg from "../assets/img/pump-mao.png";
   @media (min-width: 760px) {
     .icons {
       gap: 1rem clamp(2rem, 6vw, 5rem);
+    }
+  }
+
+  /* No celular não há dois lados: a coluna ocupa a largura toda e o véu vem de baixo. */
+  /* Recorte mais estreito: mantém o frasco o mais à direita possível do quadro. */
+  @media (max-width: 900px) {
+    .rit :global(img) {
+      object-position: 0% 44%;
+    }
+  }
+
+  /* No celular não há dois lados: o recorte procura o frasco e a gota,
+     não a borda esquerda da foto. */
+  @media (max-width: 700px) {
+    .rit :global(img) {
+      object-position: 46% 44%;
+    }
+    .rit__col {
+      width: 100%;
+    }
+    .rit::before {
+      display: none;
     }
   }
 </style>

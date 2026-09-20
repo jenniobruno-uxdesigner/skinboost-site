@@ -27,9 +27,11 @@ import bg from "../assets/img/pele-macro-a.png";
       {
         resultados.map((r, i) => (
           <li class="stat reveal" style={`--d:${i * 90}ms`}>
-            <span class="stat__v">
-              {r.valor}
-              <i>{r.unidade}</i>
+            <span class="stat__ring">
+              <span class="stat__v">
+                {r.valor}
+                <i>{r.unidade}</i>
+              </span>
             </span>
             <span class="label stat__l">{r.rotulo}</span>
           </li>
@@ -80,36 +82,54 @@ import bg from "../assets/img/pele-macro-a.png";
     margin: 0;
     padding: 0;
     display: flex;
-    gap: clamp(0.75rem, 2vw, 1.75rem);
-    flex-wrap: wrap;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
   }
   .stat {
-    flex: 1 1 8rem;
+    flex: 0 1 9.5rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.95rem;
+    text-align: center;
+  }
+  .stat__ring {
     display: grid;
     place-items: center;
-    gap: 0.55rem;
+    width: 100%;
+    max-width: 9.5rem;
     aspect-ratio: 1;
-    max-width: 11rem;
     border-radius: var(--radius-pill);
-    border: 1px solid color-mix(in srgb, var(--color-sage) 46%, transparent);
-    background: color-mix(in srgb, var(--color-ink) 26%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-sage) 50%, transparent);
+    background: color-mix(in srgb, var(--color-ink) 22%, transparent);
     backdrop-filter: blur(6px);
-    text-align: center;
-    padding: 0.75rem;
   }
   .stat__v {
-    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    font-size: clamp(1.875rem, 3.4vw, 2.625rem);
     font-weight: 600;
     letter-spacing: -0.5px;
     line-height: 1;
   }
   .stat__v i {
     font-style: normal;
-    font-size: 0.45em;
+    font-size: 0.42em;
     margin-left: 1px;
   }
   .stat__l {
     color: var(--color-sage);
+    white-space: nowrap;
+  }
+
+  /* Abaixo de 620px três círculos lado a lado ficariam minúsculos: empilham. */
+  @media (max-width: 620px) {
+    .stats {
+      flex-direction: column;
+      align-items: center;
+      gap: 2.25rem;
+    }
+    .stat {
+      flex: none;
+      width: 100%;
+      max-width: 9.5rem;
+    }
   }
 
   .res2__foot {

@@ -265,6 +265,9 @@ const atalhos = [
   .msg--typing.is-off {
     display: none;
   }
+  .chat__thread.is-seq .msg:not(.is-on) {
+    display: none;
+  }
 
   .chat__field {
     border: 1px solid var(--color-line);
@@ -440,8 +443,10 @@ const atalhos = [
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // encena a conversa uma vez, quando o hero aparece
+    var thread = document.getElementById("thread");
     var msgs = form.querySelectorAll(".msg");
     var typing = form.querySelector(".msg--typing");
+    thread.classList.add("is-seq");
     if (reduce) {
       msgs.forEach(function (m) {
         m.classList.add("is-on");
