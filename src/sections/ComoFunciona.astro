@@ -1,10 +1,36 @@
 ---
+import { Image } from "astro:assets";
 import Shead from "../components/Shead.astro";
 import Arrow from "../components/Arrow.astro";
 import Mark from "../components/Mark.astro";
 import { passos } from "../data/site";
+import conversa from "../assets/img/ritual-alt.png";
+import escolha from "../assets/img/rotulo-macro.png";
+import ritmo from "../assets/img/pump-mao.png";
 
-/** Três passos à esquerda; o painel escuro à direita mostra a conversa acontecendo. */
+/**
+ * Os três passos à esquerda, cada um com sua própria cena: a foto ocupa o
+ * cartão inteiro e o texto pousa nela num painel de vidro. À direita, o
+ * painel escuro mostra a conversa acontecendo.
+ *
+ * O conteúdo dos passos vem da apresentação (slide 05, "Conte. Entenda.
+ * Escolha. Acompanhe." e slide 08, "A entrega da IA"): cinco etapas do deck
+ * condensadas em três — conte, entenda, acompanhe.
+ */
+const cenas = [
+  {
+    img: conversa,
+    alt: "Mão alcançando o frasco SkinBoost Comfort sobre um pedestal, em fundo sage.",
+  },
+  {
+    img: escolha,
+    alt: "Macro do rótulo do SkinBoost Comfort, com o nome do produto e sua função.",
+  },
+  {
+    img: ritmo,
+    alt: "Mão acionando a válvula do SkinBoost Comfort e recebendo o produto na palma.",
+  },
+];
 ---
 
 <section class="cf band" id="como-funciona">
@@ -18,27 +44,34 @@ import { passos } from "../data/site";
       </p>
     </div>
 
-    <div class="cf__stage reveal" style="--d:140ms">
-      <ol class="steps">
+    <div class="cf__stage">
+      <ol class="ways">
         {
           passos.map((p, i) => (
-            <li class={`step${i === 0 ? " is-on" : ""}`}>
-              <button type="button" class="step__b" aria-expanded={i === 0 ? "true" : "false"}>
-                <span class="label step__n">{p.n}</span>
-                <span class="h5 step__t">{p.t}</span>
-                <span class="step__i" aria-hidden="true" />
-              </button>
-              <div class="step__p">
-                <div>
-                  <p class="txt-md">{p.d}</p>
-                </div>
+            <li class="way reveal" style={`--d:${140 + i * 90}ms`}>
+              <Image
+                src={cenas[i].img}
+                alt={cenas[i].alt}
+                widths={[420, 840]}
+                sizes="(min-width: 901px) 46vw, 92vw"
+                quality={74}
+              />
+              <div class="way__glass">
+                <p class="label way__n">{p.n}</p>
+                <h3 class="h5 way__t">{p.t}</h3>
+                <p class="way__d">{p.d}</p>
+                <ul class="way__tags">
+                  {p.tags.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))
         }
       </ol>
 
-      <aside class="cf__demo on-dark">
+      <aside class="cf__demo on-dark reveal" style="--d:180ms">
         <p class="label cf__demo-l"><Mark size={15} /> Exemplo de conversa</p>
         <p class="h5 cf__demo-t">Vamos entender você.</p>
 
@@ -73,82 +106,96 @@ import { passos } from "../data/site";
   .cf__stage {
     display: grid;
     gap: clamp(1rem, 2vw, 1.5rem);
+    align-items: start;
   }
 
-  /* ---- passos ---- */
-  .steps {
+  /* ---- os três passos ---- */
+  .ways {
     list-style: none;
     margin: 0;
-    padding: clamp(0.5rem, 1.5vw, 1rem);
+    padding: 0;
     display: grid;
-    align-content: start;
-    background: var(--color-surface);
+    gap: clamp(0.75rem, 1.4vw, 1rem);
+  }
+
+  /* O cartão é a foto; o texto pousa nela. O padding de 10px deixa a cena
+     aparecer em volta do vidro, como uma moldura fina. */
+  .way {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    /* faixa de foto fixa + vidro que cresce com o texto: linha em % cortava
+       o painel quando as tags quebravam em duas fileiras */
+    grid-template-rows: clamp(6rem, 22vw, 8rem) auto;
+    padding: 10px;
     border-radius: var(--radius-panel);
+    overflow: hidden;
+    background: var(--color-sage-50);
     box-shadow: var(--shadow-sm);
   }
-  .step {
-    border-radius: var(--radius-card);
-    transition: background 320ms var(--ease-studio);
-  }
-  .step.is-on {
-    background: var(--color-sage-50);
-  }
-  .step__b {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-    padding: 1.1rem 1.1rem;
-    background: none;
-    border: 0;
-    text-align: left;
-    cursor: pointer;
-  }
-  .step__n {
-    flex: none;
-  }
-  .step__t {
-    font-weight: 600;
-  }
-  .step__i {
-    margin-left: auto;
-    width: 11px;
-    height: 11px;
-    flex: none;
-    position: relative;
-    transition: transform 380ms var(--ease-studio);
-  }
-  .step__i::before,
-  .step__i::after {
-    content: "";
+  .way :global(img) {
     position: absolute;
-    background: var(--color-forest);
-    border-radius: 2px;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .step__i::before {
-    inset: 5px 0;
-    height: 1.4px;
-  }
-  .step__i::after {
-    inset: 0 5px;
-    width: 1.4px;
-  }
-  .step__b[aria-expanded="true"] .step__i {
-    transform: rotate(135deg);
-  }
-  .step__p {
+
+  .way__glass {
+    position: relative;
+    z-index: 1;
+    grid-row: 2;
     display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 380ms var(--ease-studio);
+    align-content: center;
+    gap: 0.4rem;
+    padding: clamp(1rem, 1.8vw, 1.35rem);
+    border-radius: 17px;
+    background: color-mix(in srgb, var(--color-surface) 62%, transparent);
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-ivory) 58%, transparent),
+      0 10px 28px rgba(24, 62, 49, 0.08);
   }
-  .step__p > div {
-    overflow: hidden;
+  .way__n {
+    color: var(--color-forest);
   }
-  .step__b[aria-expanded="true"] + .step__p {
-    grid-template-rows: 1fr;
+  .way__t {
+    font-weight: 600;
+    color: var(--color-ink);
   }
-  .step__p .txt-md {
-    padding: 0 1.1rem 1.15rem 4rem;
+  .way__d {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+    max-width: 44ch;
+  }
+  .way__tags {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .way__tags li {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    background: color-mix(in srgb, var(--color-ivory) 66%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-line) 85%, transparent);
+    border-radius: var(--radius-pill);
+    padding: 0.3rem 0.6rem;
+  }
+
+  /* Em telas sem suporte a backdrop-filter o vidro vira superfície sólida —
+     o texto continua legível, só perde o efeito. */
+  @supports not (backdrop-filter: blur(4px)) {
+    .way__glass {
+      background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+    }
   }
 
   /* ---- painel escuro ---- */
@@ -198,33 +245,34 @@ import { passos } from "../data/site";
     align-self: start;
   }
 
+  /* Acima de 560px a cena vira uma faixa vertical à esquerda e o vidro ocupa
+     o resto do cartão — o recorte do mockup. */
+  @media (min-width: 560px) {
+    .way {
+      grid-template-rows: none;
+      grid-template-columns: 34% 1fr;
+      min-height: clamp(12rem, 17vw, 14rem);
+    }
+    .way__glass {
+      grid-row: 1;
+      grid-column: 2;
+    }
+  }
+
   @media (min-width: 900px) {
+    /* Mesmas trilhas e mesmo gap do palco abaixo: assim o texto de apoio
+       começa exatamente na borda esquerda do card. */
     .cf__top {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: end;
-      gap: clamp(2rem, 5vw, 4rem);
+      gap: clamp(1rem, 2vw, 1.5rem);
     }
     .cf__stage {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
+    .cf__demo {
+      position: sticky;
+      top: calc(4.5rem + 1rem);
+    }
   }
 </style>
-
-<script is:inline>
-  (function () {
-    var bs = document.querySelectorAll(".step__b");
-    bs.forEach(function (b) {
-      b.addEventListener("click", function () {
-        var open = b.getAttribute("aria-expanded") === "true";
-        bs.forEach(function (o) {
-          o.setAttribute("aria-expanded", "false");
-          o.closest(".step").classList.remove("is-on");
-        });
-        if (!open) {
-          b.setAttribute("aria-expanded", "true");
-          b.closest(".step").classList.add("is-on");
-        }
-      });
-    });
-  })();
-</script>

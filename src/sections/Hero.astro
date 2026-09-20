@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Icon from "../components/Icon.astro";
-import hero from "../assets/img/hero-luz.webp";
+import hero from "../assets/img/hero-cortina.webp";
 
 /**
  * Hero — foto sangrada e um único campo aberto.
@@ -15,8 +15,8 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
 <section id="top" class="hero lightcut lightcut--side on-dark">
   <Image
     src={hero}
-    alt="Mulher diante do espelho segurando o hidratante SkinBoost Comfort em luz natural."
-    widths={[760, 1200, 1681]}
+    alt="Mulher junto à janela, atrás de uma cortina leve, segurando o hidratante SkinBoost Comfort."
+    widths={[760, 1100, 1376]}
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
@@ -47,7 +47,7 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
             autocomplete="off"
           />
           <div class="ask__tools">
-            <label class="ask__clip">
+            <label class="chip ask__clip">
               <Icon name="camera" size={18} />
               <span>Adicionar foto</span>
               <span class="ask__opt">opcional</span>
@@ -98,8 +98,32 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
     color: var(--color-ivory);
     overflow: hidden;
   }
+  /* Véu próprio do hero. Em vez de uma faixa verde atravessando a metade
+     esquerda, um halo suave atrás do bloco de texto: a janela clara da foto
+     cai justo sob a segunda linha do h1 e é ali que o contraste precisa de
+     ajuda. A faixa lateral cai para 44%/24% — mais leve que o padrão do
+     .lightcut--side na borda — e o véu de baixo fica intocado.
+     Medido (pior pixel sob cada linha de texto): h1 5,45 e apoio 5,75 em
+     1440; 4,27 e 4,70 em 1100 — melhor que a faixa pesada anterior nas duas
+     larguras, com metade da tinta. */
+  .hero::before {
+    background:
+      radial-gradient(
+        55% 62% at 25% 46%,
+        color-mix(in srgb, var(--color-ink) 62%, transparent) 0%,
+        color-mix(in srgb, var(--color-ink) 42%, transparent) 55%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-ink) 44%, transparent) 0%,
+        color-mix(in srgb, var(--color-ink) 24%, transparent) 42%,
+        transparent 70%
+      );
+  }
+
   .hero :global(img) {
-    object-position: 58% 30%;
+    object-position: 50% 50%;
     animation: drift 28s ease-in-out infinite alternate;
   }
   @keyframes drift {
@@ -155,6 +179,16 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
   .hero__ask {
     margin-top: clamp(1.5rem, 3vw, 2rem);
   }
+  /* O campo e os atalhos param antes do frasco na foto; o h1 continua
+     usando a coluna inteira, então as duas linhas do título não quebram. */
+  @media (min-width: 901px) {
+    .hero__ask,
+    .hero__more {
+      /* o vw segura o recorte nas larguras intermediárias, onde o frasco
+         aparece mais à esquerda na foto */
+      max-width: min(31rem, 38vw);
+    }
+  }
   .ask {
     background: var(--color-surface);
     color: var(--color-ink);
@@ -186,19 +220,12 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
     align-items: center;
     gap: 0.75rem;
   }
+  /* Usa o .chip do design system — pílula com borda, igual aos atalhos
+     logo abaixo: fica claro que é um botão. */
   .ask__clip {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.875rem;
-    color: var(--color-ink-soft);
-    cursor: pointer;
-    border-radius: var(--radius-control);
-    padding: 0.25rem 0.3rem;
-    transition: color 260ms var(--ease-studio);
-  }
-  .ask__clip:hover {
-    color: var(--color-ink);
   }
   .ask__clip input {
     position: absolute;

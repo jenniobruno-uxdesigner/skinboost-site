@@ -309,10 +309,12 @@ const perguntas = [
   }
 
   @media (min-width: 900px) {
+    /* Mesmas trilhas e mesmo gap do palco abaixo: assim o texto de apoio
+       começa exatamente na borda esquerda do card. */
     .rot__top {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: end;
-      gap: clamp(2rem, 5vw, 4rem);
+      gap: clamp(1rem, 2vw, 1.5rem);
     }
     .rot__stage {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

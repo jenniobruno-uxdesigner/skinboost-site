@@ -17,6 +17,17 @@ import bg from "../assets/img/pump-mao.png";
     quality={74}
   />
 
+  <video
+    class="rit__v"
+    src="/video/ritual-pump.mp4"
+    muted
+    loop
+    playsinline
+    preload="none"
+    data-cena
+    aria-hidden="true"
+  ></video>
+
   <div class="shell rit__in">
     <div class="rit__col">
       <p class="label reveal">Conheça a linha</p>
@@ -45,6 +56,21 @@ import bg from "../assets/img/pump-mao.png";
 </section>
 
 <style>
+  /* o vídeo cobre a mesma caixa da foto e entra por cima quando puder tocar */
+  .rit__v {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 900ms var(--ease-studio);
+  }
+  .rit__v.is-on {
+    opacity: 1;
+  }
+
   .rit {
     min-height: clamp(580px, 86svh, 900px);
     display: flex;
@@ -133,7 +159,8 @@ import bg from "../assets/img/pump-mao.png";
   /* No celular não há dois lados: a coluna ocupa a largura toda e o véu vem de baixo. */
   /* Recorte mais estreito: mantém o frasco o mais à direita possível do quadro. */
   @media (max-width: 900px) {
-    .rit :global(img) {
+    .rit :global(img),
+    .rit__v {
       object-position: 0% 44%;
     }
   }
@@ -141,7 +168,8 @@ import bg from "../assets/img/pump-mao.png";
   /* No celular não há dois lados: o recorte procura o frasco e a gota,
      não a borda esquerda da foto. */
   @media (max-width: 700px) {
-    .rit :global(img) {
+    .rit :global(img),
+    .rit__v {
       object-position: 46% 44%;
     }
     .rit__col {

@@ -84,17 +84,20 @@ export const passos = [
   {
     n: "01",
     t: "Comece com uma conversa",
-    d: "Conte seus objetivos e sua rotina. Uma foto pode complementar. Você decide.",
+    d: "Conte seus objetivos, seus hábitos e o que você já usa. Uma foto pode completar — você decide.",
+    tags: ["Objetivos e hábitos", "Produtos em uso", "Foto opcional"],
   },
   {
     n: "02",
     t: "Entenda cada escolha",
-    d: "Cada item vem com a função, o motivo e o que ficou de fora.",
+    d: "Cada item explica a função, o motivo da seleção e o que ficou de fora — com o custo total à vista.",
+    tags: ["O papel de cada item", "Alternativas", "Custo total"],
   },
   {
     n: "03",
     t: "Encontre seu ritmo",
-    d: "Check-ins mensais ajustam a rotina conforme sua pele responde.",
+    d: "Conte como foi o uso e reveja o próximo passo. Um novo contexto pode mudar a recomendação.",
+    tags: ["Check-in mensal", "Revisão do próximo passo", "Dados sob seu controle"],
   },
 ];
 

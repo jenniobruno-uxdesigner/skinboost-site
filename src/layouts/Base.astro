@@ -341,6 +341,43 @@ const nav = [
           });
         }
 
+        // Cenas em vídeo: tocam sozinhas só enquanto estão na tela, e nunca
+        // quando a pessoa pede menos movimento — aí fica a foto embaixo.
+        var cenas = document.querySelectorAll("video[data-cena]");
+        if (!reduce && cenas.length) {
+          var mostra = function (v) {
+            v.classList.add("is-on");
+          };
+          cenas.forEach(function (v) {
+            if (v.readyState >= 3) mostra(v);
+            else v.addEventListener("canplay", function () { mostra(v); }, { once: true });
+          });
+
+          if ("IntersectionObserver" in window) {
+            var vio = new IntersectionObserver(
+              function (es) {
+                es.forEach(function (e) {
+                  if (e.isIntersecting) {
+                    var pr = e.target.play();
+                    if (pr && pr.catch) pr.catch(function () {});
+                  } else {
+                    e.target.pause();
+                  }
+                });
+              },
+              { threshold: 0.12 },
+            );
+            cenas.forEach(function (v) {
+              vio.observe(v);
+            });
+          } else {
+            cenas.forEach(function (v) {
+              var pr = v.play();
+              if (pr && pr.catch) pr.catch(function () {});
+            });
+          }
+        }
+
         var head = document.getElementById("head");
         var onScroll = function () {
           head.classList.toggle("is-stuck", window.scrollY > 16);
