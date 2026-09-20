@@ -354,13 +354,23 @@ const nav = [
           });
 
           if ("IntersectionObserver" in window) {
+            // Guarda quem está na tela: o navegador recusa play() em aba de
+            // fundo ("video-only background media was paused to save power"),
+            // e o observer não dispara de novo quando a aba volta.
+            var naTela = [];
+            var toca = function (v) {
+              var pr = v.play();
+              if (pr && pr.catch) pr.catch(function () {});
+            };
             var vio = new IntersectionObserver(
               function (es) {
                 es.forEach(function (e) {
+                  var i = naTela.indexOf(e.target);
                   if (e.isIntersecting) {
-                    var pr = e.target.play();
-                    if (pr && pr.catch) pr.catch(function () {});
+                    if (i < 0) naTela.push(e.target);
+                    toca(e.target);
                   } else {
+                    if (i >= 0) naTela.splice(i, 1);
                     e.target.pause();
                   }
                 });
@@ -369,6 +379,12 @@ const nav = [
             );
             cenas.forEach(function (v) {
               vio.observe(v);
+            });
+            document.addEventListener("visibilitychange", function () {
+              if (document.visibilityState !== "visible") return;
+              naTela.forEach(function (v) {
+                if (v.paused) toca(v);
+              });
             });
           } else {
             cenas.forEach(function (v) {
