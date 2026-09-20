@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import Arrow from "../components/Arrow.astro";
+import Wordmark from "../components/Wordmark.astro";
+import Icon from "../components/Icon.astro";
 import { brand } from "../data/site";
 
 interface Props {
@@ -8,6 +10,7 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+
 const nav = [
   { href: "#como-funciona", label: "Como funciona" },
   { href: "#produtos", label: "Produtos" },
@@ -23,61 +26,45 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#14231b" />
+    <meta name="theme-color" content="#183e31" />
     <link rel="canonical" href={Astro.url.href} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="pt_BR" />
-    <meta name="robots" content="index,follow" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23202a24'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d9f279'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23183e31'/%3E%3Cpath fill='%23c8e76f' fill-rule='evenodd' d='M24 6c9 0 16 7.8 16 18S33 42 24 42 8 34.2 8 24 15 6 24 6Zm1.4 8.8c-4.7 0-8.2 4.4-8.2 10.5s3.4 10.5 7.6 10.5c4.6 0 8.2-4.4 8.2-10.5s-3.3-10.5-7.6-10.5Z' transform='rotate(-14 24 24)'/%3E%3C/svg%3E"
     />
   </head>
 
   <body>
-    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-
-    <!-- Faixa de projeto: a ficção é declarada uma vez, no topo, e o site
-         pode se comportar como uma loja daí em diante. -->
-    <div class="projeto-strip">
-      <div class="shell-wide projeto-strip__inner">
-        <span class="spec spec-strong">Projeto conceitual</span>
-        <span class="spec projeto-strip__txt">
-          Marca fictícia criada como case de design · nenhum pedido é processado
-        </span>
-      </div>
-    </div>
-
-    <header class="site-head" id="site-head">
-      <div class="shell-wide site-head__inner">
-        <a href="#top" class="wordmark" aria-label={`${brand.nome} — início`}>
-          <span>skin</span><span class="wordmark__b">boost</span>
+    <header class="head" id="head">
+      <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+      <div class="shell head__in">
+        <a href="#top" aria-label={`${brand.nome} — início`}>
+          <Wordmark size="1.3125rem" />
         </a>
 
-        <nav class="site-nav" aria-label="Principal">
+        <nav class="head__nav" aria-label="Principal">
           {nav.map((i) => <a href={i.href} class="link-draw">{i.label}</a>)}
         </nav>
 
-        <a href="#demo" class="btn btn-primary site-head__cta">
-          Montar minha rotina
+        <a href="#hero-chat" class="btn btn-boost head__cta">
+          Conversar
           <Arrow />
         </a>
 
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob">
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
           <span class="sr-only">Abrir menu</span>
-          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+          <span class="burger__b" aria-hidden="true"><i></i><i></i></span>
         </button>
       </div>
 
-      <div class="menu-mob" id="menu-mob" hidden>
+      <div class="menu" id="menu" hidden>
         <div class="shell">
-          {nav.map((i) => <a href={i.href} class="menu-mob__link">{i.label}</a>)}
-          <a href="#demo" class="btn btn-primary menu-mob__cta">
-            Montar minha rotina
-            <Arrow />
-          </a>
+          {nav.map((i) => <a href={i.href} class="menu__l">{i.label}</a>)}
+          <a href="#hero-chat" class="btn btn-boost menu__cta">Conversar<Arrow /></a>
         </div>
       </div>
     </header>
@@ -86,246 +73,251 @@ const nav = [
       <slot />
     </main>
 
-    <footer class="site-foot on-dark grain">
-      <div class="shell-wide">
-        <div class="site-foot__top">
-          <div>
-            <a href="#top" class="wordmark wordmark--lg" aria-label={`${brand.nome} — topo`}>
-              <span>skin</span><span class="wordmark__b">boost</span>
+    <footer class="foot on-dark">
+      <div class="shell">
+        <div class="foot__top">
+          <div class="foot__brand">
+            <a href="#top" aria-label={`${brand.nome} — topo`}>
+              <Wordmark size="clamp(1.5rem,2.6vw,2rem)" />
             </a>
-            <p class="spec site-foot__sig">{brand.assinatura}</p>
+            <p class="label foot__sig">{brand.assinatura}</p>
+            <div class="foot__perks">
+              <span><Icon name="truck" size={17} /> Frete grátis acima de R$ 199</span>
+              <span><Icon name="refresh" size={17} /> 30 dias para devolver</span>
+              <span><Icon name="lock" size={17} /> Pagamento protegido</span>
+            </div>
           </div>
-          <nav class="site-foot__nav" aria-label="Rodapé">
+
+          <nav class="foot__nav" aria-label="Rodapé">
             <div>
-              <p class="spec">Navegar</p>
+              <p class="label">Navegar</p>
               {nav.map((i) => <a href={i.href} class="link-draw">{i.label}</a>)}
             </div>
             <div>
-              <p class="spec">Sobre o projeto</p>
-              <a href="#confianca" class="link-draw">O que sustenta cada afirmação</a>
-              <a href="#limites" class="link-draw">Limites declarados</a>
-              <a href="#honestidade" class="link-draw">O que ainda não temos</a>
+              <p class="label">Atendimento</p>
+              <a href="#duvidas" class="link-draw">Dúvidas frequentes</a>
+              <a href="#confianca" class="link-draw">Transparência</a>
+              <a href="#hero-chat" class="link-draw">Falar com a SkinBoost</a>
+            </div>
+            <div>
+              <p class="label">Social</p>
+              <a href="#social" class="link-draw">Instagram</a>
+              <a href="#social" class="link-draw">TikTok</a>
+              <a href="#social" class="link-draw">YouTube</a>
             </div>
           </nav>
         </div>
 
-        <p class="foot-mark" aria-hidden="true">SkinBoost</p>
+        <svg class="foot__mark" viewBox="0 0 1000 148" aria-hidden="true" focusable="false">
+          <text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs">skinboost</text>
+        </svg>
 
-        <div class="site-foot__legal">
-          <p class="spec">© {brand.ano} SkinBoost · Projeto conceitual de design</p>
-          <p class="spec">
-            Sem diagnóstico · sem promessa de eficácia · imagens geradas por IA
+        <div class="foot__legal">
+          <p class="label">© {new Date().getFullYear()} SkinBoost</p>
+          <p class="label foot__disc">
+            Projeto conceitual de design criado por Jessé Silva. SkinBoost é uma marca fictícia:
+            os produtos, preços, depoimentos e dados desta página são demonstrativos e não
+            representam uma operação real. Imagens geradas por IA.
           </p>
-          <a href="#top" class="spec link-draw">Voltar ao topo ↑</a>
+          <a href="#top" class="label link-draw foot__top-link">Voltar ao topo ↑</a>
         </div>
       </div>
     </footer>
 
     <style>
-      .projeto-strip {
-        background: var(--color-ink);
-        color: var(--color-ivory);
-      }
-      .projeto-strip__inner {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding-block: 0.5rem;
-        flex-wrap: wrap;
-      }
-      .projeto-strip .spec-strong {
-        color: var(--color-boost);
-      }
-      .projeto-strip__txt {
-        color: color-mix(in srgb, var(--color-ivory) 58%, transparent);
-      }
-
-      .site-head {
+      /* ---------------- header ---------------- */
+      .head {
         position: sticky;
         top: 0;
         z-index: 100;
-        background: color-mix(in srgb, var(--color-forest-deep) 82%, transparent);
-        backdrop-filter: blur(14px);
-        transition:
-          background 500ms var(--ease-studio),
-          border-color 500ms var(--ease-studio);
+        background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+        backdrop-filter: blur(16px);
         border-bottom: 1px solid transparent;
+        transition:
+          background 400ms var(--ease-studio),
+          border-color 400ms var(--ease-studio);
       }
-      .site-head.is-stuck {
-        background: color-mix(in srgb, var(--color-forest-deep) 96%, transparent);
-        border-bottom-color: color-mix(in srgb, var(--color-sage) 22%, transparent);
+      .head.is-stuck {
+        background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+        border-bottom-color: var(--color-line-soft);
       }
-      .site-head__inner {
+      .head__in {
         display: flex;
         align-items: center;
         gap: 2rem;
-        padding-block: 1rem;
-        color: var(--color-ivory);
+        padding-block: 0.9rem;
       }
-      .site-head.is-stuck .site-head__inner {
-        padding-block: 0.7rem;
-      }
-
-      .wordmark {
-        font-size: 1.375rem;
-        letter-spacing: -0.045em;
-        font-weight: 400;
-        flex: none;
-      }
-      .wordmark__b {
-        font-weight: 600;
-      }
-      .wordmark--lg {
-        font-size: clamp(1.75rem, 3vw, 2.25rem);
-      }
-
-      .site-nav {
+      .head__nav {
         display: none;
         gap: 1.75rem;
         margin-left: auto;
         font-size: 0.9375rem;
+        color: var(--color-ink-soft);
       }
-      .site-head__cta {
+      .head__cta {
         display: none;
-        padding: 0.7rem 1.15rem;
+        padding: 0.6rem 1.15rem;
         font-size: 0.875rem;
       }
-
-      .menu-btn {
+      .burger {
         margin-left: auto;
-        width: 44px;
-        height: 44px;
+        width: 42px;
+        height: 42px;
         display: grid;
         place-items: center;
         background: none;
-        border: 1px solid color-mix(in srgb, var(--color-sage) 30%, transparent);
-        border-radius: 999px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-pill);
         cursor: pointer;
       }
-      .menu-btn__bars {
+      .burger__b {
         display: grid;
         gap: 5px;
-        width: 16px;
+        width: 15px;
       }
-      .menu-btn__bars i {
-        height: 1px;
-        background: var(--color-ivory);
-        transition: transform 320ms var(--ease-studio);
+      .burger__b i {
+        height: 1.4px;
+        background: var(--color-ink);
+        border-radius: 2px;
+        transition: transform 300ms var(--ease-studio);
       }
-      .menu-btn[aria-expanded="true"] .menu-btn__bars i:first-child {
-        transform: translateY(3px) rotate(45deg);
+      .burger[aria-expanded="true"] .burger__b i:first-child {
+        transform: translateY(3.2px) rotate(45deg);
       }
-      .menu-btn[aria-expanded="true"] .menu-btn__bars i:last-child {
-        transform: translateY(-3px) rotate(-45deg);
+      .burger[aria-expanded="true"] .burger__b i:last-child {
+        transform: translateY(-3.2px) rotate(-45deg);
       }
-
-      .menu-mob {
-        background: var(--color-forest-deep);
-        border-top: 1px solid color-mix(in srgb, var(--color-sage) 20%, transparent);
-        padding-block: 1.25rem 1.75rem;
+      .menu {
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-line-soft);
+        padding-block: 0.75rem 1.5rem;
       }
-      .menu-mob__link {
+      .menu__l {
         display: block;
         padding-block: 0.85rem;
-        font-size: 1.375rem;
-        letter-spacing: -0.03em;
-        color: var(--color-ivory);
-        border-bottom: 1px solid color-mix(in srgb, var(--color-sage) 16%, transparent);
+        font-size: 1.25rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        border-bottom: 1px solid var(--color-line-soft);
       }
-      .menu-mob__cta {
-        margin-top: 1.5rem;
+      .menu__cta {
+        margin-top: 1.25rem;
         width: 100%;
-        justify-content: center;
       }
-
       @media (min-width: 900px) {
-        .site-nav,
-        .site-head__cta {
+        .head__nav,
+        .head__cta {
           display: flex;
         }
-        .menu-btn,
-        .menu-mob {
+        .burger,
+        .menu {
           display: none;
-        }
-        .site-head__inner {
-          gap: 2.5rem;
-        }
-        .site-nav {
-          margin-left: auto;
         }
       }
 
-      /* ---- rodapé ---- */
-      .site-foot {
-        position: relative;
-        background: var(--color-forest-deep);
+      /* ---------------- rodapé ---------------- */
+      .foot {
+        background: var(--color-ink);
         color: var(--color-ivory);
-        padding-block: clamp(3.5rem, 7vw, 6rem) 1.75rem;
+        padding-block: clamp(3rem, 6vw, 5.5rem) 1.5rem;
         overflow: hidden;
       }
-      .site-foot__top {
+      .foot__top {
         display: grid;
-        gap: 3rem;
-        padding-bottom: clamp(2.5rem, 5vw, 4rem);
+        gap: 2.75rem;
+        padding-bottom: clamp(2rem, 4vw, 3.5rem);
       }
-      .site-foot__sig {
-        margin-top: 0.85rem;
+      .foot__sig {
+        margin-top: 0.9rem;
       }
-      .site-foot__nav {
+      .foot__perks {
         display: grid;
-        gap: 2.5rem;
+        gap: 0.65rem;
+        margin-top: 1.75rem;
+        font-size: 0.8125rem;
+        color: color-mix(in srgb, var(--color-ivory) 74%, transparent);
       }
-      .site-foot__nav > div {
+      .foot__perks span {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+      .foot__perks :global(svg) {
+        color: var(--color-boost);
+        flex: none;
+      }
+      .foot__nav {
         display: grid;
-        gap: 0.7rem;
+        grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+        gap: 2rem;
+      }
+      .foot__nav > div {
+        display: grid;
+        gap: 0.65rem;
         align-content: start;
         font-size: 0.9375rem;
       }
-      .site-foot__nav .spec {
-        margin-bottom: 0.35rem;
+      .foot__nav .label {
+        margin-bottom: 0.3rem;
       }
-      .site-foot__nav a {
+      .foot__nav a {
         justify-self: start;
-        color: color-mix(in srgb, var(--color-ivory) 82%, transparent);
+        color: color-mix(in srgb, var(--color-ivory) 84%, transparent);
       }
-
-      /* Marca d'água: o monograma vira textura, não decoração aleatória */
-      .foot-mark {
-        font-size: clamp(4rem, 17.5vw, 15rem);
-        line-height: 0.78;
-        letter-spacing: -0.055em;
-        font-weight: 500;
-        color: color-mix(in srgb, var(--color-sage) 13%, transparent);
-        border-top: 1px solid color-mix(in srgb, var(--color-sage) 20%, transparent);
+      .foot__mark {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: clamp(1rem, 2vw, 2rem);
+        border-top: 1px solid color-mix(in srgb, var(--color-sage) 22%, transparent);
         padding-top: clamp(1rem, 2vw, 2rem);
-        user-select: none;
       }
-
-      .site-foot__legal {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem 2rem;
+      .foot__mark text {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 148px;
+        letter-spacing: -0.05em;
+        fill: color-mix(in srgb, var(--color-sage) 17%, transparent);
+      }
+      .foot__legal {
+        display: grid;
+        gap: 0.9rem;
         padding-top: 1.5rem;
       }
-      .site-foot__legal .link-draw {
-        margin-left: auto;
+      .foot__disc {
+        max-width: 68ch;
+        text-transform: none;
+        letter-spacing: 0.01em;
+        font-size: 0.75rem;
+        line-height: 1.55;
+        color: color-mix(in srgb, var(--color-ivory) 72%, transparent);
       }
-
+      .foot__top-link {
+        justify-self: start;
+      }
       @media (min-width: 900px) {
-        .site-foot__top {
-          grid-template-columns: 1fr auto;
-          gap: 5rem;
-        }
-        .site-foot__nav {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+        .foot__top {
+          grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
           gap: 4rem;
+        }
+        .foot__perks {
+          grid-auto-flow: row;
+        }
+        .foot__legal {
+          grid-template-columns: auto 1fr auto;
+          align-items: start;
+          gap: 2.5rem;
         }
       }
     </style>
 
     <script is:inline>
-      // --- revelação escalonada -------------------------------------------
       (function () {
+        document.documentElement.style.setProperty(
+          "--sbw",
+          window.innerWidth - document.documentElement.clientWidth + "px",
+        );
+
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var items = document.querySelectorAll(".reveal");
         if (reduce || !("IntersectionObserver" in window)) {
@@ -334,53 +326,43 @@ const nav = [
           });
         } else {
           var io = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (e, i) {
+            function (es) {
+              es.forEach(function (e, i) {
                 if (!e.isIntersecting) return;
-                e.target.style.setProperty("--d", Math.min(i, 5) * 60 + "ms");
+                e.target.style.setProperty("--d", Math.min(i, 5) * 55 + "ms");
                 e.target.classList.add("is-in");
                 io.unobserve(e.target);
               });
             },
-            { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+            { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
           );
           items.forEach(function (el) {
             io.observe(el);
           });
         }
 
-        // --- header que se compacta ---------------------------------------
-        var head = document.getElementById("site-head");
+        var head = document.getElementById("head");
         var onScroll = function () {
-          head.classList.toggle("is-stuck", window.scrollY > 24);
+          head.classList.toggle("is-stuck", window.scrollY > 16);
         };
         onScroll();
         window.addEventListener("scroll", onScroll, { passive: true });
 
-        // --- menu mobile ---------------------------------------------------
-        var btn = document.querySelector(".menu-btn");
-        var menu = document.getElementById("menu-mob");
-        if (btn && menu) {
-          btn.addEventListener("click", function () {
-            var open = btn.getAttribute("aria-expanded") === "true";
-            btn.setAttribute("aria-expanded", String(!open));
+        var burger = document.querySelector(".burger");
+        var menu = document.getElementById("menu");
+        if (burger && menu) {
+          burger.addEventListener("click", function () {
+            var open = burger.getAttribute("aria-expanded") === "true";
+            burger.setAttribute("aria-expanded", String(!open));
             menu.hidden = open;
           });
           menu.addEventListener("click", function (e) {
-            if (e.target.tagName === "A") {
-              btn.setAttribute("aria-expanded", "false");
+            if (e.target.closest("a")) {
+              burger.setAttribute("aria-expanded", "false");
               menu.hidden = true;
             }
           });
         }
-
-        // --- "verificar": abre no lugar ------------------------------------
-        document.querySelectorAll(".verify-btn").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var open = b.getAttribute("aria-expanded") === "true";
-            b.setAttribute("aria-expanded", String(!open));
-          });
-        });
       })();
     </script>
   </body>

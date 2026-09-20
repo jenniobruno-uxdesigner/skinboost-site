@@ -1,0 +1,230 @@
+---
+import Shead from "../components/Shead.astro";
+import Arrow from "../components/Arrow.astro";
+import Mark from "../components/Mark.astro";
+import { passos } from "../data/site";
+
+/** Três passos à esquerda; o painel escuro à direita mostra a conversa acontecendo. */
+---
+
+<section class="cf band" id="como-funciona">
+  <div class="shell">
+    <Shead n="02" label="Do seu contexto ao seu cuidado" />
+
+    <div class="cf__top">
+      <h2 class="d2 reveal">Simples por fora.<br /><em>Atento a você.</em></h2>
+      <p class="lede reveal" style="--d:90ms">
+        Você conta. A gente organiza. Cada escolha vem com um porquê.
+      </p>
+    </div>
+
+    <div class="cf__stage reveal" style="--d:140ms">
+      <ol class="steps">
+        {
+          passos.map((p, i) => (
+            <li class={`step${i === 0 ? " is-on" : ""}`}>
+              <button type="button" class="step__b" aria-expanded={i === 0 ? "true" : "false"}>
+                <span class="label step__n">{p.n}</span>
+                <span class="h5 step__t">{p.t}</span>
+                <span class="step__i" aria-hidden="true" />
+              </button>
+              <div class="step__p">
+                <div>
+                  <p class="txt-md">{p.d}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <aside class="cf__demo on-dark">
+        <p class="label cf__demo-l"><Mark size={15} /> Exemplo de conversa</p>
+        <p class="h5 cf__demo-t">Vamos entender você.</p>
+
+        <div class="bubbles">
+          <p class="b b--you">Quero uma rotina simples que caiba nas minhas manhãs.</p>
+          <p class="b b--sb">
+            Fechado. Dois passos pela manhã, três à noite — e o sérum entra só quando fizer
+            diferença pra você.
+          </p>
+        </div>
+
+        <a href="#rotina" class="btn btn-boost cf__demo-cta">Montar a minha<Arrow /></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cf {
+    background: var(--color-sc-low);
+  }
+  .cf em {
+    font-style: normal;
+    color: var(--color-forest-mid);
+  }
+  .cf__top {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .cf__stage {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  /* ---- passos ---- */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    display: grid;
+    align-content: start;
+    background: var(--color-surface);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-sm);
+  }
+  .step {
+    border-radius: var(--radius-card);
+    transition: background 320ms var(--ease-studio);
+  }
+  .step.is-on {
+    background: var(--color-sage-50);
+  }
+  .step__b {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.1rem 1.1rem;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .step__n {
+    flex: none;
+  }
+  .step__t {
+    font-weight: 600;
+  }
+  .step__i {
+    margin-left: auto;
+    width: 11px;
+    height: 11px;
+    flex: none;
+    position: relative;
+    transition: transform 380ms var(--ease-studio);
+  }
+  .step__i::before,
+  .step__i::after {
+    content: "";
+    position: absolute;
+    background: var(--color-forest);
+    border-radius: 2px;
+  }
+  .step__i::before {
+    inset: 5px 0;
+    height: 1.4px;
+  }
+  .step__i::after {
+    inset: 0 5px;
+    width: 1.4px;
+  }
+  .step__b[aria-expanded="true"] .step__i {
+    transform: rotate(135deg);
+  }
+  .step__p {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 380ms var(--ease-studio);
+  }
+  .step__p > div {
+    overflow: hidden;
+  }
+  .step__b[aria-expanded="true"] + .step__p {
+    grid-template-rows: 1fr;
+  }
+  .step__p .txt-md {
+    padding: 0 1.1rem 1.15rem 4rem;
+  }
+
+  /* ---- painel escuro ---- */
+  .cf__demo {
+    background: var(--color-forest);
+    color: var(--color-ivory);
+    border-radius: var(--radius-panel);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .cf__demo-l {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-boost);
+  }
+  .cf__demo-t {
+    margin-top: 0.85rem;
+    font-weight: 600;
+  }
+  .bubbles {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.5rem 0 auto;
+  }
+  .b {
+    max-width: 92%;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-card);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .b--you {
+    justify-self: end;
+    background: color-mix(in srgb, var(--color-ivory) 14%, transparent);
+    border-bottom-right-radius: 5px;
+  }
+  .b--sb {
+    justify-self: start;
+    background: var(--color-boost-100);
+    color: var(--color-ink);
+    border-bottom-left-radius: 5px;
+  }
+  .cf__demo-cta {
+    margin-top: 1.75rem;
+    align-self: start;
+  }
+
+  @media (min-width: 900px) {
+    .cf__top {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      align-items: end;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .cf__stage {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var bs = document.querySelectorAll(".step__b");
+    bs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") === "true";
+        bs.forEach(function (o) {
+          o.setAttribute("aria-expanded", "false");
+          o.closest(".step").classList.remove("is-on");
+        });
+        if (!open) {
+          b.setAttribute("aria-expanded", "true");
+          b.closest(".step").classList.add("is-on");
+        }
+      });
+    });
+  })();
+</script>

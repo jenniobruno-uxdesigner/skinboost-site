@@ -1,0 +1,134 @@
+---
+import { Image } from "astro:assets";
+import { resultados, metodologia } from "../data/site";
+import bg from "../assets/img/pele-macro-a.png";
+
+/** Imagem de fundo + números. A metodologia anda junto, sempre. */
+---
+
+<section class="res2 lightcut lightcut--side on-dark">
+  <Image
+    src={bg}
+    alt="Detalhe de pele iluminada por luz natural."
+    widths={[760, 1200, 1800]}
+    sizes="100vw"
+    quality={74}
+  />
+
+  <div class="shell res2__in">
+    <div class="res2__l">
+      <p class="label reveal">Pele de verdade. Vida de verdade.</p>
+      <h2 class="d2 res2__t reveal" style="--d:80ms">
+        O cuidado muda.<br /><em>A sua essência, permanece.</em>
+      </h2>
+    </div>
+
+    <ul class="stats">
+      {
+        resultados.map((r, i) => (
+          <li class="stat reveal" style={`--d:${i * 90}ms`}>
+            <span class="stat__v">
+              {r.valor}
+              <i>{r.unidade}</i>
+            </span>
+            <span class="label stat__l">{r.rotulo}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="shell res2__foot">
+    <p class="res2__m">{metodologia}</p>
+  </div>
+</section>
+
+<style>
+  .res2 {
+    min-height: clamp(560px, 82svh, 860px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    overflow: hidden;
+  }
+  .res2 :global(img) {
+    object-position: 50% 42%;
+  }
+  .res2__in,
+  .res2__foot {
+    position: relative;
+    z-index: 2;
+  }
+  .res2__in {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 8vh, 5rem) clamp(1.5rem, 3vh, 2.5rem);
+    align-items: end;
+  }
+  .res2__t {
+    margin-top: clamp(0.85rem, 2vw, 1.25rem);
+  }
+  .res2__t em {
+    font-style: normal;
+    color: var(--color-sage);
+  }
+
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1 1 8rem;
+    display: grid;
+    place-items: center;
+    gap: 0.55rem;
+    aspect-ratio: 1;
+    max-width: 11rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--color-sage) 46%, transparent);
+    background: color-mix(in srgb, var(--color-ink) 26%, transparent);
+    backdrop-filter: blur(6px);
+    text-align: center;
+    padding: 0.75rem;
+  }
+  .stat__v {
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .stat__v i {
+    font-style: normal;
+    font-size: 0.45em;
+    margin-left: 1px;
+  }
+  .stat__l {
+    color: var(--color-sage);
+  }
+
+  .res2__foot {
+    padding-block: 1rem 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 22%, transparent);
+  }
+  .res2__m {
+    font-size: 0.75rem;
+    line-height: 1.55;
+    max-width: 78ch;
+    color: color-mix(in srgb, var(--color-ivory) 60%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .res2__in {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+    .stats {
+      justify-content: flex-end;
+    }
+  }
+</style>

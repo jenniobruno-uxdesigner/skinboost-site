@@ -1,22 +1,39 @@
-## Development
+# SkinBoost — memória do projeto
 
-When starting the dev server, use background mode:
+Site one-page de uma marca de skincare com assistente de IA. Projeto conceitual de design
+(marca fictícia), apresentado como site real; o aviso fica **só no rodapé**.
+
+## Decisões que não mudam sem conversa
+
+- **Design system:** `docs/design-system.md` (Insany Foundations). Manrope é a única família.
+  Raios só 8 / 16 / 24 / pill. Boost (`#C8E76F`) é acento e ação — nunca fundo grande.
+- **Conceito:** a conversa vem antes do produto. O chat do hero é o foco e a entrada do funil.
+- **Densidade:** pouco texto por bloco. A cada dois blocos de informação, um de imagem sangrada.
+  Se um módulo ficar denso, quebre em imagem + texto ou leve para o bento.
+- **Sem linguagem de case no corpo da página.** Dados de exemplo ficam realistas; o que é
+  demonstrativo está listado em `docs/conteudo-pendente.md`.
+- **Nunca:** promessa de eficácia sem metodologia junto, "aprovado pela Anvisa" como selo,
+  diagnóstico, score de beleza.
+
+## Armadilhas já encontradas
+
+- Elementos criados em runtime por JS **não recebem o atributo de escopo do Astro**. Estilos
+  para eles vão em `<style is:global>` presos a um id (ver `Rotina.astro`).
+- O dev server do Astro às vezes serve CSS de `<style>` desatualizado. Ao conferir layout,
+  reinicie o servidor antes de tirar screenshot.
+- Sangria até a borda: use a fórmula com `--sbw` (largura real da barra de rolagem),
+  nunca `calc(50% - 50vw)`.
+
+## Rotina de QA
 
 ```
-astro dev --background
+npm run build
 ```
+Depois: screenshots em 390 / 820 / 1280 / 1440, `axe-core` (meta: 0 violações),
+overflow-x 0 em todos, console limpo, ordem de foco e `prefers-reduced-motion`.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Dev
 
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+```
+npm run dev
+```

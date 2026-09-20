@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import Shead from "../components/Shead.astro";
+import pele from "../assets/img/pele-macro-b.png";
+---
+
+<section class="man band" id="manifesto">
+  <div class="shell">
+    <Shead n="01" label="Menos tentativa. Mais clareza." />
+
+    <div class="man__grid">
+      <div>
+        <h2 class="d2 reveal">
+          Você não precisa de<br />mais uma rotina.<br /><em>Precisa da sua.</em>
+        </h2>
+        <p class="lede man__lede reveal" style="--d:90ms">
+          Seus hábitos, seu tempo e o que sua pele já rejeitou vêm antes do produto.
+        </p>
+      </div>
+
+      <figure class="man__fig reveal" style="--d:140ms">
+        <div class="man__img">
+          <Image
+            src={pele}
+            alt="Detalhe de pele com textura natural preservada sobre fundo verde-sálvia."
+            widths={[480, 760, 1100]}
+            sizes="(min-width: 1000px) 42vw, 92vw"
+            quality={78}
+          />
+        </div>
+        <figcaption class="label man__cap">Pele real · sem retoque de poro ou linha</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .man {
+    background: var(--color-surface);
+  }
+  .man__grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  .man em {
+    font-style: normal;
+    color: var(--color-forest-mid);
+  }
+  .man__lede {
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+  .man__fig {
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .man__img {
+    border-radius: var(--radius-panel) 0 0 var(--radius-panel);
+    overflow: hidden;
+  }
+  .man__img img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .man__cap {
+    margin-top: 0.85rem;
+  }
+
+  @media (max-width: 999px) {
+    .man__img {
+      border-radius: var(--radius-panel);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    /* sangra até a borda direita da tela */
+    .man__fig {
+      margin-right: calc(
+        -1 * (max(0px, (100vw - var(--sbw) - var(--shell-max)) / 2) + var(--pad))
+      );
+    }
+    .man__grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      align-items: center;
+      gap: clamp(3rem, 6vw, 5rem);
+    }
+    .man__img img {
+      aspect-ratio: 5 / 4;
+    }
+  }
+</style>

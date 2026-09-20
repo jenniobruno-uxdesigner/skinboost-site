@@ -1,0 +1,14 @@
+---
+import Mark from "./Mark.astro";
+interface Props { size?: string; mark?: boolean; class?: string }
+const { size = "1.375rem", mark = true, class: cls = "" } = Astro.props;
+---
+<span class:list={["wm", cls]} style={`font-size:${size}`}>
+  {mark && <Mark size={22} class="wm__mark" />}
+  <span class="wm__t">skinboost</span>
+</span>
+<style>
+  .wm { display: inline-flex; align-items: center; gap: 0.5em; line-height: 1; }
+  .wm__mark { width: 0.95em; height: 0.95em; flex: none; }
+  .wm__t { font-weight: 600; letter-spacing: -0.04em; }
+</style>

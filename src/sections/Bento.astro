@@ -1,0 +1,203 @@
+---
+import { Image } from "astro:assets";
+import Shead from "../components/Shead.astro";
+import Icon from "../components/Icon.astro";
+import Arrow from "../components/Arrow.astro";
+import essencial from "../assets/img/linha-verde.png";
+import foto from "../assets/img/editorial.png";
+
+/**
+ * Bento como componente narrativo: cada célula é uma ideia inteira,
+ * quase sem texto. Duas células são imagem pura.
+ */
+---
+
+<section class="bt band">
+  <div class="shell">
+    <Shead n="04" label="Feito para a sua vida" />
+
+    <div class="bt__top">
+      <h2 class="d2 reveal">Um pouco de ciência.<br /><em>Muito de você.</em></h2>
+      <p class="lede reveal" style="--d:90ms">
+        Tecnologia para deixar a escolha mais simples. E o cuidado mais seu.
+      </p>
+    </div>
+
+    <div class="bento reveal" style="--d:140ms">
+      <article class="bx bx--a">
+        <p class="label">Contexto, não rótulos</p>
+        <h3 class="h3 bx__t">Você é mais do que um tipo de pele.</h3>
+        <p class="txt-md">Tempo, preferências e orçamento entram na conversa.</p>
+        <ul class="tags" aria-label="Exemplos do que as pessoas contam">
+          <li>minha rotina é corrida</li>
+          <li>prefiro poucos passos</li>
+          <li>quero entender o que uso</li>
+          <li>precisa caber no bolso</li>
+          <li>quero criar constância</li>
+        </ul>
+      </article>
+
+      <article class="bx bx--b">
+        <Icon name="spark" size={24} class="bx__i" />
+        <p class="label">Escolhas explicadas</p>
+        <h3 class="h5 bx__t">O porquê vem junto.</h3>
+      </article>
+
+      <article class="bx bx--c bx--img">
+        <Image
+          src={essencial}
+          alt="A linha SkinBoost completa sobre fundo verde."
+          widths={[420, 720, 1100]}
+          sizes="(min-width: 900px) 34vw, 92vw"
+          quality={78}
+        />
+        <div class="bx__over">
+          <p class="label label-ink">Menos, com intenção</p>
+          <h3 class="h5 bx__t">Espaço para o essencial.</h3>
+        </div>
+      </article>
+
+      <article class="bx bx--d bx--img">
+        <Image
+          src={foto}
+          alt="Composição editorial minimalista com o frasco SkinBoost."
+          widths={[420, 720, 1100]}
+          sizes="(min-width: 900px) 30vw, 92vw"
+          quality={78}
+        />
+      </article>
+
+      <article class="bx bx--e">
+        <Icon name="lock" size={24} class="bx__i" />
+        <p class="label">Privacidade</p>
+        <h3 class="h5 bx__t">Sua foto. Sua escolha.</h3>
+        <p class="txt-md">Opcional, sempre. Remova quando quiser.</p>
+      </article>
+
+      <article class="bx bx--f on-dark">
+        <p class="label">Continuidade</p>
+        <h3 class="h3 bx__t">O cuidado não termina na primeira escolha.</h3>
+        <a href="#duvidas" class="btn btn-boost bx__cta">Como é o check-in<Arrow /></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bt {
+    background: var(--color-sc-low);
+  }
+  .bt em {
+    font-style: normal;
+    color: var(--color-forest-mid);
+  }
+  .bt__top {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .bento {
+    display: grid;
+    gap: clamp(0.75rem, 1.4vw, 1rem);
+  }
+
+  .bx {
+    position: relative;
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    padding: clamp(1.25rem, 2.4vw, 1.85rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow: hidden;
+  }
+  .bx__i {
+    color: var(--color-forest-mid);
+    margin-bottom: 0.35rem;
+  }
+  .bx__t {
+    font-weight: 600;
+  }
+
+  .bx--a {
+    background: var(--color-sage-50);
+  }
+  .tags {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-top: 1.5rem;
+  }
+  .tags li {
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xs);
+    font-size: 0.8125rem;
+    color: var(--color-ink-soft);
+  }
+
+  .bx--img {
+    padding: 0;
+    min-height: 13rem;
+  }
+  .bx--img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+  .bx__over {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding: clamp(1.25rem, 2.4vw, 1.85rem);
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-surface) 94%, transparent),
+      transparent
+    );
+  }
+
+  .bx--f {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .bx__cta {
+    margin-top: auto;
+    align-self: start;
+  }
+
+  @media (min-width: 780px) {
+    .bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: minmax(9.5rem, auto);
+    }
+    .bx--a {
+      grid-column: span 3;
+      grid-row: span 2;
+    }
+    .bx--b {
+      grid-column: span 3;
+    }
+    .bx--c {
+      grid-column: span 3;
+    }
+    .bx--d {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .bx--e {
+      grid-column: span 4;
+    }
+    .bx--f {
+      grid-column: span 4;
+    }
+  }
+</style>

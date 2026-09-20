@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import Arrow from "../components/Arrow.astro";
+import { brand } from "../data/site";
+import a from "../assets/img/mao-produto.png";
+import b from "../assets/img/ritual-luz.png";
+import c from "../assets/img/caixa-clean.png";
+import d from "../assets/img/spaces.png";
+import e from "../assets/img/linha-trio.png";
+import f from "../assets/img/caixa-bottle.png";
+
+const posts = [
+  { src: a, alt: "Mão alcançando o frasco SkinBoost sobre pedestal." },
+  { src: b, alt: "Cliente aplicando o produto em luz natural." },
+  { src: c, alt: "Embalagem SkinBoost em composição clean." },
+  { src: d, alt: "Três clientes com os produtos SkinBoost." },
+  { src: e, alt: "A linha SkinBoost completa." },
+  { src: f, alt: "Caixa e frasco SkinBoost em estúdio." },
+];
+---
+
+<section class="so band-sm" id="social">
+  <div class="shell">
+    <div class="so__h reveal">
+      <h2 class="h3 so__t">Acompanhe no Instagram</h2>
+      <a class="btn btn-ghost so__cta" href="#social">{brand.instagram}<Arrow /></a>
+    </div>
+
+    <ul class="so__grid">
+      {
+        posts.map((p, i) => (
+          <li class="reveal" style={`--d:${i * 50}ms`}>
+            <Image src={p.src} alt={p.alt} widths={[240, 420, 620]} sizes="(min-width: 860px) 16vw, 42vw" quality={74} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .so {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-line-soft);
+  }
+  .so__h {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .so__t {
+    font-weight: 600;
+  }
+  .so__cta {
+    margin-left: auto;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.875rem;
+  }
+  .so__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.2vw, 0.85rem);
+  }
+  .so__grid li {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .so__grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 900ms var(--ease-studio);
+  }
+  .so__grid li:hover img {
+    transform: scale(1.04);
+  }
+  @media (min-width: 600px) {
+    .so__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 860px) {
+    .so__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+</style>

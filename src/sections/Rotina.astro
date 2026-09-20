@@ -1,0 +1,587 @@
+---
+import Shead from "../components/Shead.astro";
+import Arrow from "../components/Arrow.astro";
+import { produtos } from "../data/site";
+
+/** Continuação da conversa do hero: três perguntas e a rotina montada. */
+const perguntas = [
+  {
+    id: "objetivo",
+    t: "O que você quer cuidar primeiro?",
+    o: [
+      { v: "oleosidade", t: "Oleosidade e brilho" },
+      { v: "ressecamento", t: "Ressecamento e repuxamento" },
+      { v: "marcas", t: "Marcas e textura" },
+      { v: "nao-sei", t: "Ainda não sei" },
+    ],
+  },
+  {
+    id: "tempo",
+    t: "Quanto tempo a rotina pode levar?",
+    o: [
+      { v: "rapido", t: "Menos de 2 minutos" },
+      { v: "medio", t: "Até 5 minutos" },
+      { v: "tenho", t: "Tenho tempo de sobra" },
+    ],
+  },
+  {
+    id: "reacao",
+    t: "Sua pele reage a produto novo?",
+    o: [
+      { v: "reage", t: "Sim, com facilidade" },
+      { v: "asvezes", t: "Às vezes" },
+      { v: "nao", t: "Não costuma" },
+    ],
+  },
+];
+---
+
+<section class="rot band" id="rotina">
+  <div class="shell">
+    <Shead n="03" label="Sua rotina" />
+
+    <div class="rot__top">
+      <h2 class="d2 reveal">Três perguntas.<br /><em>Uma rotina sua.</em></h2>
+      <p class="lede reveal" style="--d:90ms">
+        No fim você vê o que entra, o que fica de fora e quanto custa.
+      </p>
+    </div>
+
+    <div class="rot__stage reveal" style="--d:140ms">
+      <form class="q" id="q">
+        <div class="q__track" aria-hidden="true">
+          {perguntas.map(() => <span class="q__tick"></span>)}
+        </div>
+        <p class="label q__count" id="q-count" aria-live="polite">Pergunta 1 de 3</p>
+
+        {
+          perguntas.map((p, i) => (
+            <fieldset class="q__step" hidden={i !== 0}>
+              <legend class="h3 q__legend">{p.t}</legend>
+              <div class="q__opts">
+                {p.o.map((o) => (
+                  <label class="opt">
+                    <input type="radio" name={p.id} value={o.v} />
+                    <span class="opt__d" aria-hidden="true" />
+                    <span>{o.t}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+
+        <div class="q__act">
+          <button type="button" class="btn btn-ghost" id="q-back" hidden>Voltar</button>
+          <button type="button" class="btn btn-boost" id="q-next" disabled>
+            <span id="q-next-t">Continuar</span><Arrow />
+          </button>
+          <button type="button" class="label link-draw q__reset" id="q-reset" hidden>
+            Recomeçar
+          </button>
+        </div>
+      </form>
+
+      <aside class="res" id="res">
+        <p class="label label-ink" id="res-t">Sua rotina aparece aqui</p>
+
+        <div id="res-empty">
+          <p class="txt-md res__hint">
+            Toda rotina começa pela limpeza. O que muda é o que vem depois — e se vem.
+          </p>
+          <ul class="seed">
+            {
+              produtos.map((p) => (
+                <li>
+                  <span class="label">{p.etapa}</span>
+                  <span class="seed__n">{p.nome}</span>
+                  <span class="seed__p">R$ {p.preco}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div id="res-out" hidden>
+          <ol class="lista" id="lista"></ol>
+          <div class="fora" id="fora" hidden>
+            <p class="label label-ink">O que ficou de fora</p>
+            <div id="fora-b"></div>
+          </div>
+          <div class="tot">
+            <span class="label">Total</span>
+            <span class="tot__v" id="tot-v">—</span>
+          </div>
+          <a href="#produtos" class="btn btn-boost tot__cta">Adicionar à sacola<Arrow /></a>
+          <p class="label tot__n">Frete grátis acima de R$ 199 · 30 dias para devolver</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="application/json" id="cat" set:html={JSON.stringify(produtos)} is:inline />
+</section>
+
+<style>
+  .rot {
+    background: var(--color-surface);
+  }
+  .rot em {
+    font-style: normal;
+    color: var(--color-forest-mid);
+  }
+  .rot__top {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .rot__stage {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  /* ---- perguntas ---- */
+  .q {
+    background: var(--color-sc-low);
+    border-radius: var(--radius-panel);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .q__track {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 1.25rem;
+  }
+  .q__tick {
+    height: 3px;
+    flex: 1;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-dim);
+    transition: background 420ms var(--ease-studio);
+  }
+  .q__tick.on {
+    background: var(--color-boost-600);
+  }
+  .q__count {
+    margin-bottom: 1.5rem;
+  }
+  .q__step {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+  .q__legend {
+    padding: 0;
+    max-width: 22ch;
+  }
+  .q__opts {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-xs);
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition:
+      box-shadow 280ms var(--ease-studio),
+      transform 280ms var(--ease-studio);
+  }
+  .opt:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateX(2px);
+  }
+  .opt input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .opt__d {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    border-radius: var(--radius-pill);
+    border: 1.4px solid var(--color-sage);
+    transition:
+      background 240ms var(--ease-studio),
+      border-color 240ms var(--ease-studio),
+      box-shadow 240ms var(--ease-studio);
+  }
+  .opt input:checked ~ .opt__d {
+    background: var(--color-boost);
+    border-color: var(--color-boost-600);
+    box-shadow: inset 0 0 0 3px var(--color-surface);
+  }
+  .opt input:focus-visible ~ .opt__d {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+  .q__act {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+  }
+  .q__reset {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* ---- resultado ---- */
+  .res {
+    background: var(--color-forest);
+    color: var(--color-ivory);
+    border-radius: var(--radius-panel);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .res .label {
+    color: var(--color-boost);
+  }
+  .res__hint {
+    margin-top: 1rem;
+    color: color-mix(in srgb, var(--color-ivory) 74%, transparent);
+  }
+  .seed {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  .seed li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 24%, transparent);
+  }
+  .seed__n {
+    font-weight: 500;
+  }
+  .seed__p {
+    margin-left: auto;
+    font-size: 0.875rem;
+    color: color-mix(in srgb, var(--color-ivory) 74%, transparent);
+  }
+  .tot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1.1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 30%, transparent);
+  }
+  .tot__v {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+  .tot__cta {
+    margin-top: 1.1rem;
+    width: 100%;
+  }
+  .tot__n {
+    margin-top: 0.8rem;
+    text-align: center;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: color-mix(in srgb, var(--color-ivory) 60%, transparent) !important;
+  }
+  .fora {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--color-ink) 42%, transparent);
+  }
+  .fora > div {
+    margin-top: 0.6rem;
+  }
+
+  @media (min-width: 900px) {
+    .rot__top {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      align-items: end;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .rot__stage {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+</style>
+
+<style is:global>
+  /* Itens criados em runtime não recebem o escopo do Astro. */
+  #res .lista {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+  #res .lista li {
+    padding: 0.9rem 0;
+    border-top: 1px solid color-mix(in srgb, #99b69d 24%, transparent);
+  }
+  #res .lista li:first-child {
+    border-top: 0;
+    padding-top: 0.25rem;
+  }
+  #res .li__h {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  #res .li__n {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  #res .li__p {
+    margin-left: auto;
+    font-size: 0.875rem;
+  }
+  #res .li__w {
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, #f8f5ed 72%, transparent);
+    max-width: 44ch;
+  }
+  #res .li__f {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, #c8e76f 18%, transparent);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c8e76f;
+  }
+  #res .fx {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, #f8f5ed 74%, transparent);
+  }
+  #res .fx + .fx {
+    margin-top: 0.5rem;
+  }
+  #res .fx b {
+    font-weight: 600;
+    color: #f8f5ed;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById("q");
+    if (!form) return;
+    var cat = JSON.parse(document.getElementById("cat").textContent);
+    var by = {};
+    cat.forEach(function (p) {
+      by[p.id] = p;
+    });
+
+    var steps = [].slice.call(form.querySelectorAll(".q__step"));
+    var ticks = [].slice.call(form.querySelectorAll(".q__tick"));
+    var count = document.getElementById("q-count");
+    var next = document.getElementById("q-next");
+    var nextT = document.getElementById("q-next-t");
+    var back = document.getElementById("q-back");
+    var reset = document.getElementById("q-reset");
+    var resT = document.getElementById("res-t");
+    var empty = document.getElementById("res-empty");
+    var out = document.getElementById("res-out");
+    var lista = document.getElementById("lista");
+    var fora = document.getElementById("fora");
+    var foraB = document.getElementById("fora-b");
+    var totV = document.getElementById("tot-v");
+
+    var i = 0;
+    var r = { objetivo: "", tempo: "", reacao: "" };
+    var nomes = ["objetivo", "tempo", "reacao"];
+    var brl = function (n) {
+      return "R$ " + n.toLocaleString("pt-BR");
+    };
+
+    function paint() {
+      steps.forEach(function (s, k) {
+        s.hidden = k !== i;
+      });
+      ticks.forEach(function (t, k) {
+        t.classList.toggle("on", k <= i);
+      });
+      count.textContent = "Pergunta " + (i + 1) + " de 3";
+      back.hidden = i === 0;
+      next.disabled = !r[nomes[i]];
+      nextT.textContent = i === 2 ? "Ver minha rotina" : "Continuar";
+    }
+
+    form.addEventListener("change", function (e) {
+      if (!e.target.name) return;
+      r[e.target.name] = e.target.value;
+      next.disabled = false;
+    });
+
+    next.addEventListener("click", function () {
+      if (!r[nomes[i]]) return;
+      if (i < 2) {
+        i++;
+        paint();
+        steps[i].querySelector("input").focus();
+      } else montar();
+    });
+    back.addEventListener("click", function () {
+      if (i > 0) {
+        i--;
+        paint();
+      }
+    });
+    reset.addEventListener("click", function () {
+      form.reset();
+      r = { objetivo: "", tempo: "", reacao: "" };
+      i = 0;
+      out.hidden = true;
+      empty.hidden = false;
+      resT.textContent = "Sua rotina aparece aqui";
+      reset.hidden = true;
+      ticks.forEach(function (t) {
+        t.classList.remove("on");
+      });
+      paint();
+    });
+
+    document.addEventListener("sb:objetivo", function (e) {
+      var el = form.querySelector('input[name="objetivo"][value="' + e.detail.objetivo + '"]');
+      if (!el) return;
+      el.checked = true;
+      r.objetivo = e.detail.objetivo;
+      i = 1;
+      paint();
+    });
+
+    function montar() {
+      var o = r.objetivo,
+        t = r.tempo,
+        re = r.reacao;
+      var itens = [],
+        fx = [];
+
+      itens.push({
+        id: "cleanse",
+        w: "A base de qualquer rotina: prepara a pele para o que vem depois.",
+      });
+
+      var pedeSerum = o === "oleosidade" || o === "marcas";
+      var temTempo = t !== "rapido";
+
+      if (pedeSerum && temTempo) {
+        var it = {
+          id: "balance",
+          w:
+            o === "oleosidade"
+              ? "Niacinamida a 5% responde direto à oleosidade que você declarou."
+              : "É o item de ativo da linha, indicado para marcas e textura.",
+        };
+        if (re === "reage") {
+          it.f = "Dias alternados";
+          it.w += " Como sua pele reage fácil, comece em dias alternados.";
+        } else if (re === "asvezes") it.f = "Comece 3× por semana";
+        itens.push(it);
+      } else if (pedeSerum) {
+        fx.push({
+          n: "Balance",
+          m: "com menos de 2 minutos, três etapas não se sustentam.",
+          e: by.balance.preco,
+        });
+      } else if (o === "nao-sei") {
+        fx.push({
+          n: "Balance",
+          m: "sem um objetivo definido, o sérum seria chute. A gente revisa no primeiro check-in.",
+          e: by.balance.preco,
+        });
+      } else {
+        fx.push({
+          n: "Balance",
+          m: "seu objetivo é ressecamento, e este sérum responde a oleosidade e textura.",
+          e: by.balance.preco,
+        });
+      }
+
+      var temSerum = itens.some(function (x) {
+        return x.id === "balance";
+      });
+      if (o === "ressecamento") {
+        itens.push({ id: "comfort", w: "Responde direto ao ressecamento que você relatou." });
+      } else if (!temSerum || temTempo) {
+        itens.push({
+          id: "comfort",
+          w: temSerum
+            ? "Fecha a rotina depois do sérum e segura o conforto no dia."
+            : "Em dois passos, a hidratação é o que mais muda o seu dia.",
+        });
+      } else {
+        fx.push({ n: "Comfort", m: "a rotina parou em dois itens pelo tempo disponível.", e: by.comfort.preco });
+      }
+
+      lista.innerHTML = itens
+        .map(function (x, k) {
+          var p = by[x.id];
+          return (
+            '<li><span class="label">0' +
+            (k + 1) +
+            " · " +
+            p.funcao +
+            " · " +
+            p.volume +
+            '</span><div class="li__h"><span class="li__n">' +
+            p.nome +
+            '</span><span class="li__p">' +
+            brl(p.preco) +
+            '</span></div><p class="li__w">' +
+            x.w +
+            "</p>" +
+            (x.f ? '<span class="li__f">' + x.f + "</span>" : "") +
+            "</li>"
+          );
+        })
+        .join("");
+
+      if (fx.length) {
+        fora.hidden = false;
+        foraB.innerHTML = fx
+          .map(function (f) {
+            return (
+              '<p class="fx"><b>' + f.n + "</b> ficou de fora: " + f.m + " Economia de " + brl(f.e) + ".</p>"
+            );
+          })
+          .join("");
+      } else fora.hidden = true;
+
+      totV.textContent = brl(
+        itens.reduce(function (s, x) {
+          return s + by[x.id].preco;
+        }, 0),
+      );
+
+      empty.hidden = true;
+      out.hidden = false;
+      reset.hidden = false;
+      resT.textContent = "Sua rotina";
+      resT.setAttribute("tabindex", "-1");
+      resT.focus();
+    }
+
+    paint();
+  })();
+</script>

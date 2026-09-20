@@ -1,0 +1,133 @@
+---
+import { Image } from "astro:assets";
+import Shead from "../components/Shead.astro";
+import { depoimentos } from "../data/site";
+import lucas from "../assets/img/persona-lucas.png";
+import marina from "../assets/img/persona-marina.png";
+import denise from "../assets/img/persona-denise.png";
+
+const fotos = [lucas, marina, denise];
+const alts = [
+  "Retrato de Lucas, cliente SkinBoost.",
+  "Retrato de Marina, cliente SkinBoost.",
+  "Retrato de Denise, cliente SkinBoost.",
+];
+---
+
+<section class="dp band">
+  <div class="shell">
+    <Shead n="07" label="Quem já mudou de rotina" />
+
+    <div class="dp__top">
+      <h2 class="d2 reveal">O cuidado faz<br /><em>parte da vida.</em></h2>
+    </div>
+
+    <ul class="dp__grid" tabindex="0" role="list" aria-label="Depoimentos de clientes">
+      {
+        depoimentos.map((d, i) => (
+          <li class="dc reveal" style={`--d:${i * 80}ms`}>
+            <div class="dc__img">
+              <Image
+                src={fotos[i]}
+                alt={alts[i]}
+                widths={[340, 520, 760]}
+                sizes="(min-width: 860px) 31vw, 78vw"
+                quality={78}
+              />
+            </div>
+            <blockquote class="dc__q">{d.fala}</blockquote>
+            <div class="dc__f">
+              <p class="dc__n">
+                {d.nome}, {d.idade}
+              </p>
+              <p class="label">
+                {d.local} · {d.rotina}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dp {
+    background: var(--color-surface);
+  }
+  .dp em {
+    font-style: normal;
+    color: var(--color-forest-mid);
+  }
+  .dp__top {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .dp__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+  }
+  .dp__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dc {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-panel);
+    background: var(--color-sc-low);
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+  }
+  .dc__img img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 14%;
+  }
+  .dc__q {
+    margin: 0;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 2.4vw, 1.75rem) 0;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.42;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    flex: 1;
+  }
+  .dc__q::before {
+    content: "“";
+  }
+  .dc__q::after {
+    content: "”";
+  }
+  .dc__f {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.25rem clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 2.4vw, 1.75rem);
+  }
+  .dc__n {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 860px) {
+    .dp__grid {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+</style>

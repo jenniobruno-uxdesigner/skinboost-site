@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+import Shead from "../components/Shead.astro";
+import Icon from "../components/Icon.astro";
+import { confianca, ficha } from "../data/site";
+import rotulo from "../assets/img/rotulo-macro.png";
+---
+
+<section class="cf2 band" id="confianca">
+  <div class="shell">
+    <Shead n="08" label="Clareza também é cuidado" />
+
+    <div class="cf2__grid">
+      <div class="cf2__l">
+        <h2 class="d2 reveal">Confiança não é um selo.<br /><em>É poder entender.</em></h2>
+
+        <ul class="pil">
+          {
+            confianca.map((c, i) => (
+              <li class="reveal" style={`--d:${i * 70}ms`}>
+                <Icon name={c.icon} size={22} />
+                <div>
+                  <p class="h5 pil__t">{c.t}</p>
+                  <p class="txt-md">{c.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <aside class="cf2__r reveal" style="--d:120ms">
+        <div class="cf2__img">
+          <Image
+            src={rotulo}
+            alt="Detalhe do rótulo SkinBoost Comfort impresso em papel texturizado."
+            widths={[420, 680, 980]}
+            sizes="(min-width: 1000px) 38vw, 92vw"
+            quality={80}
+          />
+        </div>
+        <dl class="ficha">
+          {
+            ficha.map((f) => (
+              <div>
+                <dt class="label">{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cf2 {
+    background: var(--color-sage-50);
+  }
+  .cf2 em {
+    font-style: normal;
+    color: var(--color-forest-mid);
+  }
+  .cf2__grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .pil {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .pil li {
+    display: flex;
+    gap: 1rem;
+  }
+  .pil :global(svg) {
+    flex: none;
+    color: var(--color-forest);
+    margin-top: 2px;
+  }
+  .pil__t {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .cf2__r {
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    align-self: start;
+  }
+  .cf2__img img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .ficha {
+    margin: 0;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    display: grid;
+  }
+  .ficha > div {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  .ficha > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .ficha > div:first-child {
+    padding-top: 0;
+  }
+  .ficha dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 1000px) {
+    .cf2__grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: clamp(3rem, 6vw, 5rem);
+    }
+    .pil {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+</style>

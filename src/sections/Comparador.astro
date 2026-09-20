@@ -1,0 +1,218 @@
+---
+import { Image } from "astro:assets";
+import Shead from "../components/Shead.astro";
+import Arrow from "../components/Arrow.astro";
+import par from "../assets/img/comparativo.png";
+
+/**
+ * Antes/depois arrastável. O arquivo de origem já é um par lado a lado:
+ * a camada da esquerda mostra a borda esquerda, a da direita a borda direita.
+ */
+---
+
+<section class="cmp band">
+  <div class="shell">
+    <Shead n="06" label="Seu cuidado, ao longo do tempo" />
+
+    <div class="cmp__grid">
+      <div class="cmp__l">
+        <h2 class="d2 reveal">Cada pele<br /><em>tem seu tempo.</em></h2>
+        <p class="lede cmp__lede reveal" style="--d:90ms">
+          Observar, entender, ajustar. O check-in mensal acompanha o que mudou — e o que não
+          precisa mudar.
+        </p>
+        <a href="#duvidas" class="btn cmp__cta reveal" style="--d:150ms">
+          Conhecer o check-in<Arrow />
+        </a>
+        <p class="label cmp__legal reveal">
+          Imagem ilustrativa · resultados variam de pessoa para pessoa
+        </p>
+      </div>
+
+      <figure class="cmp__fig reveal" style="--d:120ms">
+        <div class="ba" id="ba">
+          <div class="ba__layer ba__layer--a">
+            <Image src={par} alt="Pele antes do uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
+          </div>
+          <div class="ba__layer ba__layer--b" id="ba-b">
+            <Image src={par} alt="Pele após 28 dias de uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
+          </div>
+
+          <span class="ba__tag ba__tag--a">Antes</span>
+          <span class="ba__tag ba__tag--b">28 dias</span>
+
+          <div class="ba__handle" id="ba-h" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <label class="sr-only" for="ba-r">Comparar antes e depois</label>
+          <input type="range" id="ba-r" min="0" max="100" value="52" step="1" />
+        </div>
+        <figcaption class="label cmp__cap">Arraste para comparar</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cmp {
+    background: var(--color-sc-med);
+  }
+  .cmp__fig {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 34rem;
+  }
+  .cmp em {
+    font-style: normal;
+    color: var(--color-forest-mid);
+  }
+  .cmp__grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .cmp__lede {
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+  .cmp__cta {
+    margin-top: 1.5rem;
+  }
+  .cmp__legal {
+    margin-top: 1.5rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+
+  /* O arquivo de origem tem os dois retratos lado a lado. A proporção do
+     quadro precisa bater com a de UMA metade para cada camada enquadrar um
+     rosto só — por isso 9/10 em todos os tamanhos. */
+  .ba {
+    position: relative;
+    aspect-ratio: 9 / 10;
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    touch-action: pan-y;
+  }
+  .ba__layer {
+    position: absolute;
+    inset: 0;
+  }
+  .ba__layer :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ba__layer--a :global(img) {
+    object-position: 0% 50%;
+  }
+  .ba__layer--b {
+    clip-path: inset(0 0 0 var(--x, 52%));
+  }
+  .ba__layer--b :global(img) {
+    object-position: 100% 50%;
+  }
+
+  .ba__tag {
+    position: absolute;
+    top: 0.9rem;
+    z-index: 3;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .ba__tag--a {
+    left: 0.9rem;
+  }
+  .ba__tag--b {
+    right: 0.9rem;
+    background: var(--color-boost);
+  }
+
+  .ba__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x, 52%);
+    width: 2px;
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .ba__handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+  .ba__handle span::before,
+  .ba__handle span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border: 1.4px solid var(--color-ink);
+    border-width: 1.4px 1.4px 0 0;
+  }
+  .ba__handle span::before {
+    left: 13px;
+    transform: translateY(-50%) rotate(-135deg);
+  }
+  .ba__handle span::after {
+    right: 13px;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .ba input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: 4;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .ba:focus-within .ba__handle span {
+    outline: 2px solid var(--color-boost-600);
+    outline-offset: 3px;
+  }
+
+  .cmp__cap {
+    margin-top: 0.85rem;
+    text-align: right;
+  }
+
+  @media (min-width: 1000px) {
+    .cmp__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+      gap: clamp(3rem, 6vw, 5rem);
+    }
+
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var box = document.getElementById("ba");
+    if (!box) return;
+    var r = document.getElementById("ba-r");
+    var set = function () {
+      box.style.setProperty("--x", r.value + "%");
+    };
+    r.addEventListener("input", set);
+    set();
+  })();
+</script>
