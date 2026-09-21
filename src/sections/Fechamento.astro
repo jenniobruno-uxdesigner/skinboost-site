@@ -2,14 +2,14 @@
 import { Image } from "astro:assets";
 import Arrow from "../components/Arrow.astro";
 import Icon from "../components/Icon.astro";
-import luz from "../assets/img/ritual-luz.png";
+import luz from "../assets/img/fechamento-comfort.webp";
 ---
 
 <section class="fim lightcut lightcut--side on-dark">
   <Image
     src={luz}
-    alt="Cliente aplicando o produto SkinBoost no rosto em luz natural."
-    widths={[760, 1200, 1800]}
+    alt="Cliente encostando o frasco SkinBoost Comfort no rosto, em luz quente de fim de tarde."
+    widths={[760, 1100, 1482]}
     sizes="100vw"
     quality={74}
   />
@@ -44,7 +44,7 @@ import luz from "../assets/img/ritual-luz.png";
     overflow: hidden;
   }
   .fim :global(img) {
-    object-position: 58% 32%;
+    object-position: 62% 30%;
   }
   .fim__in {
     position: relative;
@@ -76,6 +76,26 @@ import luz from "../assets/img/ritual-luz.png";
     text-transform: none;
     letter-spacing: 0.01em;
     color: color-mix(in srgb, var(--color-ivory) 62%, transparent);
+  }
+  /* Nesta foto o rosto e o frasco ficam à direita do quadro; quando a tela
+     estreita, o corte vira horizontal e o recorte precisa segui-los — mas
+     sem ir até o rosto, que é a parte mais clara e derrubava o contraste do
+     texto. Em 62% sobra a parede escura, o frasco e a borda do rosto.
+     Junto vai um véu um pouco mais firme: medido em 375px, o h2 sai de 2,40
+     para 5,35 e o apoio de 3,63 para 4,98. */
+  @media (max-width: 700px) {
+    .fim :global(img) {
+      object-position: 62% 34%;
+    }
+    .fim::after {
+      background: linear-gradient(
+        to top,
+        color-mix(in srgb, var(--color-ink) 94%, transparent) 0%,
+        color-mix(in srgb, var(--color-ink) 82%, transparent) 46%,
+        color-mix(in srgb, var(--color-ink) 34%, transparent) 74%,
+        transparent 96%
+      );
+    }
   }
   @media (max-width: 560px) {
     .fim__a .btn {
