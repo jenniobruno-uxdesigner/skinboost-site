@@ -22,7 +22,7 @@ import par from "../assets/img/comparativo.png";
           precisa mudar.
         </p>
         <a href="#duvidas" class="btn cmp__cta reveal" style="--d:150ms">
-          Conhecer o check-in<Arrow />
+          Conhecer check-in<Arrow />
         </a>
         <p class="label cmp__legal reveal">
           Imagem ilustrativa · resultados variam de pessoa para pessoa
@@ -30,23 +30,25 @@ import par from "../assets/img/comparativo.png";
       </div>
 
       <figure class="cmp__fig reveal" style="--d:120ms">
-        <div class="ba" id="ba">
-          <div class="ba__layer ba__layer--a">
-            <Image src={par} alt="Pele antes do uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
-          </div>
-          <div class="ba__layer ba__layer--b" id="ba-b">
-            <Image src={par} alt="Pele após 28 dias de uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
-          </div>
+        <div class="halo">
+          <div class="ba" id="ba">
+            <div class="ba__layer ba__layer--a">
+              <Image src={par} alt="Pele antes do uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
+            </div>
+            <div class="ba__layer ba__layer--b" id="ba-b">
+              <Image src={par} alt="Pele após 28 dias de uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
+            </div>
 
-          <span class="ba__tag ba__tag--a">Antes</span>
-          <span class="ba__tag ba__tag--b">28 dias</span>
+            <span class="ba__tag ba__tag--a">Antes</span>
+            <span class="ba__tag ba__tag--b">28 dias</span>
 
-          <div class="ba__handle" id="ba-h" aria-hidden="true">
-            <span></span>
+            <div class="ba__handle" id="ba-h" aria-hidden="true">
+              <span></span>
+            </div>
+
+            <label class="sr-only" for="ba-r">Comparar antes e depois</label>
+            <input type="range" id="ba-r" min="0" max="100" value="52" step="1" />
           </div>
-
-          <label class="sr-only" for="ba-r">Comparar antes e depois</label>
-          <input type="range" id="ba-r" min="0" max="100" value="52" step="1" />
         </div>
         <figcaption class="label cmp__cap">Arraste para comparar</figcaption>
       </figure>
@@ -121,8 +123,8 @@ import par from "../assets/img/comparativo.png";
     border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--color-surface) 92%, transparent);
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-ink);
   }

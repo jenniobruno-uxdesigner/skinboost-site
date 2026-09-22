@@ -17,6 +17,9 @@ comprovado antes de publicar.
 | Frete grátis acima de R$ 199, 30 dias para devolver | política de exemplo | política comercial real |
 | Instagram / TikTok / YouTube | âncoras internas | perfis reais |
 | Chat e "Adicionar" | rodam no navegador, sem backend | assistente e carrinho reais |
+| Seção "Simples por fora" (chat de exemplo) | conversa roteirizada, custo total R$ 218, check-in de 30 dias com "Melhorou" | falas e fluxo do assistente real; periodicidade real do check-in |
+| Depoimentos — estrelas | 5 de 5 em todos os depoimentos | avaliação real e verificável; sem média inventada |
+| Fotos de produto sem fundo (vitrine) | PNGs gerados por IA | fotografia de produto real |
 
 **Restrições a manter mesmo com dados reais:** nenhuma promessa de eficácia ou prazo, nenhum
 "aprovado pela Anvisa" como selo genérico, nenhum diagnóstico, nenhum score de beleza.

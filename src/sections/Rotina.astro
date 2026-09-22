@@ -40,7 +40,7 @@ const perguntas = [
   <div class="shell">
     <Shead n="03" label="Sua rotina" />
 
-    <div class="rot__top">
+    <div class="rot__top split-2">
       <h2 class="d2 reveal">Três perguntas.<br /><em>Uma rotina sua.</em></h2>
       <p class="lede reveal" style="--d:90ms">
         No fim você vê o que entra, o que fica de fora e quanto custa.
@@ -112,7 +112,7 @@ const perguntas = [
             <span class="label">Total</span>
             <span class="tot__v" id="tot-v">—</span>
           </div>
-          <a href="#produtos" class="btn btn-boost tot__cta">Adicionar à sacola<Arrow /></a>
+          <a href="#produtos" class="btn btn-boost tot__cta">Ver produtos<Arrow /></a>
           <p class="label tot__n">Frete grátis acima de R$ 199 · 30 dias para devolver</p>
         </div>
       </aside>
@@ -132,7 +132,7 @@ const perguntas = [
   }
   .rot__top {
     display: grid;
-    gap: 1.25rem;
+    row-gap: 1.25rem;
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
   .rot__stage {
@@ -187,7 +187,7 @@ const perguntas = [
     background: var(--color-surface);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-xs);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     cursor: pointer;
     transition:
       box-shadow 280ms var(--ease-studio),
@@ -309,15 +309,11 @@ const perguntas = [
   }
 
   @media (min-width: 900px) {
-    /* Mesmas trilhas e mesmo gap do palco abaixo: assim o texto de apoio
-       começa exatamente na borda esquerda do card. */
-    .rot__top {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: end;
-      gap: clamp(1rem, 2vw, 1.5rem);
-    }
+    /* Metades iguais e o mesmo respiro do topo (.split-2): o texto de apoio
+       começa exatamente na borda esquerda do card de resultado. */
     .rot__stage {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--split-gap);
     }
   }
 </style>
@@ -331,7 +327,11 @@ const perguntas = [
   }
   #res .lista li {
     padding: 0.9rem 0;
-    border-top: 1px solid color-mix(in srgb, #99b69d 24%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--color-sage) 24%, transparent);
+  }
+  /* eyebrow "01 · Limpeza · 150 ml": sage-100 sobre o forest (~5:1) */
+  #res .lista .label {
+    color: var(--color-sage-100);
   }
   #res .lista li:first-child {
     border-top: 0;
@@ -355,32 +355,32 @@ const perguntas = [
     margin-top: 0.4rem;
     font-size: 0.8125rem;
     line-height: 1.55;
-    color: color-mix(in srgb, #f8f5ed 72%, transparent);
+    color: color-mix(in srgb, var(--color-ivory) 72%, transparent);
     max-width: 44ch;
   }
   #res .li__f {
     display: inline-block;
     margin-top: 0.6rem;
     padding: 0.2rem 0.55rem;
-    border-radius: 9999px;
-    background: color-mix(in srgb, #c8e76f 18%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-boost) 18%, transparent);
     font-size: 0.6875rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #c8e76f;
+    color: var(--color-boost);
   }
   #res .fx {
     font-size: 0.8125rem;
     line-height: 1.55;
-    color: color-mix(in srgb, #f8f5ed 74%, transparent);
+    color: color-mix(in srgb, var(--color-ivory) 74%, transparent);
   }
   #res .fx + .fx {
     margin-top: 0.5rem;
   }
   #res .fx b {
     font-weight: 600;
-    color: #f8f5ed;
+    color: var(--color-ivory);
   }
 </style>
 

@@ -84,20 +84,17 @@ export const passos = [
   {
     n: "01",
     t: "Comece com uma conversa",
-    d: "Conte seus objetivos, seus hábitos e o que você já usa. Uma foto pode completar — você decide.",
-    tags: ["Objetivos e hábitos", "Produtos em uso", "Foto opcional"],
+    d: "Objetivos, hábitos e o que já está na pia. Foto só se quiser.",
   },
   {
     n: "02",
     t: "Entenda cada escolha",
-    d: "Cada item explica a função, o motivo da seleção e o que ficou de fora — com o custo total à vista.",
-    tags: ["O papel de cada item", "Alternativas", "Custo total"],
+    d: "Função, motivo e o que ficou de fora, com o custo total à vista.",
   },
   {
     n: "03",
     t: "Encontre seu ritmo",
-    d: "Conte como foi o uso e reveja o próximo passo. Um novo contexto pode mudar a recomendação.",
-    tags: ["Check-in mensal", "Revisão do próximo passo", "Dados sob seu controle"],
+    d: "Um check-in por mês ajusta o próximo passo.",
   },
 ];
 
@@ -152,18 +149,18 @@ export const depoimentos = [
 export const confianca = [
   {
     icon: "flask",
-    t: "O que está no produto",
-    d: "Fórmula completa, origem e responsável técnico na página de cada item.",
+    t: "O que está no produto.",
+    d: "Origem, composição e evidências acessíveis para uma escolha informada.",
   },
   {
     icon: "spark",
-    t: "O que orienta a escolha",
-    d: "Catálogo revisado por farmacêutica e regras que você pode ler.",
+    t: "O que orienta a escolha.",
+    d: "A IA organiza e explica. O catálogo e regras revisadas delimitam a recomendação proposta.",
   },
   {
-    icon: "shield",
-    t: "Onde estão os limites",
-    d: "Skincare com contexto. Sem diagnóstico e sem promessa de pele perfeita.",
+    icon: "care",
+    t: "Onde estão os limites.",
+    d: "Skincare com contexto. Sem diagnósticos, fórmulas inventadas ou promessas de pele perfeita.",
   },
 ];
 

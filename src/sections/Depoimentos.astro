@@ -12,6 +12,8 @@ const alts = [
   "Retrato de Marina, cliente SkinBoost.",
   "Retrato de Denise, cliente SkinBoost.",
 ];
+const star =
+  "M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z";
 ---
 
 <section class="dp band">
@@ -22,34 +24,104 @@ const alts = [
       <h2 class="d2 reveal">O cuidado faz<br /><em>parte da vida.</em></h2>
     </div>
 
-    <ul class="dp__grid" tabindex="0" role="list" aria-label="Depoimentos de clientes">
+    <ul class="dp__deck" data-a="0" id="dp-deck" aria-label="Depoimentos de clientes">
       {
         depoimentos.map((d, i) => (
-          <li class="dc reveal" style={`--d:${i * 80}ms`}>
-            <div class="dc__img">
-              <Image
-                src={fotos[i]}
-                alt={alts[i]}
-                widths={[340, 520, 760]}
-                sizes="(min-width: 860px) 31vw, 78vw"
-                quality={78}
+          <li class:list={["dp__col reveal", { "is-on": i === 0 }]} style={`--d:${i * 80}ms`}>
+            <article class="dc">
+              <div class="dc__photo">
+                <Image
+                  src={fotos[i]}
+                  alt={alts[i]}
+                  widths={[380, 560, 820]}
+                  sizes="(min-width: 860px) 38vw, 92vw"
+                  quality={78}
+                />
+                <div class="dc__over" aria-hidden="true">
+                  <p class="dc__big">{d.fala}</p>
+                  <p class="dc__who">
+                    <Image src={fotos[i]} alt="" width={96} height={96} class="dc__av" />
+                    <span>
+                      {d.nome}, {d.idade}
+                      <small>{d.local}</small>
+                    </span>
+                  </p>
+                  <svg class="dc__mark" viewBox="0 0 64 48" aria-hidden="true">
+                    <path d="M0 48V28C0 12 8 3 24 0l3 7C17 10 13 16 13 24h12v24zm37 0V28c0-16 8-25 24-28l3 7c-10 3-14 9-14 17h12v24z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="dc__text">
+                <svg class="dc__stars" viewBox="0 0 120 24" role="img" aria-label="Avaliação 5 de 5">
+                  {[0, 1, 2, 3, 4].map((s) => <path d={star} transform={`translate(${s * 24} 0)`} />)}
+                </svg>
+                <blockquote class="dc__q">{d.fala}</blockquote>
+                <footer class="dc__f">
+                  <Image src={fotos[i]} alt="" width={96} height={96} class="dc__av" />
+                  <span>
+                    <strong>
+                      {d.nome}, {d.idade}
+                    </strong>
+                    <small>
+                      {d.local} · {d.rotina}
+                    </small>
+                  </span>
+                </footer>
+              </div>
+
+              <button
+                class="dc__hit"
+                type="button"
+                aria-pressed={i === 0 ? "true" : "false"}
+                aria-label={`Destacar depoimento de ${d.nome}`}
               />
-            </div>
-            <blockquote class="dc__q">{d.fala}</blockquote>
-            <div class="dc__f">
-              <p class="dc__n">
-                {d.nome}, {d.idade}
-              </p>
-              <p class="label">
-                {d.local} · {d.rotina}
-              </p>
-            </div>
+            </article>
+            <div class="dc__bar" aria-hidden="true"><span /></div>
           </li>
         ))
       }
     </ul>
   </div>
 </section>
+
+<script>
+  const deck = document.getElementById("dp-deck");
+  if (deck) {
+    const cols = Array.from(deck.querySelectorAll<HTMLLIElement>(".dp__col"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active = 0;
+
+    const show = (n: number) => {
+      active = (n + cols.length) % cols.length;
+      deck.dataset.a = String(active);
+      cols.forEach((col, i) => {
+        const on = i === active;
+        const bar = col.querySelector<HTMLElement>(".dc__bar span");
+        col.classList.remove("is-on");
+        if (bar) void bar.offsetWidth; // reinicia a animação da barra
+        col.classList.toggle("is-on", on);
+        col.querySelector(".dc__hit")?.setAttribute("aria-pressed", String(on));
+      });
+    };
+
+    cols.forEach((col, i) => {
+      col.querySelector(".dc__hit")?.addEventListener("click", () => show(i));
+      col.querySelector(".dc__bar span")?.addEventListener("animationend", () => {
+        if (!reduce && i === active) show(active + 1);
+      });
+    });
+
+    // só corre enquanto a seção está na tela
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => deck.classList.toggle("is-live", e.isIntersecting), {
+        threshold: 0, rootMargin: "-20% 0px -20% 0px",
+      }).observe(deck);
+    } else {
+      deck.classList.add("is-live");
+    }
+  }
+</script>
 
 <style>
   .dp {
@@ -63,71 +135,264 @@ const alts = [
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
-  .dp__grid {
+  /* ---------- deck ---------- */
+  .dp__deck {
+    --dur: 6s;
+    --t: 700ms;
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
-    gap: clamp(0.75rem, 2vw, 1.5rem);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: calc(-1 * var(--pad));
-    padding-inline: var(--pad);
+    gap: 0.75rem;
   }
-  .dp__grid::-webkit-scrollbar {
-    display: none;
+  .dp__col {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
   }
 
   .dc {
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
+    position: relative;
     border-radius: var(--radius-panel);
-    background: var(--color-sc-low);
     overflow: hidden;
-    box-shadow: var(--shadow-xs);
+    background: var(--color-sc-high);
+    min-height: 17rem;
+    transition:
+      min-height var(--t) var(--ease-studio),
+      background var(--t) var(--ease-studio);
   }
-  .dc__img img {
+  .is-on .dc {
+    min-height: 30rem;
+    background: var(--color-ink);
+  }
+
+  /* camada foto (destaque) */
+  .dc__photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--t) var(--ease-studio);
+  }
+  .dc__photo > img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
-    object-position: 50% 14%;
+    object-position: 50% 18%;
+    transform: scale(1.06);
+    transition: transform 1400ms var(--ease-studio);
   }
-  .dc__q {
-    margin: 0;
-    padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 2.4vw, 1.75rem) 0;
-    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-    line-height: 1.42;
+  .dc__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-ink) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 45%, transparent) 38%,
+      transparent 65%
+    );
+  }
+  .is-on .dc__photo {
+    opacity: 1;
+  }
+  .is-on .dc__photo > img {
+    transform: none;
+  }
+
+  .dc__over {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    color: var(--color-ivory);
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 500ms var(--ease-studio),
+      transform 500ms var(--ease-studio);
+  }
+  .is-on .dc__over {
+    opacity: 1;
+    transform: none;
+    transition-delay: 250ms;
+  }
+  .dc__big {
+    margin: 0 0 1.25rem;
+    max-width: 30ch;
+    font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+    line-height: 1.38;
     font-weight: 500;
     letter-spacing: -0.02em;
-    flex: 1;
   }
-  .dc__q::before {
-    content: "“";
+  .dc__who {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
   }
-  .dc__q::after {
-    content: "”";
+  .dc__who small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    opacity: 0.72;
+  }
+  .dc__mark {
+    position: absolute;
+    right: clamp(1.25rem, 2.2vw, 1.75rem);
+    bottom: clamp(1.25rem, 2.2vw, 1.75rem);
+    width: 3.25rem;
+    fill: color-mix(in srgb, var(--color-ivory) 22%, transparent);
+  }
+
+  /* camada texto (colunas laterais) */
+  .dc__text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    transition: opacity 400ms var(--ease-studio);
+    transition-delay: 250ms;
+  }
+  .is-on .dc__text {
+    opacity: 0;
+    transition-delay: 0ms;
+    pointer-events: none;
+  }
+  .dc__stars {
+    width: 6.25rem;
+    fill: var(--color-ink);
+    flex: none;
+  }
+  .dc__q {
+    margin: 1.1rem 0 1.5rem;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-ink-soft);
   }
   .dc__f {
-    display: grid;
-    gap: 0.3rem;
-    padding: 1.25rem clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 2.4vw, 1.75rem);
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
   }
-  .dc__n {
-    font-size: 0.9375rem;
+  .dc__f strong {
+    display: block;
     font-weight: 600;
+  }
+  .dc__f small {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--color-ink-muted);
+  }
+  .dc__av {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    object-fit: cover;
+    object-position: 50% 20%;
+    flex: none;
+  }
+
+  /* botão que cobre o card */
+  .dc__hit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 0;
+    padding: 0;
+    background: none;
+    border-radius: inherit;
+    cursor: pointer;
+  }
+  .is-on .dc__hit {
+    cursor: default;
+  }
+  .dc__hit:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: -4px;
+  }
+  .dp__col:not(.is-on) .dc {
+    transition:
+      min-height var(--t) var(--ease-studio),
+      background 300ms var(--ease-studio);
+  }
+  .dp__col:not(.is-on) .dc:hover {
+    background: var(--color-sage-50);
+  }
+
+  /* barra de progresso */
+  .dc__bar {
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--color-line);
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-studio);
+  }
+  .dc__bar span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--color-ink);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .is-on .dc__bar {
+    opacity: 1;
+  }
+  .is-on .dc__bar span {
+    animation: dp-fill var(--dur) linear forwards;
+    animation-play-state: paused;
+  }
+  .dp__deck.is-live .is-on .dc__bar span {
+    animation-play-state: running;
+  }
+  .dp__deck.is-live:hover .is-on .dc__bar span,
+  .dp__deck.is-live:has(:focus-visible) .is-on .dc__bar span {
+    animation-play-state: paused;
+  }
+  @keyframes dp-fill {
+    to {
+      transform: scaleX(1);
+    }
   }
 
   @media (min-width: 860px) {
-    .dp__grid {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      overflow: visible;
-      margin-inline: 0;
-      padding-inline: 0;
+    .dp__deck {
+      grid-template-columns: 1.45fr 1fr 1fr;
+      gap: clamp(0.75rem, 1.4vw, 1.125rem);
+      transition: grid-template-columns var(--t) var(--ease-studio);
+    }
+    .dp__deck[data-a="1"] {
+      grid-template-columns: 1fr 1.45fr 1fr;
+    }
+    .dp__deck[data-a="2"] {
+      grid-template-columns: 1fr 1fr 1.45fr;
+    }
+    .dc,
+    .is-on .dc {
+      min-height: clamp(28rem, 38vw, 33rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dp__deck,
+    .dc,
+    .dc__photo,
+    .dc__photo > img,
+    .dc__over,
+    .dc__text {
+      transition: none !important;
+    }
+    .dc__bar {
+      display: none;
     }
   }
 </style>

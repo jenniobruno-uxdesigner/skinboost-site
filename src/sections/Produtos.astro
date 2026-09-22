@@ -1,68 +1,269 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import Shead from "../components/Shead.astro";
 import Arrow from "../components/Arrow.astro";
 import { produtos } from "../data/site";
-import cleanse from "../assets/img/prod-cleanse.png";
-import balance from "../assets/img/prod-balance.png";
-import comfort from "../assets/img/prod-comfort.png";
+import cleanse from "../assets/img/prod-cleanse-cut.webp";
+import balance from "../assets/img/prod-balance-cut.webp";
+import comfort from "../assets/img/prod-comfort-cut.webp";
+import alaEsq from "../assets/img/cenario-esq.webp";
+import alaDir from "../assets/img/cenario-dir.webp";
 
+/**
+ * Vitrine em carrossel infinito: o produto em destaque no centro, o nome dele
+ * gigante atrás, e os vizinhos cortados nas bordas da tela (o "falso chão").
+ * A barra de progresso do card leva ao próximo; setas, clique no vizinho,
+ * teclado e arraste também navegam.
+ *
+ * O cenário é a mesma foto cortada em duas alas (esquerda e direita); o centro
+ * fica livre na cor da parede da foto, que é o sage-50.
+ */
 const fotos = { cleanse, balance, comfort };
 const alts: Record<string, string> = {
-  cleanse: "Frasco SkinBoost Cleanse sobre superfície verde com sombra de folhagem.",
-  balance: "Frasco SkinBoost Balance sobre pedestal de pedra clara.",
-  comfort: "Frasco SkinBoost Comfort sobre pedestal verde com sombra de folhagem.",
+  cleanse: "Duas bisnagas SkinBoost Cleanse, uma em pé e outra deitada.",
+  balance: "Frasco SkinBoost Balance ao lado da caixa.",
+  comfort: "Frasco SkinBoost Comfort.",
 };
+const esq = await getImage({ src: alaEsq, width: 640, format: "webp" });
+const dir = await getImage({ src: alaDir, width: 754, format: "webp" });
+const total = String(produtos.length).padStart(2, "0");
 ---
 
 <section class="pr band" id="produtos">
   <div class="shell">
     <Shead n="05" label="Poucos produtos. Escolhas com sentido." />
 
-    <div class="pr__top">
+    <div class="pr__top split-2">
       <h2 class="d2 reveal">Conheça seu<br /><em>próximo passo.</em></h2>
       <p class="lede reveal" style="--d:90ms">
         A linha inteira cabe em uma prateleira pequena.
       </p>
     </div>
 
-    <ul class="grid">
-      {
-        produtos.map((p, i) => (
-          <li class="pc reveal" style={`--d:${i * 80}ms`}>
-            <div class="pc__img">
+    <div
+      class="vit reveal"
+      id="vit"
+      style="--d:140ms"
+      role="region"
+      aria-roledescription="carrossel"
+      aria-label="Produtos SkinBoost"
+      tabindex="0"
+    >
+      <div class="stage" id="vit-stage" style={`--ala-l:url(${esq.src});--ala-r:url(${dir.src})`}>
+        <div class="ala ala--l" aria-hidden="true"></div>
+        <div class="ala ala--r" aria-hidden="true"></div>
+
+        <div class="names" aria-hidden="true">
+          {produtos.map((p, i) => <span class:list={["name", { "is-on": i === 0 }]}>{p.nome}</span>)}
+        </div>
+
+        {
+          produtos.map((p, i) => (
+            <div
+              class="slide"
+              data-d={i === 0 ? "0" : i === 1 ? "1" : "-1"}
+              style={`--d:${i === 0 ? 0 : i === 1 ? 1 : -1}`}
+              aria-hidden={i === 0 ? "false" : "true"}
+            >
               <Image
                 src={fotos[p.id]}
                 alt={alts[p.id]}
-                widths={[420, 640, 900]}
-                sizes="(min-width: 800px) 31vw, 90vw"
-                quality={78}
+                widths={[240, 400, 640, 760]}
+                sizes="(min-width: 760px) 44vw, 80vw"
+                quality={86}
+                loading="eager"
+                class="shot"
               />
-              <span class="pc__n">{p.etapa}</span>
             </div>
-            <div class="pc__b">
+          ))
+        }
+      </div>
+
+      <div class="vit__card glass" aria-live="polite">
+        {
+          produtos.map((p, i) => (
+            <div class="card__body" hidden={i !== 0}>
               <p class="label">
-                {p.funcao} · {p.volume}
+                {p.etapa} · {p.funcao} · {p.volume}
               </p>
-              <h3 class="h3 pc__t">{p.nome}</h3>
-              <p class="txt-md pc__d">{p.papel}</p>
-              <div class="pc__f">
-                <span class="pc__p">R$ {p.preco}</span>
-                <button type="button" class="btn btn-ghost pc__cta">
+              <h3 class="h5 card__n">{p.nome}</h3>
+              <p class="card__d">{p.papel}</p>
+              <div class="card__f">
+                <span class="card__p">R$ {p.preco}</span>
+                <button type="button" class="btn btn-boost btn-sm card__cta">
                   Adicionar<Arrow />
                 </button>
               </div>
             </div>
-          </li>
-        ))
-      }
-    </ul>
+          ))
+        }
+        <div class="card__bar" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="ctrl">
+        <span class="ctrl__i" aria-hidden="true"><b>01</b> / {total}</span>
+        <button type="button" class="arrow" data-go="-1" aria-label="Produto anterior">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
+            ><path
+              d="M13 8H3M7 4 3 8l4 4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          >
+        </button>
+        <button type="button" class="arrow" data-go="1" aria-label="Próximo produto">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
+            ><path
+              d="M3 8h10M9 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path></svg
+          >
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
+<script>
+  const root = document.getElementById("vit");
+  const stage = document.getElementById("vit-stage");
+  if (root && stage) {
+    const slides = Array.from(stage.querySelectorAll<HTMLElement>(".slide"));
+    const names = Array.from(stage.querySelectorAll<HTMLElement>(".name"));
+    const bodies = Array.from(root.querySelectorAll<HTMLElement>(".card__body"));
+    const fill = root.querySelector<HTMLElement>(".card__bar i");
+    const count = root.querySelector<HTMLElement>(".ctrl__i b");
+    const card = root.querySelector<HTMLElement>(".vit__card");
+    const n = slides.length;
+    const DUR = 6000;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let active = 0;
+    let bar: Animation | null = null;
+    let visible = false;
+    let hover = false;
+    let swapT = 0;
+
+    // posição relativa ao ativo, no caminho mais curto: -1, 0 ou 1
+    const rel = (i: number) => {
+      let d = (i - active) % n;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      return d;
+    };
+
+    function layout(dir: number) {
+      slides.forEach((s, i) => {
+        const d = rel(i);
+        const prev = Number(s.dataset.d);
+        // quem dá a volta pula para fora da tela do lado certo antes de entrar
+        if (Math.abs(d - prev) > 1) {
+          const out = d + (Math.sign(d) || dir);
+          s.classList.add("no-anim");
+          s.style.setProperty("--d", String(out));
+          s.dataset.d = String(out);
+          void s.offsetWidth;
+          s.classList.remove("no-anim");
+        }
+        s.style.setProperty("--d", String(d));
+        s.dataset.d = String(d);
+        s.setAttribute("aria-hidden", String(d !== 0));
+      });
+      names.forEach((nm, i) => {
+        const d = rel(i);
+        nm.classList.toggle("is-on", d === 0);
+        nm.style.setProperty("--nx", `${d * 18}vw`);
+      });
+    }
+
+    function showCard() {
+      bodies.forEach((b, i) => (b.hidden = i !== active));
+      if (count) count.textContent = String(active + 1).padStart(2, "0");
+    }
+
+    function startBar() {
+      bar?.cancel();
+      if (reduce || !fill) return;
+      bar = fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+        duration: DUR,
+        fill: "forwards",
+      });
+      if (!visible || hover) bar.pause();
+      bar.onfinish = () => go(active + 1);
+    }
+
+    function go(i: number) {
+      const dir = Math.sign(i - active) || 1;
+      active = ((i % n) + n) % n;
+      layout(dir);
+      if (reduce) showCard();
+      else {
+        card?.classList.add("is-swap");
+        clearTimeout(swapT);
+        swapT = window.setTimeout(() => {
+          showCard();
+          card?.classList.remove("is-swap");
+        }, 320);
+      }
+      startBar();
+    }
+
+    root.querySelectorAll<HTMLButtonElement>("[data-go]").forEach((b) =>
+      b.addEventListener("click", () => go(active + Number(b.dataset.go))),
+    );
+    slides.forEach((s) =>
+      s.addEventListener("click", () => {
+        const d = Number(s.dataset.d);
+        if (d) go(active + d);
+      }),
+    );
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(active + 1);
+      if (e.key === "ArrowLeft") go(active - 1);
+    });
+
+    // mesma regra das outras barras: pausa com mouse ou foco de teclado na vitrine
+    const pause = (on: boolean) => {
+      hover = on;
+      if (on) bar?.pause();
+      else if (visible) bar?.play();
+    };
+    root.addEventListener("pointerenter", () => pause(true));
+    root.addEventListener("pointerleave", () => pause(false));
+    root.addEventListener("focusin", (e) => (e.target as Element).matches(":focus-visible") && pause(true));
+    root.addEventListener("focusout", () => pause(false));
+
+    // arrastar no celular
+    let x0: number | null = null;
+    stage.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+    stage.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+    });
+
+    // só corre com a vitrine na tela
+    new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !hover) bar?.play();
+        else bar?.pause();
+      },
+      { threshold: 0.3 },
+    ).observe(root);
+
+    startBar();
+  }
+</script>
+
 <style>
+  /* a seção inteira na cor da parede do cenário: a foto se funde ao fundo */
   .pr {
-    background: var(--color-surface);
+    background: var(--color-sage-50);
   }
   .pr em {
     font-style: normal;
@@ -70,97 +271,266 @@ const alts: Record<string, string> = {
   }
   .pr__top {
     display: grid;
-    gap: 1.25rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+    row-gap: 1.25rem;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
   }
 
-  .grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
-  }
-
-  .pc {
-    display: flex;
-    flex-direction: column;
-    border-radius: var(--radius-panel);
-    background: var(--color-sc-low);
-    overflow: hidden;
-    box-shadow: var(--shadow-xs);
-    transition: box-shadow 420ms var(--ease-studio);
-  }
-  .pc:hover {
-    box-shadow: var(--shadow-md);
-  }
-  .pc__img {
+  .vit {
     position: relative;
   }
-  .pc__img img {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: 50% 45%;
-    transition: transform 1200ms var(--ease-studio);
+  .vit:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 4px;
+    border-radius: var(--radius-card);
   }
-  .pc:hover .pc__img img {
-    transform: scale(1.03);
+
+  /* ---- palco: sangra até as bordas da tela ---- */
+  .stage {
+    --ph: clamp(15rem, 38vw, 34rem); /* altura do produto em destaque */
+    --lift: clamp(2rem, 4vw, 4rem);
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    margin-inline: calc(
+      -1 * (max(0px, (100vw - var(--sbw) - var(--shell-max)) / 2) + var(--pad))
+    );
+    /* o chão da foto fica a ~12% da altura: o palco é dimensionado a partir disso */
+    height: calc((var(--ph) + var(--lift)) / 0.88);
+    --floor: calc((var(--ph) + var(--lift)) / 0.88 * 0.12);
   }
-  .pc__n {
+  .ala {
     position: absolute;
-    top: 0.9rem;
-    left: 0.9rem;
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
-    font-size: 0.6875rem;
+    bottom: 0;
+    height: 100%;
+    background: bottom / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .ala--l {
+    left: 0;
+    aspect-ratio: 640 / 1768;
+    background-image: var(--ala-l);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 18%);
+    mask-image: linear-gradient(to left, transparent, #000 18%);
+  }
+  .ala--r {
+    right: 0;
+    aspect-ratio: 754 / 1768;
+    background-image: var(--ala-r);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%);
+    mask-image: linear-gradient(to right, transparent, #000 12%);
+  }
+
+  /* nome gigante atrás do produto */
+  .names {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .name {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    font-size: clamp(5rem, 17vw, 18rem);
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+    color: var(--color-ink);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(var(--nx, 0));
+    transition:
+      opacity 700ms var(--ease-studio),
+      transform 900ms var(--ease-studio);
   }
-  .pc__b {
-    padding: clamp(1.15rem, 2.2vw, 1.6rem);
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex: 1;
+  .name.is-on {
+    opacity: 1;
   }
-  .pc__t {
-    font-weight: 600;
+
+  .slide {
+    --gap: clamp(15rem, 46vw, 44rem);
+    --s: 1;
+    --o: 1;
+    position: absolute;
+    left: 50%;
+    bottom: var(--floor);
+    width: 1px;
+    height: var(--ph);
+    transform: translateX(calc(var(--d) * var(--gap))) scale(var(--s));
+    transform-origin: 50% 100%;
+    opacity: var(--o);
+    transition:
+      transform 900ms var(--ease-studio),
+      opacity 900ms var(--ease-studio);
   }
-  .pc__d {
-    flex: 1;
+  .slide.no-anim {
+    transition: none;
   }
-  .pc__f {
+  .slide[data-d="0"] {
+    z-index: 3;
+  }
+  .slide[data-d="-1"],
+  .slide[data-d="1"] {
+    --s: 0.62;
+    z-index: 2;
+    cursor: pointer;
+  }
+  .slide[data-d="-2"],
+  .slide[data-d="2"] {
+    --s: 0.5;
+    --o: 0;
+  }
+  .slide :global(.shot) {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+
+  /* ---- card de vidro (.glass global) ---- */
+  .vit__card {
+    position: absolute;
+    z-index: 5;
+    left: max(0px, calc(50% - 27rem));
+    bottom: clamp(1.5rem, 3vw, 2.5rem);
+    width: min(21rem, 100%);
+    padding: 1.1rem 1.1rem 1rem;
+    border-radius: var(--radius-panel);
+  }
+  .card__body {
+    transition:
+      opacity 320ms var(--ease-studio),
+      transform 320ms var(--ease-studio);
+  }
+  .vit__card.is-swap .card__body {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .card__n {
+    margin-top: 0.35rem;
+  }
+  .card__d {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .card__f {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 1rem;
-    margin-top: 0.85rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-line-soft);
+    margin-top: 1rem;
   }
-  .pc__p {
-    font-size: 1.125rem;
+  .card__p {
+    font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
-  .pc__cta {
-    margin-left: auto;
-    padding: 0.6rem 1.1rem;
-    font-size: 0.875rem;
+  .card__bar {
+    height: 3px;
+    margin-top: 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .card__bar i {
+    display: block;
+    height: 100%;
+    background: var(--color-ink);
+    transform-origin: left;
+    transform: scaleX(0);
   }
 
-  @media (min-width: 800px) {
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* ---- controles ---- */
+  .ctrl {
+    position: absolute;
+    z-index: 5;
+    right: max(0px, calc(50% - 27rem));
+    bottom: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ctrl__i {
+    margin-right: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ctrl__i b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    cursor: pointer;
+    transition: background 300ms var(--ease-studio);
+  }
+  .arrow:hover {
+    background: var(--color-surface);
+  }
+  .arrow:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+  .arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (min-width: 760px) {
+    /* no desktop o palco encosta na próxima seção */
+    .pr {
+      padding-bottom: 0;
     }
-    .pr__top {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-      align-items: end;
-      gap: clamp(2rem, 5vw, 4rem);
+  }
+  @media (max-width: 759px) {
+    .slide {
+      --gap: 54vw;
+    }
+    .name {
+      top: 40%;
+      font-size: 23vw;
+    }
+    .ala {
+      opacity: 0.55;
+    }
+    .vit__card {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      width: 100%;
+      margin-top: -1rem;
+    }
+    .ctrl {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      justify-content: flex-end;
+      margin-top: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide,
+    .name,
+    .card__body {
+      transition: none;
+    }
+    .card__bar {
+      display: none;
     }
   }
 </style>

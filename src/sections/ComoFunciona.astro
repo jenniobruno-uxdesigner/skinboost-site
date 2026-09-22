@@ -3,91 +3,211 @@ import { Image } from "astro:assets";
 import Shead from "../components/Shead.astro";
 import Arrow from "../components/Arrow.astro";
 import Mark from "../components/Mark.astro";
-import { passos } from "../data/site";
-import conversa from "../assets/img/ritual-alt.png";
-import escolha from "../assets/img/rotulo-macro.png";
-import ritmo from "../assets/img/pump-mao.png";
+import { passos, precoPorId } from "../data/site";
+import cleanse from "../assets/img/prod-cleanse-cut.webp";
+import comfort from "../assets/img/prod-comfort-cut.webp";
 
 /**
- * Os três passos à esquerda, cada um com sua própria cena: a foto ocupa o
- * cartão inteiro e o texto pousa nela num painel de vidro. À direita, o
- * painel escuro mostra a conversa acontecendo.
+ * Os três passos viram um índice enxuto à esquerda; à direita, um chat de
+ * vidro se escreve sozinho, sincronizado com o passo ativo. A barra de
+ * progresso (mesmo gesto dos depoimentos) avança para o próximo passo; o
+ * clique pula direto.
  *
- * O conteúdo dos passos vem da apresentação (slide 05, "Conte. Entenda.
- * Escolha. Acompanhe." e slide 08, "A entrega da IA"): cinco etapas do deck
- * condensadas em três — conte, entenda, acompanhe.
+ * As falas de cada passo ficam em <template>: o JS só clona e revela, então
+ * os nós mantêm o escopo de estilo do Astro.
  */
-const cenas = [
-  {
-    img: conversa,
-    alt: "Mão alcançando o frasco SkinBoost Comfort sobre um pedestal, em fundo sage.",
-  },
-  {
-    img: escolha,
-    alt: "Macro do rótulo do SkinBoost Comfort, com o nome do produto e sua função.",
-  },
-  {
-    img: ritmo,
-    alt: "Mão acionando a válvula do SkinBoost Comfort e recebendo o produto na palma.",
-  },
-];
+const brl = (v: number) => `R$ ${v}`;
+const total = precoPorId.cleanse + precoPorId.comfort;
 ---
 
 <section class="cf band" id="como-funciona">
   <div class="shell">
     <Shead n="02" label="Do seu contexto ao seu cuidado" />
 
-    <div class="cf__top">
+    <div class="cf__top split-2">
       <h2 class="d2 reveal">Simples por fora.<br /><em>Atento a você.</em></h2>
       <p class="lede reveal" style="--d:90ms">
         Você conta. A gente organiza. Cada escolha vem com um porquê.
       </p>
     </div>
 
-    <div class="cf__stage">
-      <ol class="ways">
+    <div class="cf__stage" id="cf-stage">
+      <ol class="steps">
         {
           passos.map((p, i) => (
-            <li class="way reveal" style={`--d:${140 + i * 90}ms`}>
-              <Image
-                src={cenas[i].img}
-                alt={cenas[i].alt}
-                widths={[420, 840]}
-                sizes="(min-width: 901px) 46vw, 92vw"
-                quality={74}
-              />
-              <div class="way__glass">
-                <p class="label way__n">{p.n}</p>
-                <h3 class="h5 way__t">{p.t}</h3>
-                <p class="way__d">{p.d}</p>
-                <ul class="way__tags">
-                  {p.tags.map((t) => (
-                    <li>{t}</li>
-                  ))}
-                </ul>
-              </div>
+            <li class:list={["step reveal", { "is-on": i === 0 }]} style={`--d:${140 + i * 90}ms`}>
+              <button type="button" aria-pressed={i === 0 ? "true" : "false"} aria-controls="cf-chat">
+                <span class="step__n">{p.n}</span>
+                <span class="h5 step__t">{p.t}</span>
+                <span class="step__d">
+                  <span>
+                    <span>{p.d}</span>
+                  </span>
+                </span>
+                <span class="step__bar" aria-hidden="true">
+                  <i />
+                </span>
+              </button>
             </li>
           ))
         }
       </ol>
 
-      <aside class="cf__demo on-dark reveal" style="--d:180ms">
-        <p class="label cf__demo-l"><Mark size={15} /> Exemplo de conversa</p>
-        <p class="h5 cf__demo-t">Vamos entender você.</p>
+      <div class="side halo reveal" style="--d:180ms">
+        <aside class="chat glass" aria-label="Exemplo de conversa">
+          <div class="chat__head">
+            <span class="chat__av"><Mark size={16} /></span>
+            <span>
+              <b>SkinBoost</b>
+              <small>exemplo de conversa</small>
+            </span>
+          </div>
 
-        <div class="bubbles">
-          <p class="b b--you">Quero uma rotina simples que caiba nas minhas manhãs.</p>
-          <p class="b b--sb">
-            Fechado. Dois passos pela manhã, três à noite — e o sérum entra só quando fizer
-            diferença pra você.
-          </p>
+          <div class="chat__log" id="cf-chat" aria-live="polite"></div>
+
+          <div class="chat__foot">
+            <span class="chat__input" aria-hidden="true">Conte como está sua pele…</span>
+            <a href="#rotina" class="btn btn-boost btn-sm chat__cta">Montar rotina<Arrow /></a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- roteiro de cada passo: um filho = uma entrada no chat -->
+      <template data-step="0">
+        <p class="msg msg--you">Quero uma rotina simples que caiba nas minhas manhãs.</p>
+        <p class="msg msg--sb">Combinado. Como sua pele costuma ficar no fim do dia?</p>
+        <p class="msg msg--you">Oleosa na testa, repuxando nas bochechas.</p>
+        <div class="chips" data-pick="1"><span class="chip">Adicionar foto (opcional)</span><span class="chip">Seguir sem foto</span></div>
+      </template>
+      <template data-step="1">
+        <p class="msg msg--sb">Para você, dois passos pela manhã:</p>
+        <div class="prods msg--sb">
+          <div class="prod">
+            <Image src={cleanse} alt="" width={96} />
+            <span><b>Cleanse</b><small>Limpa sem desmontar a barreira</small></span>
+            <em>{brl(precoPorId.cleanse)}</em>
+          </div>
+          <div class="prod">
+            <Image src={comfort} alt="" width={96} />
+            <span><b>Comfort</b><small>Hidrata e segura o conforto</small></span>
+            <em>{brl(precoPorId.comfort)}</em>
+          </div>
+          <p class="total"><span>Custo total</span><b>{brl(total)}</b></p>
         </div>
-
-        <a href="#rotina" class="btn btn-boost cf__demo-cta">Montar a minha<Arrow /></a>
-      </aside>
+        <p class="msg msg--sb">O sérum Balance fica de fora por enquanto: sua barreira pede calma primeiro.</p>
+      </template>
+      <template data-step="2">
+        <p class="msg msg--sb">Faz 30 dias. Como sua pele respondeu?</p>
+        <div class="chips" data-pick="0"><span class="chip">Melhorou</span><span class="chip">Ficou igual</span><span class="chip">Irritou</span></div>
+        <p class="msg msg--sb">Ótimo. Mantemos a manhã e o Balance pode entrar à noite.</p>
+      </template>
+      <template data-typing>
+        <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+      </template>
     </div>
   </div>
 </section>
+
+<script>
+  const stage = document.getElementById("cf-stage");
+  const log = document.getElementById("cf-chat");
+  if (stage && log) {
+    const steps = Array.from(stage.querySelectorAll<HTMLLIElement>(".step"));
+    const tpl = (sel: string) => stage.querySelector<HTMLTemplateElement>(`template[${sel}]`)!;
+    const typingTpl = tpl("data-typing");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const HOLD = 3200;
+
+    let active = 0;
+    let run = 0; // id da execução atual; trocar de passo invalida a anterior
+    let bar: Animation | null = null;
+    let visible = false;
+    let hold = false; // mouse ou foco sobre a seção
+    const running = () => visible && !hold;
+
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+    // tempo estimado do roteiro, para a barra terminar junto com a conversa
+    const duration = (items: Element[]) =>
+      items.reduce((t, el) => {
+        if (el.classList.contains("chips")) return t + 2100;
+        return t + (el.classList.contains("msg--sb") ? 1600 : 1200);
+      }, 0) + HOLD;
+
+    async function play(i: number, id: number) {
+      const items = Array.from(tpl(`data-step="${i}"`).content.children);
+      log!.replaceChildren();
+      for (const src of items) {
+        if (id !== run) return;
+        if (src.classList.contains("msg--sb")) {
+          const ty = typingTpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+          log!.append(ty);
+          await sleep(900);
+          ty.remove();
+        } else await sleep(500);
+        if (id !== run) return;
+        const el = src.cloneNode(true) as HTMLElement;
+        log!.append(el);
+        if (el.classList.contains("chips")) {
+          await sleep(900);
+          if (id !== run) return;
+          el.children[Number(el.dataset.pick)]?.classList.add("is-picked");
+        }
+        await sleep(700);
+      }
+    }
+
+    function go(i: number) {
+      active = i;
+      const id = ++run;
+      steps.forEach((s, k) => {
+        s.classList.toggle("is-on", k === i);
+        s.querySelector("button")?.setAttribute("aria-pressed", String(k === i));
+      });
+      bar?.cancel();
+      const fill = steps[i].querySelector<HTMLElement>(".step__bar i");
+      const items = Array.from(tpl(`data-step="${i}"`).content.children);
+      if (fill && !reduce) {
+        bar = fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+          duration: duration(items),
+          fill: "forwards",
+        });
+        if (!running()) bar.pause();
+        bar.onfinish = () => {
+          if (id === run) go((active + 1) % steps.length);
+        };
+      }
+      play(i, id);
+    }
+
+    steps.forEach((s, k) => s.querySelector("button")?.addEventListener("click", () => go(k)));
+
+    // mesma regra das outras barras: pausa com mouse ou foco sobre o componente
+    const setHold = (on: boolean) => {
+      hold = on;
+      if (bar) running() ? bar.play() : bar.pause();
+    };
+    stage.addEventListener("pointerenter", () => setHold(true));
+    stage.addEventListener("pointerleave", () => setHold(false));
+    // só foco de teclado: o clique num passo não deve travar a barra
+    stage.addEventListener("focusin", (e) => (e.target as Element).matches(":focus-visible") && setHold(true));
+    stage.addEventListener("focusout", () => setHold(false));
+
+    // começa quando a seção aparece; a barra pausa fora da tela
+    let started = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !started) {
+          started = true;
+          go(0);
+        } else if (bar) running() ? bar.play() : bar.pause();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(stage);
+  }
+</script>
 
 <style>
   .cf {
@@ -99,180 +219,344 @@ const cenas = [
   }
   .cf__top {
     display: grid;
-    gap: 1.25rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+    row-gap: 1.25rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
   }
-
   .cf__stage {
     display: grid;
-    gap: clamp(1rem, 2vw, 1.5rem);
-    align-items: start;
+    gap: clamp(1.5rem, 3vw, 2rem);
   }
 
-  /* ---- os três passos ---- */
-  .ways {
+  /* ---- índice dos passos ---- */
+  .steps {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: clamp(0.75rem, 1.4vw, 1rem);
-  }
-
-  /* O cartão é a foto; o texto pousa nela. O padding de 10px deixa a cena
-     aparecer em volta do vidro, como uma moldura fina. */
-  .way {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    /* faixa de foto fixa + vidro que cresce com o texto: linha em % cortava
-       o painel quando as tags quebravam em duas fileiras */
-    grid-template-rows: clamp(6rem, 22vw, 8rem) auto;
-    padding: 10px;
-    border-radius: var(--radius-panel);
-    overflow: hidden;
-    background: var(--color-sage-50);
-    box-shadow: var(--shadow-sm);
-  }
-  .way :global(img) {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .way__glass {
-    position: relative;
-    z-index: 1;
-    grid-row: 2;
-    display: grid;
+    gap: 0.5rem;
     align-content: center;
-    gap: 0.4rem;
-    padding: clamp(1rem, 1.8vw, 1.35rem);
-    border-radius: 17px;
-    background: color-mix(in srgb, var(--color-surface) 62%, transparent);
-    backdrop-filter: blur(20px) saturate(135%);
-    -webkit-backdrop-filter: blur(20px) saturate(135%);
-    box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, var(--color-ivory) 58%, transparent),
-      0 10px 28px rgba(24, 62, 49, 0.08);
   }
-  .way__n {
-    color: var(--color-forest);
+  .step button {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    width: 100%;
+    padding: 1.35rem 1.5rem;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 400ms var(--ease-studio),
+      box-shadow 400ms var(--ease-studio);
   }
-  .way__t {
-    font-weight: 600;
+  .step button:hover {
+    background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+  }
+  .step button:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+  .step.is-on button {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    cursor: default;
+  }
+  .step__n {
+    padding-top: 0.3rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-forest-mid);
+    font-variant-numeric: tabular-nums;
+  }
+  .step__t {
+    color: var(--color-ink-muted);
+    transition: color 400ms var(--ease-studio);
+  }
+  .step.is-on .step__t {
     color: var(--color-ink);
   }
-  .way__d {
-    font-size: 0.875rem;
+  .step__d {
+    grid-column: 2;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 500ms var(--ease-studio);
+  }
+  .step__d > span {
+    overflow: hidden;
+  }
+  .step__d > span > span {
+    display: block;
+    padding-top: 0.45rem;
+    font-size: 1rem;
     line-height: 1.55;
     color: var(--color-ink-soft);
-    max-width: 44ch;
   }
-  .way__tags {
-    list-style: none;
-    margin: 0.25rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+  .step.is-on .step__d {
+    grid-template-rows: 1fr;
   }
-  .way__tags li {
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-ink-muted);
-    background: color-mix(in srgb, var(--color-ivory) 66%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-line) 85%, transparent);
+  .step__bar {
+    grid-column: 2;
+    display: none;
+    height: 3px;
+    margin-top: 1rem;
     border-radius: var(--radius-pill);
-    padding: 0.3rem 0.6rem;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .step.is-on .step__bar {
+    display: block;
+  }
+  .step__bar i {
+    display: block;
+    height: 100%;
+    background: var(--color-ink);
+    transform-origin: left;
+    transform: scaleX(0);
   }
 
-  /* Em telas sem suporte a backdrop-filter o vidro vira superfície sólida —
-     o texto continua legível, só perde o efeito. */
-  @supports not (backdrop-filter: blur(4px)) {
-    .way__glass {
-      background: color-mix(in srgb, var(--color-surface) 94%, transparent);
-    }
-  }
+  /* ---- chat de vidro ---- */
 
-  /* ---- painel escuro ---- */
-  .cf__demo {
-    background: var(--color-forest);
-    color: var(--color-ivory);
-    border-radius: var(--radius-panel);
-    padding: clamp(1.5rem, 3vw, 2.25rem);
+  .chat {
     display: flex;
     flex-direction: column;
+    height: 100%;
+    min-height: 26rem;
+    max-height: 30rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border-radius: var(--radius-panel);
+    color: var(--color-ink);
   }
-  .cf__demo-l {
-    display: inline-flex;
+  .chat__head {
+    display: flex;
     align-items: center;
-    gap: 0.45rem;
-    color: var(--color-boost);
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-line);
   }
-  .cf__demo-t {
-    margin-top: 0.85rem;
+  .chat__av {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    background: var(--color-boost);
+    color: var(--color-ink);
+  }
+  .chat__head b {
+    display: block;
+    font-size: 0.875rem;
     font-weight: 600;
   }
-  .bubbles {
-    display: grid;
-    gap: 0.5rem;
-    margin: 1.5rem 0 auto;
+  .chat__head small {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
   }
-  .b {
-    max-width: 92%;
-    padding: 0.7rem 0.9rem;
+  .chat__head small::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-boost-600);
+  }
+
+  /* a conversa cresce de baixo para cima; o que passa do topo some num degradê */
+  .chat__log {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem);
+  }
+  .msg,
+  .typing,
+  .chips,
+  .prods {
+    animation: cf-pop 450ms var(--ease-studio) both;
+  }
+  .msg {
+    max-width: 88%;
+    margin: 0;
+    padding: 0.6rem 0.85rem;
     border-radius: var(--radius-card);
     font-size: 0.875rem;
     line-height: 1.5;
   }
-  .b--you {
-    justify-self: end;
-    background: color-mix(in srgb, var(--color-ivory) 14%, transparent);
-    border-bottom-right-radius: 5px;
+  .msg--you {
+    align-self: flex-end;
+    border-bottom-right-radius: var(--radius-control);
+    background: var(--color-sage-50);
   }
-  .b--sb {
-    justify-self: start;
+  .msg.msg--sb {
+    align-self: flex-start;
+    border-bottom-left-radius: var(--radius-control);
+    background: var(--color-sc-low);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .typing {
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 4px;
+    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-card);
+    border-bottom-left-radius: var(--radius-control);
+    background: var(--color-sc-low);
+  }
+  .typing i {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-forest);
+    animation: cf-blink 1s infinite;
+  }
+  .typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  /* .chip global; a resposta escolhida usa o mesmo estado do hover do chip */
+  .chips .chip {
+    cursor: default;
+  }
+  .chips .chip.is-picked {
     background: var(--color-boost-100);
+    border-color: var(--color-boost-600);
     color: var(--color-ink);
-    border-bottom-left-radius: 5px;
   }
-  .cf__demo-cta {
-    margin-top: 1.75rem;
-    align-self: start;
+  .prods {
+    display: grid;
+    gap: 0.45rem;
+    width: 92%;
+  }
+  .prod {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.4rem;
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .prod img {
+    width: 38px;
+    height: 38px;
+    padding: 3px;
+    border-radius: var(--radius-control);
+    object-fit: contain;
+    background: var(--color-sage-50);
+  }
+  .prod b {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .prod small {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--color-ink-muted);
+  }
+  .prod em {
+    padding-right: 0.35rem;
+    font-style: normal;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .total {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0.35rem 0.5rem 0;
+    font-size: 0.8125rem;
+    color: var(--color-ink-soft);
   }
 
-  /* Acima de 560px a cena vira uma faixa vertical à esquerda e o vidro ocupa
-     o resto do cartão — o recorte do mockup. */
-  @media (min-width: 560px) {
-    .way {
-      grid-template-rows: none;
-      grid-template-columns: 34% 1fr;
-      min-height: clamp(12rem, 17vw, 14rem);
+  .chat__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .chat__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 1.05rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chat__cta {
+    flex: none;
+  }
+
+  @keyframes cf-pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
     }
-    .way__glass {
-      grid-row: 1;
-      grid-column: 2;
+  }
+  @keyframes cf-blink {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .chat__input {
+      display: none;
+    }
+    .chat__cta {
+      flex: 1;
+      justify-content: center;
     }
   }
 
   @media (min-width: 900px) {
-    /* Mesmas trilhas e mesmo gap do palco abaixo: assim o texto de apoio
-       começa exatamente na borda esquerda do card. */
-    .cf__top {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: end;
-      gap: clamp(1rem, 2vw, 1.5rem);
-    }
+    /* topo e palco nas mesmas trilhas: o texto de apoio começa na borda do chat */
     .cf__stage {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--split-gap);
     }
-    .cf__demo {
-      position: sticky;
-      top: calc(4.5rem + 1rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .msg,
+    .typing,
+    .chips,
+    .prods,
+    .typing i {
+      animation: none;
+    }
+    .step__d,
+    .step button {
+      transition: none;
     }
   }
 </style>

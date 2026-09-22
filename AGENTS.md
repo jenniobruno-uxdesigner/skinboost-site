@@ -12,6 +12,11 @@ Site one-page de uma marca de skincare com assistente de IA. Projeto conceitual 
   Se um módulo ficar denso, quebre em imagem + texto ou leve para o bento.
 - **Sem linguagem de case no corpo da página.** Dados de exemplo ficam realistas; o que é
   demonstrativo está listado em `docs/conteudo-pendente.md`.
+- **Padrões globais (global.css):** `.btn-sm` para botão compacto, `.glass` para vidro branco
+  (token `--shadow-glass`), `.split-2` para topo de seção em metades iguais, `.h5` para título
+  de card, `--color-white` para branco puro. Barras de progresso: 3px, 6s, pausam com mouse ou
+  foco de teclado. CTAs: "Conversar" (chat do hero), "Montar rotina" (quiz), "Conhecer check-in",
+  "Ver produtos" / "Adicionar".
 - **Nunca:** promessa de eficácia sem metodologia junto, "aprovado pela Anvisa" como selo,
   diagnóstico, score de beleza.
 
