@@ -4,34 +4,44 @@ import Arrow from "../components/Arrow.astro";
 import Wordmark from "../components/Wordmark.astro";
 import Icon from "../components/Icon.astro";
 import { brand } from "../data/site";
+import { useT, homePath, langs } from "../i18n";
+import { pt } from "../i18n/pt";
+import { en } from "../i18n/en";
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+const { lang, t } = useT(Astro);
+const other = lang === "pt" ? "en" : "pt";
+const otherT = other === "pt" ? pt : en;
+const site = Astro.site ?? Astro.url;
+const abs = (l: "pt" | "en") => new URL(homePath[l], site).href;
+const langName = { pt: "Português", en: "English" };
 
-const nav = [
-  { href: "#como-funciona", label: "Como funciona" },
-  { href: "#produtos", label: "Produtos" },
-  { href: "#confianca", label: "Confiança" },
-  { href: "#duvidas", label: "Dúvidas" },
-];
+const hrefs = ["#como-funciona", "#produtos", "#confianca", "#duvidas"];
+const nav = hrefs.map((href, i) => ({ href, label: t.head.nav[i] }));
+const helpHrefs = ["#duvidas", "#confianca", "#hero-chat"];
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={t.meta.htmlLang} data-lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#183e31" />
-    <link rel="canonical" href={Astro.url.href} />
+    <link rel="canonical" href={abs(lang)} />
+    <link rel="alternate" hreflang="pt-BR" href={abs("pt")} />
+    <link rel="alternate" hreflang="en" href={abs("en")} />
+    <link rel="alternate" hreflang="x-default" href={abs("pt")} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={otherT.meta.ogLocale} />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23183e31'/%3E%3Cpath fill='%23c8e76f' fill-rule='evenodd' d='M24 6c9 0 16 7.8 16 18S33 42 24 42 8 34.2 8 24 15 6 24 6Zm1.4 8.8c-4.7 0-8.2 4.4-8.2 10.5s3.4 10.5 7.6 10.5c4.6 0 8.2-4.4 8.2-10.5s-3.3-10.5-7.6-10.5Z' transform='rotate(-14 24 24)'/%3E%3C/svg%3E"
@@ -40,23 +50,47 @@ const nav = [
 
   <body>
     <header class="head" id="head">
-      <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+      <a class="skip-link" href="#conteudo">{t.head.skip}</a>
       <div class="shell head__in">
-        <a href="#top" aria-label={`${brand.nome} — início`}>
+        <a href="#top" aria-label={`${brand.nome} — ${t.head.home}`}>
           <Wordmark size="1.3125rem" />
         </a>
 
-        <nav class="head__nav" aria-label="Principal">
+        <nav class="head__nav" aria-label={t.head.navLabel}>
           {nav.map((i) => <a href={i.href} class="link-draw">{i.label}</a>)}
         </nav>
 
+        <div class="lang head__lang" role="group" aria-label={t.head.lang} data-on={lang}>
+          {
+            langs.map((l) => (
+              <a
+                href={homePath[l]}
+                hreflang={l === "pt" ? "pt-BR" : "en"}
+                lang={l === "pt" ? "pt-BR" : "en"}
+                aria-label={langName[l]}
+                aria-current={l === lang ? "true" : undefined}
+                data-lang-go={l}
+              >
+                {l.toUpperCase()}
+              </a>
+            ))
+          }
+        </div>
+
         <a href="#hero-chat" class="btn btn-boost btn-sm head__cta">
-          Conversar
+          {t.common.talk}
           <Arrow />
         </a>
 
-        <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
-          <span class="sr-only">Abrir menu</span>
+        <button
+          class="burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-open={t.head.openMenu}
+          data-close={t.head.closeMenu}
+        >
+          <span class="sr-only">{t.head.openMenu}</span>
           <span class="burger__b" aria-hidden="true"><i></i><i></i></span>
         </button>
       </div>
@@ -64,10 +98,49 @@ const nav = [
       <div class="menu" id="menu" hidden>
         <div class="shell">
           {nav.map((i) => <a href={i.href} class="menu__l">{i.label}</a>)}
-          <a href="#hero-chat" class="btn btn-boost menu__cta">Conversar<Arrow /></a>
+          <div class="menu__lang">
+            <span class="label">{t.head.lang}</span>
+            <div class="lang lang--lg" role="group" aria-label={t.head.lang} data-on={lang}>
+              {
+                langs.map((l) => (
+                  <a
+                    href={homePath[l]}
+                    hreflang={l === "pt" ? "pt-BR" : "en"}
+                    lang={l === "pt" ? "pt-BR" : "en"}
+                    aria-label={langName[l]}
+                    aria-current={l === lang ? "true" : undefined}
+                    data-lang-go={l}
+                  >
+                    {l.toUpperCase()}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+          <a href="#hero-chat" class="btn btn-boost menu__cta">{t.common.talk}<Arrow /></a>
         </div>
       </div>
     </header>
+
+    <!-- sugestão de idioma: só na 1ª visita, quando o navegador está no outro idioma -->
+    <div
+      class="lang-tip glass"
+      id="lang-tip"
+      lang={otherT.meta.htmlLang}
+      data-want={other}
+      role="region"
+      aria-label={otherT.head.lang}
+      hidden
+    >
+      <span>{otherT.suggest.text}</span>
+      <a href={homePath[other]} class="btn btn-sm" data-lang-go={other}>{otherT.suggest.go}</a>
+      <button type="button" class="lang-tip__x" aria-label={otherT.suggest.close}>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"
+          ><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+          ></path></svg
+        >
+      </button>
+    </div>
 
     <main id="conteudo">
       <slot />
@@ -77,30 +150,38 @@ const nav = [
       <div class="shell">
         <div class="foot__top">
           <div class="foot__brand">
-            <a href="#top" aria-label={`${brand.nome} — topo`}>
+            <a href="#top" aria-label={`${brand.nome} — ${t.foot.top}`}>
               <Wordmark size="clamp(1.5rem,2.6vw,2rem)" />
             </a>
-            <p class="label foot__sig">{brand.assinatura}</p>
+            <p class="label foot__sig">{t.foot.sig}</p>
             <div class="foot__perks">
-              <span><Icon name="truck" size={17} /> Frete grátis acima de R$ 199</span>
-              <span><Icon name="refresh" size={17} /> 30 dias para devolver</span>
-              <span><Icon name="lock" size={17} /> Pagamento protegido</span>
+              {
+                ["truck", "refresh", "lock"].map((ic, i) => (
+                  <span>
+                    <Icon name={ic} size={17} /> {t.foot.perks[i]}
+                  </span>
+                ))
+              }
             </div>
           </div>
 
-          <nav class="foot__nav" aria-label="Rodapé">
+          <nav class="foot__nav" aria-label={t.foot.navLabel}>
             <div>
-              <p class="label">Navegar</p>
+              <p class="label">{t.foot.browse}</p>
               {nav.map((i) => <a href={i.href} class="link-draw">{i.label}</a>)}
             </div>
             <div>
-              <p class="label">Atendimento</p>
-              <a href="#duvidas" class="link-draw">Dúvidas frequentes</a>
-              <a href="#confianca" class="link-draw">Transparência</a>
-              <a href="#hero-chat" class="link-draw">Falar com a SkinBoost</a>
+              <p class="label">{t.foot.help}</p>
+              {
+                helpHrefs.map((href, i) => (
+                  <a href={href} class="link-draw">
+                    {t.foot.helpLinks[i]}
+                  </a>
+                ))
+              }
             </div>
             <div>
-              <p class="label">Social</p>
+              <p class="label">{t.foot.social}</p>
               <a href="#social" class="link-draw">Instagram</a>
               <a href="#social" class="link-draw">TikTok</a>
               <a href="#social" class="link-draw">YouTube</a>
@@ -114,12 +195,8 @@ const nav = [
 
         <div class="foot__legal">
           <p class="label">© {new Date().getFullYear()} SkinBoost</p>
-          <p class="label foot__disc">
-            Projeto conceitual de design criado por Jennifer Bruno. SkinBoost é uma marca fictícia:
-            os produtos, preços, depoimentos e dados desta página são demonstrativos e não
-            representam uma operação real. Imagens geradas por IA.
-          </p>
-          <a href="#top" class="label link-draw foot__top-link">Voltar ao topo ↑</a>
+          <p class="label foot__disc">{t.foot.disclaimer}</p>
+          <a href="#top" class="label link-draw foot__top-link">{t.foot.backTop}</a>
         </div>
       </div>
     </footer>
@@ -202,10 +279,126 @@ const nav = [
         margin-top: 1.25rem;
         width: 100%;
       }
+
+      /* ---------------- seletor de idioma ---------------- */
+      .lang {
+        position: relative;
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        flex: none;
+        padding: 3px;
+        border-radius: var(--radius-pill);
+        box-shadow: inset 0 0 0 1px var(--color-line);
+      }
+      /* trilho que desliza até o idioma ativo */
+      .lang::before {
+        content: "";
+        position: absolute;
+        inset: 3px auto 3px 3px;
+        width: calc(50% - 3px);
+        border-radius: var(--radius-pill);
+        background: var(--color-ink);
+        transition: transform 320ms var(--ease-studio);
+      }
+      .lang[data-on="en"]::before {
+        transform: translateX(100%);
+      }
+      .lang a {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        min-width: 36px;
+        height: 30px;
+        padding-inline: 10px;
+        border-radius: var(--radius-pill);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--color-ink-soft);
+        transition: color 320ms var(--ease-studio);
+      }
+      .lang a[aria-current="true"] {
+        color: var(--color-ivory);
+      }
+      .lang a:not([aria-current="true"]):hover {
+        color: var(--color-ink);
+      }
+      .lang a:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 3px;
+      }
+      .lang--lg a {
+        min-width: 52px;
+        height: 40px;
+        font-size: 0.8125rem;
+      }
+      .head__lang {
+        display: none;
+        margin-right: -0.75rem;
+      }
+      .menu__lang {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 1rem;
+        border-bottom: 1px solid var(--color-line-soft);
+      }
+
+      /* sugestão de idioma */
+      .lang-tip {
+        position: fixed;
+        z-index: 120;
+        left: 50%;
+        bottom: 16px;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100% - 32px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1rem;
+        padding: 0.6rem 0.6rem 0.6rem 1.25rem;
+        border-radius: var(--radius-panel);
+        font-size: 0.875rem;
+        color: var(--color-ink);
+      }
+      .lang-tip[hidden] {
+        display: none;
+      }
+      .lang-tip__x {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: none;
+        color: var(--color-ink);
+        cursor: pointer;
+      }
+      .lang-tip__x:hover {
+        background: var(--color-sc-high);
+      }
+      .lang-tip__x:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lang::before,
+        .lang a {
+          transition: none;
+        }
+      }
+
       @media (min-width: 900px) {
         .head__nav,
-        .head__cta {
+        .head__cta,
+        .head__lang {
           display: flex;
+        }
+        .head__lang {
+          display: inline-grid;
         }
         .burger,
         .menu {
@@ -402,17 +595,73 @@ const nav = [
         var burger = document.querySelector(".burger");
         var menu = document.getElementById("menu");
         if (burger && menu) {
+          var burgerT = burger.querySelector(".sr-only");
+          var setMenu = function (open) {
+            burger.setAttribute("aria-expanded", String(open));
+            menu.hidden = !open;
+            burgerT.textContent = open ? burger.dataset.close : burger.dataset.open;
+          };
           burger.addEventListener("click", function () {
-            var open = burger.getAttribute("aria-expanded") === "true";
-            burger.setAttribute("aria-expanded", String(!open));
-            menu.hidden = open;
+            setMenu(burger.getAttribute("aria-expanded") !== "true");
           });
           menu.addEventListener("click", function (e) {
-            if (e.target.closest("a")) {
-              burger.setAttribute("aria-expanded", "false");
-              menu.hidden = true;
-            }
+            if (e.target.closest("a")) setMenu(false);
           });
+        }
+
+        // ---------------- idioma ----------------
+        var KEY = "sb-lang";
+        var store = {
+          get: function () {
+            try {
+              return localStorage.getItem(KEY);
+            } catch (e) {
+              return null;
+            }
+          },
+          set: function (v) {
+            try {
+              localStorage.setItem(KEY, v);
+            } catch (e) {}
+          },
+        };
+
+        // leva junto a seção que está na tela: #produtos → /en/#produtos
+        var secaoAtual = function () {
+          var ids = [].slice.call(document.querySelectorAll("main section[id]"));
+          var linha = window.innerHeight * 0.4;
+          var atual = "";
+          ids.forEach(function (s) {
+            if (s.getBoundingClientRect().top <= linha) atual = s.id;
+          });
+          return atual && atual !== "top" ? "#" + atual : "";
+        };
+
+        document.querySelectorAll("[data-lang-go]").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            store.set(a.getAttribute("data-lang-go"));
+            if (a.getAttribute("aria-current") === "true") {
+              e.preventDefault();
+              return;
+            }
+            e.preventDefault();
+            window.location.href = a.getAttribute("href") + secaoAtual();
+          });
+        });
+
+        // primeira visita: sugere a outra versão se o navegador estiver nesse idioma
+        var tip = document.getElementById("lang-tip");
+        if (tip && !store.get()) {
+          var want = tip.getAttribute("data-want");
+          var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          var primeira = String(prefs[0] || "").toLowerCase();
+          if (primeira.indexOf(want) === 0) {
+            tip.hidden = false;
+            tip.querySelector(".lang-tip__x").addEventListener("click", function () {
+              store.set(document.documentElement.getAttribute("data-lang"));
+              tip.hidden = true;
+            });
+          }
         }
       })();
     </script>

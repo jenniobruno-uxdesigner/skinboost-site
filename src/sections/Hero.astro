@@ -9,13 +9,15 @@ import hero from "../assets/img/hero-cortina.webp";
  * logo o campo real. Os atalhos abaixo são portas de entrada, não respostas:
  * levam à rotina sem pré-preencher o objetivo de ninguém.
  */
-const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"];
+import { useT } from "../i18n";
+const { t } = useT(Astro);
+const h = t.hero;
 ---
 
 <section id="top" class="hero lightcut lightcut--side on-dark">
   <Image
     src={hero}
-    alt="Mulher junto à janela, atrás de uma cortina leve, segurando o hidratante SkinBoost Comfort."
+    alt={h.alt}
     widths={[760, 1100, 1376]}
     sizes="100vw"
     loading="eager"
@@ -25,35 +27,35 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
 
   <div class="shell hero__in">
     <div class="hero__col">
-      <p class="label reveal">Ciência sensível. Cuidado pessoal.</p>
+      <p class="label reveal">{h.eyebrow}</p>
 
       <h1 class="d1 hero__t reveal" style="--d:70ms">
-        Sua pele.<br />Seu próximo passo.
+        {h.h[0]}<br />{h.h[1]}
       </h1>
 
       <p class="hero__lede reveal" style="--d:130ms">
-        Uma rotina que começa por entender você.
+        {h.lede}
       </p>
 
       <!-- ---------------- o campo ---------------- -->
-      <form class="hero__ask reveal" id="hero-chat" style="--d:200ms">
+      <form class="hero__ask reveal" id="hero-chat" style="--d:200ms" data-att={h.attached}>
         <div class="ask">
-          <label class="sr-only" for="chat-input">O que você quer cuidar na sua pele?</label>
+          <label class="sr-only" for="chat-input">{h.ask}</label>
           <input
             id="chat-input"
             type="text"
             class="ask__input"
-            placeholder="O que você quer cuidar na sua pele?"
+            placeholder={h.ask}
             autocomplete="off"
           />
           <div class="ask__tools">
             <label class="chip ask__clip">
               <Icon name="camera" size={18} />
-              <span>Adicionar foto</span>
-              <span class="ask__opt">opcional</span>
+              <span>{h.addPhoto}</span>
+              <span class="ask__opt">{h.optional}</span>
               <input type="file" accept="image/*" id="chat-file" />
             </label>
-            <button type="submit" class="ask__send" aria-label="Enviar">
+            <button type="submit" class="ask__send" aria-label={h.send}>
               <Icon name="up" size={18} />
             </button>
           </div>
@@ -61,9 +63,9 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
 
         <p class="ask__att" id="chat-att" hidden></p>
 
-        <div class="hero__chips" role="group" aria-label="Atalhos">
+        <div class="hero__chips" role="group" aria-label={h.shortcutsLabel}>
           {
-            atalhos.map((t) => (
+            h.shortcuts.map((t) => (
               <button type="button" class="chip chip--ghost">
                 {t}
                 <i aria-hidden="true">+</i>
@@ -74,15 +76,15 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
       </form>
 
       <p class="hero__more reveal" style="--d:260ms">
-        <span>Prefere explorar primeiro?</span>
-        <a href="#como-funciona" class="link-draw">Veja um exemplo <Icon name="ne" size={14} /></a>
+        <span>{h.explore}</span>
+        <a href="#como-funciona" class="link-draw">{h.example} <Icon name="ne" size={14} /></a>
       </p>
     </div>
   </div>
 
   <div class="shell hero__foot">
-    <span class="hero__seal"><Icon name="lock" size={15} /> Seu contexto. Suas escolhas.</span>
-    <a href="#manifesto" class="hero__cue link-draw">O cuidado começa aqui ↓</a>
+    <span class="hero__seal"><Icon name="lock" size={15} /> {h.seal}</span>
+    <a href="#manifesto" class="hero__cue link-draw">{h.cue}</a>
     <span class="label hero__idx">SkinBoost / 01</span>
   </div>
 </section>
@@ -408,13 +410,14 @@ const atalhos = ["Quero começar", "Simplificar a rotina", "Entender minha pele"
     file.addEventListener("change", function () {
       if (!file.files || !file.files[0]) return;
       att.hidden = false;
-      att.textContent = "Foto anexada: " + file.files[0].name + " · você pode remover depois";
+      att.textContent = (form.dataset.att || "").replace("{f}", file.files[0].name);
     });
 
+    // palavras-chave em pt e en: o objetivo é o mesmo nas duas versões
     var mapa = [
-      { re: /(oleos|brilh|acne|espinh|poro|gordur)/i, v: "oleosidade" },
-      { re: /(ressec|seca|desidrat|repuxa|descam|áspera|aspera)/i, v: "ressecamento" },
-      { re: /(marca|mancha|textur|linha|rug|firmez)/i, v: "marcas" },
+      { re: /(oleos|brilh|acne|espinh|poro|gordur|oil|shin|greas|pimple|breakout)/i, v: "oleosidade" },
+      { re: /(ressec|seca|desidrat|repuxa|descam|áspera|aspera|dry|dehydrat|tight|flak|rough)/i, v: "ressecamento" },
+      { re: /(marca|mancha|textur|linha|rug|firmez|mark|spot|scar|line|wrinkl|firm)/i, v: "marcas" },
     ];
 
     // obj nulo = atalho genérico: leva à rotina sem pré-responder a 1ª pergunta

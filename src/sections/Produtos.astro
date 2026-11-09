@@ -2,7 +2,7 @@
 import { Image, getImage } from "astro:assets";
 import Shead from "../components/Shead.astro";
 import Arrow from "../components/Arrow.astro";
-import { produtos } from "../data/site";
+import { useT, produtosDe } from "../i18n";
 import cleanse from "../assets/img/prod-cleanse-cut.webp";
 import balance from "../assets/img/prod-balance-cut.webp";
 import comfort from "../assets/img/prod-comfort-cut.webp";
@@ -19,11 +19,9 @@ import alaDir from "../assets/img/cenario-dir.webp";
  * fica livre na cor da parede da foto, que é o sage-50.
  */
 const fotos = { cleanse, balance, comfort };
-const alts: Record<string, string> = {
-  cleanse: "Duas bisnagas SkinBoost Cleanse, uma em pé e outra deitada.",
-  balance: "Frasco SkinBoost Balance ao lado da caixa.",
-  comfort: "Frasco SkinBoost Comfort.",
-};
+const { t } = useT(Astro);
+const s = t.produtos;
+const produtos = produtosDe(t);
 const esq = await getImage({ src: alaEsq, width: 640, format: "webp" });
 const dir = await getImage({ src: alaDir, width: 754, format: "webp" });
 const total = String(produtos.length).padStart(2, "0");
@@ -31,12 +29,12 @@ const total = String(produtos.length).padStart(2, "0");
 
 <section class="pr band" id="produtos">
   <div class="shell">
-    <Shead n="05" label="Poucos produtos. Escolhas com sentido." />
+    <Shead n="05" label={s.label} />
 
     <div class="pr__top split-2">
-      <h2 class="d2 reveal">Conheça seu<br /><em>próximo passo.</em></h2>
+      <h2 class="d2 reveal">{s.h[0]}<br /><em>{s.h[1]}</em></h2>
       <p class="lede reveal" style="--d:90ms">
-        A linha inteira cabe em uma prateleira pequena.
+        {s.lede}
       </p>
     </div>
 
@@ -45,8 +43,8 @@ const total = String(produtos.length).padStart(2, "0");
       id="vit"
       style="--d:140ms"
       role="region"
-      aria-roledescription="carrossel"
-      aria-label="Produtos SkinBoost"
+      aria-roledescription={s.roledesc}
+      aria-label={s.region}
       tabindex="0"
     >
       <div class="stage" id="vit-stage" style={`--ala-l:url(${esq.src});--ala-r:url(${dir.src})`}>
@@ -67,7 +65,7 @@ const total = String(produtos.length).padStart(2, "0");
             >
               <Image
                 src={fotos[p.id]}
-                alt={alts[p.id]}
+                alt={p.alt}
                 widths={[240, 400, 640, 760]}
                 sizes="(min-width: 760px) 44vw, 80vw"
                 quality={86}
@@ -91,7 +89,7 @@ const total = String(produtos.length).padStart(2, "0");
               <div class="card__f">
                 <span class="card__p">R$ {p.preco}</span>
                 <button type="button" class="btn btn-boost btn-sm card__cta">
-                  Adicionar<Arrow />
+                  {t.common.add}<Arrow />
                 </button>
               </div>
             </div>
@@ -102,7 +100,7 @@ const total = String(produtos.length).padStart(2, "0");
 
       <div class="ctrl">
         <span class="ctrl__i" aria-hidden="true"><b>01</b> / {total}</span>
-        <button type="button" class="arrow" data-go="-1" aria-label="Produto anterior">
+        <button type="button" class="arrow" data-go="-1" aria-label={s.prev}>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
             ><path
               d="M13 8H3M7 4 3 8l4 4"
@@ -112,7 +110,7 @@ const total = String(produtos.length).padStart(2, "0");
               stroke-linejoin="round"></path></svg
           >
         </button>
-        <button type="button" class="arrow" data-go="1" aria-label="Próximo produto">
+        <button type="button" class="arrow" data-go="1" aria-label={s.next}>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"
             ><path
               d="M3 8h10M9 4l4 4-4 4"

@@ -3,33 +3,37 @@ import { Image } from "astro:assets";
 import Arrow from "../components/Arrow.astro";
 import Icon from "../components/Icon.astro";
 import luz from "../assets/img/fechamento-comfort.webp";
+import { useT } from "../i18n";
+
+const { t } = useT(Astro);
+const s = t.fechamento;
 ---
 
 <section class="fim lightcut lightcut--side on-dark">
   <Image
     src={luz}
-    alt="Cliente encostando o frasco SkinBoost Comfort no rosto, em luz quente de fim de tarde."
+    alt={s.alt}
     widths={[760, 1100, 1482]}
     sizes="100vw"
     quality={74}
   />
 
   <div class="shell fim__in">
-    <p class="label reveal">O cuidado começa por você</p>
+    <p class="label reveal">{s.eyebrow}</p>
     <h2 class="d1 fim__t reveal" style="--d:70ms">
-      Sua pele.<br /><em>Sua próxima conversa.</em>
+      {s.h[0]}<br /><em>{s.h[1]}</em>
     </h2>
     <p class="lede fim__l reveal" style="--d:130ms">
-      Três perguntas, sem cadastro. Você sai daqui com uma rotina que sabe explicar.
+      {s.lede}
     </p>
 
     <div class="fim__a reveal" style="--d:190ms">
-      <a href="#hero-chat" class="btn btn-boost"><Icon name="chat" size={17} />Conversar</a>
-      <a href="#produtos" class="btn btn-ghost">Ver a linha<Arrow /></a>
+      <a href="#hero-chat" class="btn btn-boost"><Icon name="chat" size={17} />{t.common.talk}</a>
+      <a href="#produtos" class="btn btn-ghost">{t.common.seeLine}<Arrow /></a>
     </div>
 
     <p class="label fim__n reveal" style="--d:240ms">
-      Frete grátis acima de R$ 199 · 30 dias para devolver
+      {t.common.perks}
     </p>
   </div>
 </section>

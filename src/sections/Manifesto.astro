@@ -14,21 +14,25 @@ import editorial from "../assets/img/editorial.png";
  * No desktop os ladrilhos são posicionados à volta do texto; abaixo de 900px
  * viram duas faixas de três, uma acima e outra abaixo da frase.
  */
+import { useT } from "../i18n";
+const { t } = useT(Astro);
+const m = t.manifesto;
+
 const topo = [
-  { src: peleA, alt: "Detalhe de pele iluminada por luz natural.", cls: "t1" },
-  { src: peleB, alt: "Detalhe de pele no queixo, com textura preservada.", cls: "t2" },
-  { src: rotulo, alt: "Rótulo SkinBoost Comfort em papel texturizado.", cls: "t3" },
+  { src: peleA, alt: m.alts.peleA, cls: "t1" },
+  { src: peleB, alt: m.alts.peleB, cls: "t2" },
+  { src: rotulo, alt: m.alts.rotulo, cls: "t3" },
 ];
 const base = [
-  { src: luz, alt: "Cliente aplicando o produto SkinBoost em luz natural.", cls: "b1" },
-  { src: editorial, alt: "Composição editorial com o frasco SkinBoost.", cls: "b2" },
-  { src: mao, alt: "Mão alcançando o frasco SkinBoost sobre pedestal.", cls: "b3" },
+  { src: luz, alt: m.alts.luz, cls: "b1" },
+  { src: editorial, alt: m.alts.editorial, cls: "b2" },
+  { src: mao, alt: m.alts.mao, cls: "b3" },
 ];
 ---
 
 <section class="man band" id="manifesto">
   <div class="shell">
-    <Shead n="01" label="Menos tentativa. Mais clareza." />
+    <Shead n="01" label={m.label} />
 
     <div class="man__stage">
       <div class="tiles tiles--top" aria-hidden="true">
@@ -43,19 +47,19 @@ const base = [
 
       <div class="man__mid">
         <h2 class="man__t reveal">
-          <span class="man__l1">Você não precisa de mais uma rotina —</span>
+          <span class="man__l1">{m.l1}</span>
           <span class="man__l2">
-            precisa da sua<span class="chip-img" aria-hidden="true">
+            {m.l2a}<span class="chip-img" aria-hidden="true">
               <Image src={peleB} alt="" widths={[90, 160]} sizes="72px" quality={70} />
-            </span>, porque nenhuma pele responde igual.
+            </span>{m.l2b}
           </span>
           <span class="man__l3">
-            Seus hábitos, seu tempo e o que você já tentou<br />vêm antes de qualquer produto.
+            {m.l3a}<br />{m.l3b}
           </span>
         </h2>
 
         <a href="#hero-chat" class="btn man__cta reveal" style="--d:120ms">
-          Conversar<Arrow />
+          {t.common.talk}<Arrow />
         </a>
       </div>
 

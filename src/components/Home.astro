@@ -1,0 +1,38 @@
+---
+/** A página inteira. `src/pages/index.astro` (pt) e `src/pages/en/index.astro` usam a mesma. */
+import Base from "../layouts/Base.astro";
+import Hero from "../sections/Hero.astro";
+import Manifesto from "../sections/Manifesto.astro";
+import ComoFunciona from "../sections/ComoFunciona.astro";
+import Rotina from "../sections/Rotina.astro";
+import Resultados from "../sections/Resultados.astro";
+import Bento from "../sections/Bento.astro";
+import Ritual from "../sections/Ritual.astro";
+import Produtos from "../sections/Produtos.astro";
+import Comparador from "../sections/Comparador.astro";
+import Depoimentos from "../sections/Depoimentos.astro";
+import Confianca from "../sections/Confianca.astro";
+import Social from "../sections/Social.astro";
+import Duvidas from "../sections/Duvidas.astro";
+import Fechamento from "../sections/Fechamento.astro";
+import { useT } from "../i18n";
+
+const { t } = useT(Astro);
+---
+
+<Base title={t.meta.title} description={t.meta.description}>
+  <Hero />
+  <Manifesto />
+  <ComoFunciona />
+  <Rotina />
+  <Resultados />
+  <Bento />
+  <Ritual />
+  <Produtos />
+  <Comparador />
+  <Depoimentos />
+  <Confianca />
+  <Social />
+  <Duvidas />
+  <Fechamento />
+</Base>

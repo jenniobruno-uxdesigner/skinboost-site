@@ -3,7 +3,8 @@ import { Image } from "astro:assets";
 import Shead from "../components/Shead.astro";
 import Arrow from "../components/Arrow.astro";
 import Mark from "../components/Mark.astro";
-import { passos, precoPorId } from "../data/site";
+import { precoPorId } from "../data/site";
+import { useT } from "../i18n";
 import cleanse from "../assets/img/prod-cleanse-cut.webp";
 import comfort from "../assets/img/prod-comfort-cut.webp";
 
@@ -18,23 +19,25 @@ import comfort from "../assets/img/prod-comfort-cut.webp";
  */
 const brl = (v: number) => `R$ ${v}`;
 const total = precoPorId.cleanse + precoPorId.comfort;
+const { t } = useT(Astro);
+const c = t.como;
 ---
 
 <section class="cf band" id="como-funciona">
   <div class="shell">
-    <Shead n="02" label="Do seu contexto ao seu cuidado" />
+    <Shead n="02" label={c.label} />
 
     <div class="cf__top split-2">
-      <h2 class="d2 reveal">Simples por fora.<br /><em>Atento a você.</em></h2>
+      <h2 class="d2 reveal">{c.h[0]}<br /><em>{c.h[1]}</em></h2>
       <p class="lede reveal" style="--d:90ms">
-        Você conta. A gente organiza. Cada escolha vem com um porquê.
+        {c.lede}
       </p>
     </div>
 
     <div class="cf__stage" id="cf-stage">
       <ol class="steps">
         {
-          passos.map((p, i) => (
+          c.passos.map((p, i) => (
             <li class:list={["step reveal", { "is-on": i === 0 }]} style={`--d:${140 + i * 90}ms`}>
               <button type="button" aria-pressed={i === 0 ? "true" : "false"} aria-controls="cf-chat">
                 <span class="step__n">{p.n}</span>
@@ -54,52 +57,52 @@ const total = precoPorId.cleanse + precoPorId.comfort;
       </ol>
 
       <div class="side halo reveal" style="--d:180ms">
-        <aside class="chat glass" aria-label="Exemplo de conversa">
+        <aside class="chat glass" aria-label={c.chatLabel}>
           <div class="chat__head">
             <span class="chat__av"><Mark size={16} /></span>
             <span>
               <b>SkinBoost</b>
-              <small>exemplo de conversa</small>
+              <small>{c.chatSub}</small>
             </span>
           </div>
 
           <div class="chat__log" id="cf-chat" aria-live="polite"></div>
 
           <div class="chat__foot">
-            <span class="chat__input" aria-hidden="true">Conte como está sua pele…</span>
-            <a href="#rotina" class="btn btn-boost btn-sm chat__cta">Montar rotina<Arrow /></a>
+            <span class="chat__input" aria-hidden="true">{c.chatInput}</span>
+            <a href="#rotina" class="btn btn-boost btn-sm chat__cta">{t.common.buildRoutine}<Arrow /></a>
           </div>
         </aside>
       </div>
 
       <!-- roteiro de cada passo: um filho = uma entrada no chat -->
       <template data-step="0">
-        <p class="msg msg--you">Quero uma rotina simples que caiba nas minhas manhãs.</p>
-        <p class="msg msg--sb">Combinado. Como sua pele costuma ficar no fim do dia?</p>
-        <p class="msg msg--you">Oleosa na testa, repuxando nas bochechas.</p>
-        <div class="chips" data-pick="1"><span class="chip">Adicionar foto (opcional)</span><span class="chip">Seguir sem foto</span></div>
+        <p class="msg msg--you">{c.s0[0]}</p>
+        <p class="msg msg--sb">{c.s0[1]}</p>
+        <p class="msg msg--you">{c.s0[2]}</p>
+        <div class="chips" data-pick="1">{c.s0chips.map((x) => <span class="chip">{x}</span>)}</div>
       </template>
       <template data-step="1">
-        <p class="msg msg--sb">Para você, dois passos pela manhã:</p>
+        <p class="msg msg--sb">{c.s1intro}</p>
         <div class="prods msg--sb">
           <div class="prod">
             <Image src={cleanse} alt="" width={96} />
-            <span><b>Cleanse</b><small>Limpa sem desmontar a barreira</small></span>
+            <span><b>Cleanse</b><small>{c.cleanseWhy}</small></span>
             <em>{brl(precoPorId.cleanse)}</em>
           </div>
           <div class="prod">
             <Image src={comfort} alt="" width={96} />
-            <span><b>Comfort</b><small>Hidrata e segura o conforto</small></span>
+            <span><b>Comfort</b><small>{c.comfortWhy}</small></span>
             <em>{brl(precoPorId.comfort)}</em>
           </div>
-          <p class="total"><span>Custo total</span><b>{brl(total)}</b></p>
+          <p class="total"><span>{c.total}</span><b>{brl(total)}</b></p>
         </div>
-        <p class="msg msg--sb">O sérum Balance fica de fora por enquanto: sua barreira pede calma primeiro.</p>
+        <p class="msg msg--sb">{c.s1out}</p>
       </template>
       <template data-step="2">
-        <p class="msg msg--sb">Faz 30 dias. Como sua pele respondeu?</p>
-        <div class="chips" data-pick="0"><span class="chip">Melhorou</span><span class="chip">Ficou igual</span><span class="chip">Irritou</span></div>
-        <p class="msg msg--sb">Ótimo. Mantemos a manhã e o Balance pode entrar à noite.</p>
+        <p class="msg msg--sb">{c.s2q}</p>
+        <div class="chips" data-pick="0">{c.s2chips.map((x) => <span class="chip">{x}</span>)}</div>
+        <p class="msg msg--sb">{c.s2a}</p>
       </template>
       <template data-typing>
         <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -269,7 +272,7 @@ const total = precoPorId.cleanse + precoPorId.comfort;
     padding-top: 0.3rem;
     font-size: 0.8125rem;
     font-weight: 700;
-    color: var(--color-forest-mid);
+    color: var(--color-ink-muted);
     font-variant-numeric: tabular-nums;
   }
   .step__t {

@@ -10,57 +10,56 @@ import foto from "../assets/img/editorial.png";
  * Bento como componente narrativo: cada célula é uma ideia inteira,
  * quase sem texto. Duas células são imagem pura.
  */
+import { useT } from "../i18n";
+const { t } = useT(Astro);
+const b = t.bento;
 ---
 
 <section class="bt band">
   <div class="shell">
-    <Shead n="04" label="Feito para a sua vida" />
+    <Shead n="04" label={b.label} />
 
     <div class="bt__top split-2">
-      <h2 class="d2 reveal">Um pouco de ciência.<br /><em>Muito de você.</em></h2>
+      <h2 class="d2 reveal">{b.h[0]}<br /><em>{b.h[1]}</em></h2>
       <p class="lede reveal" style="--d:90ms">
-        Tecnologia para deixar a escolha mais simples. E o cuidado mais seu.
+        {b.lede}
       </p>
     </div>
 
     <div class="bento reveal" style="--d:140ms">
       <article class="bx bx--a">
-        <p class="label">Contexto, não rótulos</p>
-        <h3 class="h3 bx__t">Você é mais do que um tipo de pele.</h3>
-        <p class="txt-md">Tempo, preferências e orçamento entram na conversa.</p>
-        <ul class="tags" aria-label="Exemplos do que as pessoas contam">
-          <li>minha rotina é corrida</li>
-          <li>prefiro poucos passos</li>
-          <li>quero entender o que uso</li>
-          <li>precisa caber no bolso</li>
-          <li>quero criar constância</li>
+        <p class="label">{b.a.tag}</p>
+        <h3 class="h3 bx__t">{b.a.t}</h3>
+        <p class="txt-md">{b.a.d}</p>
+        <ul class="tags" aria-label={b.a.tagsLabel}>
+          {b.a.tags.map((x) => <li>{x}</li>)}
         </ul>
       </article>
 
       <article class="bx bx--b">
         <Icon name="spark" size={24} class="bx__i" />
-        <p class="label">Escolhas explicadas</p>
-        <h3 class="h5 bx__t">O porquê vem junto.</h3>
+        <p class="label">{b.b.tag}</p>
+        <h3 class="h5 bx__t">{b.b.t}</h3>
       </article>
 
       <article class="bx bx--c bx--img">
         <Image
           src={essencial}
-          alt="A linha SkinBoost completa sobre fundo verde."
+          alt={b.c.alt}
           widths={[420, 720, 1100]}
           sizes="(min-width: 900px) 34vw, 92vw"
           quality={78}
         />
         <div class="bx__over">
-          <p class="label label-ink">Menos, com intenção</p>
-          <h3 class="h5 bx__t">Espaço para o essencial.</h3>
+          <p class="label label-ink">{b.c.tag}</p>
+          <h3 class="h5 bx__t">{b.c.t}</h3>
         </div>
       </article>
 
       <article class="bx bx--d bx--img">
         <Image
           src={foto}
-          alt="Composição editorial minimalista com o frasco SkinBoost."
+          alt={b.d.alt}
           widths={[420, 720, 1100]}
           sizes="(min-width: 900px) 30vw, 92vw"
           quality={78}
@@ -79,15 +78,15 @@ import foto from "../assets/img/editorial.png";
 
       <article class="bx bx--e">
         <Icon name="lock" size={24} class="bx__i" />
-        <p class="label">Privacidade</p>
-        <h3 class="h5 bx__t">Sua foto. Sua escolha.</h3>
-        <p class="txt-md">Opcional, sempre. Remova quando quiser.</p>
+        <p class="label">{b.e.tag}</p>
+        <h3 class="h5 bx__t">{b.e.t}</h3>
+        <p class="txt-md">{b.e.d}</p>
       </article>
 
       <article class="bx bx--f on-dark">
-        <p class="label">Continuidade</p>
-        <h3 class="h3 bx__t">O cuidado não termina na primeira escolha.</h3>
-        <a href="#duvidas" class="btn btn-boost bx__cta">Conhecer check-in<Arrow /></a>
+        <p class="label">{b.f.tag}</p>
+        <h3 class="h3 bx__t">{b.f.t}</h3>
+        <a href="#duvidas" class="btn btn-boost bx__cta">{t.common.checkin}<Arrow /></a>
       </article>
     </div>
   </div>

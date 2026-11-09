@@ -2,16 +2,19 @@
 import { Image } from "astro:assets";
 import Icon from "../components/Icon.astro";
 import Arrow from "../components/Arrow.astro";
-import { ritualIcones } from "../data/site";
+import { useT } from "../i18n";
 import bg from "../assets/img/pump-mao.png";
 
 /** Imagem de fundo, pouco texto, ícones minimalistas na base. */
+const { t } = useT(Astro);
+const s = t.ritual;
+const ritualIcones = s.icones;
 ---
 
 <section class="rit lightcut on-dark">
   <Image
     src={bg}
-    alt="Mão recebendo o produto SkinBoost dispensado pela válvula pump."
+    alt={s.alt}
     widths={[760, 1200, 1800]}
     sizes="100vw"
     quality={74}
@@ -30,13 +33,13 @@ import bg from "../assets/img/pump-mao.png";
 
   <div class="shell rit__in">
     <div class="rit__col">
-      <p class="label reveal">Conheça a linha</p>
-      <h2 class="d1 rit__t reveal" style="--d:70ms">Seu ritual.<br /><em>Em cada detalhe.</em></h2>
+      <p class="label reveal">{s.eyebrow}</p>
+      <h2 class="d1 rit__t reveal" style="--d:70ms">{s.h[0]}<br /><em>{s.h[1]}</em></h2>
       <p class="lede rit__l reveal" style="--d:130ms">
-        Três frascos, dois minutos, nenhuma etapa que você não saiba explicar.
+        {s.lede}
       </p>
       <a href="#produtos" class="btn btn-boost rit__cta reveal" style="--d:190ms">
-        Ver a linha<Arrow />
+        {t.common.seeLine}<Arrow />
       </a>
     </div>
   </div>

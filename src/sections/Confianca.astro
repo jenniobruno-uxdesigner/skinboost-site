@@ -2,17 +2,22 @@
 import { Image } from "astro:assets";
 import Shead from "../components/Shead.astro";
 import Icon from "../components/Icon.astro";
-import { confianca, ficha } from "../data/site";
+import { useT } from "../i18n";
 import rotulo from "../assets/img/rotulo-macro.png";
+
+const { t } = useT(Astro);
+const s = t.confianca;
+const confianca = s.pilares;
+const ficha = s.ficha;
 ---
 
 <section class="cf2 band" id="confianca">
   <div class="shell">
-    <Shead n="08" label="Clareza também é cuidado" />
+    <Shead n="08" label={s.label} />
 
     <div class="cf2__grid">
       <div class="cf2__l">
-        <h2 class="d2 reveal">Confiança não é um selo.<br /><em>É poder entender.</em></h2>
+        <h2 class="d2 reveal">{s.h[0]}<br /><em>{s.h[1]}</em></h2>
 
         <ul class="pil">
           {
@@ -27,11 +32,11 @@ import rotulo from "../assets/img/rotulo-macro.png";
         </ul>
       </div>
 
-      <aside class="cf2__r reveal" style="--d:120ms">
+      <div class="cf2__r reveal" style="--d:120ms">
         <div class="cf2__img">
           <Image
             src={rotulo}
-            alt="Detalhe do rótulo SkinBoost Comfort impresso em papel texturizado."
+            alt={s.alt}
             widths={[420, 680, 980]}
             sizes="(min-width: 1000px) 38vw, 92vw"
             quality={80}
@@ -47,7 +52,7 @@ import rotulo from "../assets/img/rotulo-macro.png";
             ))
           }
         </dl>
-      </aside>
+      </div>
     </div>
   </div>
 </section>

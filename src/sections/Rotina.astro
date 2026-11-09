@@ -1,49 +1,23 @@
 ---
 import Shead from "../components/Shead.astro";
 import Arrow from "../components/Arrow.astro";
-import { produtos } from "../data/site";
+import { useT, produtosDe, fmt } from "../i18n";
 
 /** Continuação da conversa do hero: três perguntas e a rotina montada. */
-const perguntas = [
-  {
-    id: "objetivo",
-    t: "O que você quer cuidar primeiro?",
-    o: [
-      { v: "oleosidade", t: "Oleosidade e brilho" },
-      { v: "ressecamento", t: "Ressecamento e repuxamento" },
-      { v: "marcas", t: "Marcas e textura" },
-      { v: "nao-sei", t: "Ainda não sei" },
-    ],
-  },
-  {
-    id: "tempo",
-    t: "Quanto tempo a rotina pode levar?",
-    o: [
-      { v: "rapido", t: "Menos de 2 minutos" },
-      { v: "medio", t: "Até 5 minutos" },
-      { v: "tenho", t: "Tenho tempo de sobra" },
-    ],
-  },
-  {
-    id: "reacao",
-    t: "Sua pele reage a produto novo?",
-    o: [
-      { v: "reage", t: "Sim, com facilidade" },
-      { v: "asvezes", t: "Às vezes" },
-      { v: "nao", t: "Não costuma" },
-    ],
-  },
-];
+const { t } = useT(Astro);
+const r = t.rotina;
+const perguntas = r.perguntas;
+const produtos = produtosDe(t);
 ---
 
 <section class="rot band" id="rotina">
   <div class="shell">
-    <Shead n="03" label="Sua rotina" />
+    <Shead n="03" label={r.label} />
 
     <div class="rot__top split-2">
-      <h2 class="d2 reveal">Três perguntas.<br /><em>Uma rotina sua.</em></h2>
+      <h2 class="d2 reveal">{r.h[0]}<br /><em>{r.h[1]}</em></h2>
       <p class="lede reveal" style="--d:90ms">
-        No fim você vê o que entra, o que fica de fora e quanto custa.
+        {r.lede}
       </p>
     </div>
 
@@ -52,7 +26,7 @@ const perguntas = [
         <div class="q__track" aria-hidden="true">
           {perguntas.map(() => <span class="q__tick"></span>)}
         </div>
-        <p class="label q__count" id="q-count" aria-live="polite">Pergunta 1 de 3</p>
+        <p class="label q__count" id="q-count" aria-live="polite">{fmt(r.js.count, { n: 1 })}</p>
 
         {
           perguntas.map((p, i) => (
@@ -72,22 +46,22 @@ const perguntas = [
         }
 
         <div class="q__act">
-          <button type="button" class="btn btn-ghost" id="q-back" hidden>Voltar</button>
+          <button type="button" class="btn btn-ghost" id="q-back" hidden>{r.back}</button>
           <button type="button" class="btn btn-boost" id="q-next" disabled>
-            <span id="q-next-t">Continuar</span><Arrow />
+            <span id="q-next-t">{r.js.next}</span><Arrow />
           </button>
           <button type="button" class="label link-draw q__reset" id="q-reset" hidden>
-            Recomeçar
+            {r.reset}
           </button>
         </div>
       </form>
 
-      <aside class="res" id="res">
-        <p class="label label-ink" id="res-t">Sua rotina aparece aqui</p>
+      <div class="res" id="res">
+        <p class="label label-ink" id="res-t">{r.js.empty}</p>
 
         <div id="res-empty">
           <p class="txt-md res__hint">
-            Toda rotina começa pela limpeza. O que muda é o que vem depois — e se vem.
+            {r.hint}
           </p>
           <ul class="seed">
             {
@@ -105,21 +79,22 @@ const perguntas = [
         <div id="res-out" hidden>
           <ol class="lista" id="lista"></ol>
           <div class="fora" id="fora" hidden>
-            <p class="label label-ink">O que ficou de fora</p>
+            <p class="label label-ink">{r.left}</p>
             <div id="fora-b"></div>
           </div>
           <div class="tot">
-            <span class="label">Total</span>
+            <span class="label">{r.total}</span>
             <span class="tot__v" id="tot-v">—</span>
           </div>
-          <a href="#produtos" class="btn btn-boost tot__cta">Ver produtos<Arrow /></a>
-          <p class="label tot__n">Frete grátis acima de R$ 199 · 30 dias para devolver</p>
+          <a href="#produtos" class="btn btn-boost tot__cta">{t.common.seeProducts}<Arrow /></a>
+          <p class="label tot__n">{t.common.perks}</p>
         </div>
-      </aside>
+      </div>
     </div>
   </div>
 
   <script type="application/json" id="cat" set:html={JSON.stringify(produtos)} is:inline />
+  <script type="application/json" id="rot-t" set:html={JSON.stringify(r.js)} is:inline />
 </section>
 
 <style>
@@ -389,6 +364,12 @@ const perguntas = [
     var form = document.getElementById("q");
     if (!form) return;
     var cat = JSON.parse(document.getElementById("cat").textContent);
+    var T = JSON.parse(document.getElementById("rot-t").textContent);
+    var fmt = function (s, v) {
+      return s.replace(/\{(\w+)\}/g, function (_, k) {
+        return v[k];
+      });
+    };
     var by = {};
     cat.forEach(function (p) {
       by[p.id] = p;
@@ -423,10 +404,10 @@ const perguntas = [
       ticks.forEach(function (t, k) {
         t.classList.toggle("on", k <= i);
       });
-      count.textContent = "Pergunta " + (i + 1) + " de 3";
+      count.textContent = fmt(T.count, { n: i + 1 });
       back.hidden = i === 0;
       next.disabled = !r[nomes[i]];
-      nextT.textContent = i === 2 ? "Ver minha rotina" : "Continuar";
+      nextT.textContent = i === 2 ? T.last : T.next;
     }
 
     form.addEventListener("change", function (e) {
@@ -455,7 +436,7 @@ const perguntas = [
       i = 0;
       out.hidden = true;
       empty.hidden = false;
-      resT.textContent = "Sua rotina aparece aqui";
+      resT.textContent = T.empty;
       reset.hidden = true;
       ticks.forEach(function (t) {
         t.classList.remove("on");
@@ -481,7 +462,7 @@ const perguntas = [
 
       itens.push({
         id: "cleanse",
-        w: "A base de qualquer rotina: prepara a pele para o que vem depois.",
+        w: T.cleanse,
       });
 
       var pedeSerum = o === "oleosidade" || o === "marcas";
@@ -490,50 +471,33 @@ const perguntas = [
       if (pedeSerum && temTempo) {
         var it = {
           id: "balance",
-          w:
-            o === "oleosidade"
-              ? "Niacinamida a 5% responde direto à oleosidade que você declarou."
-              : "É o item de ativo da linha, indicado para marcas e textura.",
+          w: o === "oleosidade" ? T.balanceOil : T.balanceMarks,
         };
         if (re === "reage") {
-          it.f = "Dias alternados";
-          it.w += " Como sua pele reage fácil, comece em dias alternados.";
-        } else if (re === "asvezes") it.f = "Comece 3× por semana";
+          it.f = T.reactsF;
+          it.w += T.reactsW;
+        } else if (re === "asvezes") it.f = T.sometimesF;
         itens.push(it);
       } else if (pedeSerum) {
-        fx.push({
-          n: "Balance",
-          m: "com menos de 2 minutos, três etapas não se sustentam.",
-          e: by.balance.preco,
-        });
+        fx.push({ n: "Balance", m: T.fxTime, e: by.balance.preco });
       } else if (o === "nao-sei") {
-        fx.push({
-          n: "Balance",
-          m: "sem um objetivo definido, o sérum seria chute. A gente revisa no primeiro check-in.",
-          e: by.balance.preco,
-        });
+        fx.push({ n: "Balance", m: T.fxUnsure, e: by.balance.preco });
       } else {
-        fx.push({
-          n: "Balance",
-          m: "seu objetivo é ressecamento, e este sérum responde a oleosidade e textura.",
-          e: by.balance.preco,
-        });
+        fx.push({ n: "Balance", m: T.fxDry, e: by.balance.preco });
       }
 
       var temSerum = itens.some(function (x) {
         return x.id === "balance";
       });
       if (o === "ressecamento") {
-        itens.push({ id: "comfort", w: "Responde direto ao ressecamento que você relatou." });
+        itens.push({ id: "comfort", w: T.comfortDry });
       } else if (!temSerum || temTempo) {
         itens.push({
           id: "comfort",
-          w: temSerum
-            ? "Fecha a rotina depois do sérum e segura o conforto no dia."
-            : "Em dois passos, a hidratação é o que mais muda o seu dia.",
+          w: temSerum ? T.comfortSerum : T.comfortTwo,
         });
       } else {
-        fx.push({ n: "Comfort", m: "a rotina parou em dois itens pelo tempo disponível.", e: by.comfort.preco });
+        fx.push({ n: "Comfort", m: T.fxComfort, e: by.comfort.preco });
       }
 
       lista.innerHTML = itens
@@ -563,9 +527,7 @@ const perguntas = [
         fora.hidden = false;
         foraB.innerHTML = fx
           .map(function (f) {
-            return (
-              '<p class="fx"><b>' + f.n + "</b> ficou de fora: " + f.m + " Economia de " + brl(f.e) + ".</p>"
-            );
+            return '<p class="fx">' + fmt(T.fxLine, { n: f.n, m: f.m, e: brl(f.e) }) + "</p>";
           })
           .join("");
       } else fora.hidden = true;
@@ -579,7 +541,7 @@ const perguntas = [
       empty.hidden = true;
       out.hidden = false;
       reset.hidden = false;
-      resT.textContent = "Sua rotina";
+      resT.textContent = T.done;
       resT.setAttribute("tabindex", "-1");
       resT.focus();
     }

@@ -17,6 +17,10 @@ Site one-page de uma marca de skincare com assistente de IA. Projeto conceitual 
   de card, `--color-white` para branco puro. Barras de progresso: 3px, 6s, pausam com mouse ou
   foco de teclado. CTAs: "Conversar" (chat do hero), "Montar rotina" (quiz), "Conhecer check-in",
   "Ver produtos" / "Adicionar".
+- **Idiomas:** PT em `/`, EN em `/en/` (i18n do Astro). Todo texto visível, alt e aria-label
+  mora em `src/i18n/pt.ts` e `en.ts` (mesma forma); componentes leem com `useT(Astro)`.
+  Nenhuma frase escrita direto no componente. Texto de script vai por `data-*` ou JSON.
+  Preços seguem em R$ no EN. Seletor PT/EN no header (desktop) e no menu (mobile).
 - **Nunca:** promessa de eficácia sem metodologia junto, "aprovado pela Anvisa" como selo,
   diagnóstico, score de beleza.
 

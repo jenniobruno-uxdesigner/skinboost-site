@@ -1,15 +1,18 @@
 ---
 import { Image } from "astro:assets";
-import { resultados, metodologia } from "../data/site";
+import { useT } from "../i18n";
 import bg from "../assets/img/essencia-luz.webp";
 
 /** Imagem de fundo + números. A metodologia anda junto, sempre. */
+const { t } = useT(Astro);
+const s = t.resultados;
+const resultados = s.itens;
 ---
 
 <section class="res2 lightcut lightcut--side on-dark">
   <Image
     src={bg}
-    alt="Mulher aplicando o hidratante SkinBoost Comfort no rosto, em luz natural de fim de tarde."
+    alt={s.alt}
     widths={[760, 1100, 1482]}
     sizes="100vw"
     quality={74}
@@ -17,9 +20,9 @@ import bg from "../assets/img/essencia-luz.webp";
 
   <div class="shell res2__in">
     <div class="res2__l">
-      <p class="label reveal">Pele de verdade. Vida de verdade.</p>
+      <p class="label reveal">{s.eyebrow}</p>
       <h2 class="d2 res2__t reveal" style="--d:80ms">
-        O cuidado muda.<br /><em>A sua essência, permanece.</em>
+        {s.h[0]}<br /><em>{s.h[1]}</em>
       </h2>
     </div>
 
@@ -41,7 +44,7 @@ import bg from "../assets/img/essencia-luz.webp";
   </div>
 
   <div class="shell res2__foot">
-    <p class="res2__m">{metodologia}</p>
+    <p class="res2__m">{s.metodologia}</p>
   </div>
 </section>
 

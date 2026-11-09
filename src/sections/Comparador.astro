@@ -8,24 +8,26 @@ import par from "../assets/img/comparativo.png";
  * Antes/depois arrastável. O arquivo de origem já é um par lado a lado:
  * a camada da esquerda mostra a borda esquerda, a da direita a borda direita.
  */
+import { useT } from "../i18n";
+const { t } = useT(Astro);
+const s = t.comparador;
 ---
 
 <section class="cmp band">
   <div class="shell">
-    <Shead n="06" label="Seu cuidado, ao longo do tempo" />
+    <Shead n="06" label={s.label} />
 
     <div class="cmp__grid">
       <div class="cmp__l">
-        <h2 class="d2 reveal">Cada pele<br /><em>tem seu tempo.</em></h2>
+        <h2 class="d2 reveal">{s.h[0]}<br /><em>{s.h[1]}</em></h2>
         <p class="lede cmp__lede reveal" style="--d:90ms">
-          Observar, entender, ajustar. O check-in mensal acompanha o que mudou — e o que não
-          precisa mudar.
+          {s.lede}
         </p>
         <a href="#duvidas" class="btn cmp__cta reveal" style="--d:150ms">
-          Conhecer check-in<Arrow />
+          {t.common.checkin}<Arrow />
         </a>
         <p class="label cmp__legal reveal">
-          Imagem ilustrativa · resultados variam de pessoa para pessoa
+          {s.legal}
         </p>
       </div>
 
@@ -33,24 +35,24 @@ import par from "../assets/img/comparativo.png";
         <div class="halo">
           <div class="ba" id="ba">
             <div class="ba__layer ba__layer--a">
-              <Image src={par} alt="Pele antes do uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
+              <Image src={par} alt={s.altA} widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
             </div>
             <div class="ba__layer ba__layer--b" id="ba-b">
-              <Image src={par} alt="Pele após 28 dias de uso da rotina." widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
+              <Image src={par} alt={s.altB} widths={[520, 820, 1200]} sizes="(min-width:1000px) 46vw, 92vw" quality={78} />
             </div>
 
-            <span class="ba__tag ba__tag--a">Antes</span>
-            <span class="ba__tag ba__tag--b">28 dias</span>
+            <span class="ba__tag ba__tag--a">{s.before}</span>
+            <span class="ba__tag ba__tag--b">{s.after}</span>
 
             <div class="ba__handle" id="ba-h" aria-hidden="true">
               <span></span>
             </div>
 
-            <label class="sr-only" for="ba-r">Comparar antes e depois</label>
+            <label class="sr-only" for="ba-r">{s.range}</label>
             <input type="range" id="ba-r" min="0" max="100" value="52" step="1" />
           </div>
         </div>
-        <figcaption class="label cmp__cap">Arraste para comparar</figcaption>
+        <figcaption class="label cmp__cap">{s.drag}</figcaption>
       </figure>
     </div>
   </div>

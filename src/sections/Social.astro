@@ -11,22 +11,16 @@ import f from "../assets/img/caixa-bottle.png";
 import g from "../assets/img/pump-mao.png";
 import h from "../assets/img/ritual-alt.png";
 
-const posts = [
-  { src: a, alt: "Mão alcançando o frasco SkinBoost sobre pedestal." },
-  { src: b, alt: "Cliente aplicando o produto em luz natural." },
-  { src: c, alt: "Embalagem SkinBoost em composição clean." },
-  { src: d, alt: "Três clientes com os produtos SkinBoost." },
-  { src: e, alt: "A linha SkinBoost completa." },
-  { src: f, alt: "Caixa e frasco SkinBoost em estúdio." },
-  { src: g, alt: "Mão acionando a válvula do frasco SkinBoost." },
-  { src: h, alt: "Ritual de aplicação SkinBoost em luz suave." },
-];
+import { useT } from "../i18n";
+
+const { t } = useT(Astro);
+const posts = [a, b, c, d, e, f, g, h].map((src, i) => ({ src, alt: t.social.alts[i] }));
 ---
 
 <section class="so band-sm" id="social">
   <div class="shell">
     <div class="so__h reveal">
-      <h2 class="h3 so__t">Acompanhe no Instagram</h2>
+      <h2 class="h3 so__t">{t.social.h}</h2>
       <a class="btn btn-ghost btn-sm so__cta" href="#social">{brand.instagram}<Arrow /></a>
     </div>
 

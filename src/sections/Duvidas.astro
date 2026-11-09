@@ -1,14 +1,18 @@
 ---
 import Shead from "../components/Shead.astro";
-import { faq } from "../data/site";
+import { useT } from "../i18n";
+
+const { t } = useT(Astro);
+const s = t.duvidas;
+const faq = s.faq;
 ---
 
 <section class="fq band" id="duvidas">
   <div class="shell">
-    <Shead n="09" label="Vamos deixar mais claro" />
+    <Shead n="09" label={s.label} />
 
     <div class="fq__grid">
-      <h2 class="d2 reveal">Boas perguntas.<br /><em>Um bom começo.</em></h2>
+      <h2 class="d2 reveal">{s.h[0]}<br /><em>{s.h[1]}</em></h2>
 
       <ul class="ac">
         {
